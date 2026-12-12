@@ -294,7 +294,7 @@ renderRoles();
 /* booking form -> backend
    FORM_ENDPOINT: your backend URL that accepts a JSON POST with:
    name, mobile, profile, interested_in, best_time, note, page, submitted_at */
-var FORM_ENDPOINT="";
+var FORM_ENDPOINT=(window.MENTIQUE_API_BASE?String(window.MENTIQUE_API_BASE).replace(/\/$/,"")+"/lead":"");
 function setErr(id,m){$("#f-"+id).closest(".fld").classList.toggle("bad",!!m);$("#e-"+id).textContent=m||""}
 $("#bookForm").addEventListener("submit",function(e){e.preventDefault();
   var name=$("#f-name").value.trim(),phone=$("#f-phone").value.replace(/\D/g,"").replace(/^(91|0)(?=\d{10}$)/,""),bad=false;

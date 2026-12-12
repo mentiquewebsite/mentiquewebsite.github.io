@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin | Mentique</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="app-top"><div class="bar">
+  <a class="brand" href="index.html" aria-label="Mentique home"><img class="logo-d" src="assets/img/logo-dark.png" alt="Mentique"><img class="logo-l" src="assets/img/logo-light.png" alt="Mentique"></a>
+  <span class="sp"></span>
+  <span class="who">Admin</span>
+  <a class="btn btn-o btn-sm" href="account.html">My account</a>
+  <button class="btn btn-o btn-sm" id="signout" type="button">Sign out</button>
+</div></div>
+
+<div class="app-wrap">
+  <div id="loading" class="card glass"><span class="spin"></span> Checking access…</div>
+
+  <div id="denied" class="card glass hidden">
+    <h1>Access restricted</h1>
+    <p class="sub">This page is for Mentique administrators. If you should have access, ask for the <code>admin</code> role to be granted to your account, then sign out and back in.</p>
+    <a class="btn btn-o btn-sm" href="account.html" style="margin-top:18px">Back to my account</a>
+  </div>
+
+  <div id="panel" class="hidden">
+    <div class="card glass">
+      <h1>Admin dashboard</h1>
+      <p class="sub">Overview of users, enrolments and interviews.</p>
+    </div>
+
+    <div class="grid-cards" style="margin-top:20px">
+      <div class="stat-card glass"><div class="k">Total users</div><div class="v" id="s-total">—</div><div class="d">signed-up accounts</div></div>
+      <div class="stat-card glass"><div class="k">Enrolled</div><div class="v" id="s-enrolled">—</div><div class="d">on a paid plan</div></div>
+      <div class="stat-card glass"><div class="k">Attended interviews</div><div class="v" id="s-attended">—</div><div class="d">users with ≥1 interview</div></div>
+      <div class="stat-card glass"><div class="k">Total interviews</div><div class="v" id="s-interviews">—</div><div class="d">sessions recorded</div></div>
+      <div class="stat-card glass"><div class="k">Plan 1 · ₹5,000</div><div class="v" id="s-plan1">—</div><div class="d">no app support</div></div>
+      <div class="stat-card glass"><div class="k">Plan 2 · ₹7,500</div><div class="v" id="s-plan2">—</div><div class="d">with app support</div></div>
+      <div class="stat-card glass"><div class="k">New leads</div><div class="v" id="s-leads">—</div><div class="d">unactioned bookings</div></div>
+    </div>
+
+    <div class="card glass" style="margin-top:20px">
+      <h2>Enrol a user</h2>
+      <p class="sub">Set a user's plan and grant 10,000 interview tokens. The user must already have an account.</p>
+      <form id="enrollForm" style="margin-top:12px">
+        <div class="field"><label for="eemail">User email</label><input id="eemail" type="email" placeholder="user@email.com" required></div>
+        <div class="field"><label for="eplan">Plan</label>
+          <select id="eplan" style="width:100%;background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;padding:13px 15px;color:var(--ink);font:inherit">
+            <option value="plan1">Plan 1 · ₹5,000 (no app support)</option>
+            <option value="plan2">Plan 2 · ₹7,500 (with app support)</option>
+          </select>
+        </div>
+        <button class="btn btn-v btn-full" id="enrollBtn" type="submit">Enrol & grant 10,000 tokens</button>
+      </form>
+      <div class="msg" id="enrollMsg"></div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { CONFIGURED, API_BASE, onUser, signOutUser, adminStats, adminEnroll, twoFA } from "./assets/js/auth.js";
+const $ = (id) => document.getElementById(id);
+$("signout").onclick = async () => { await signOutUser(); location.replace("login.html"); };
+
+if (!CONFIGURED || !API_BASE) {
+  $("loading").innerHTML = "The admin dashboard needs the API (Cloudflare Worker) connected. Set API_BASE in assets/js/firebase-config.js.";
+}
+
+onUser(async (u) => {
+  if (!CONFIGURED) { location.replace("login.html"); return; }
+  if (!u) { location.replace("login.html"); return; }
+  if (!API_BASE) return;
+  const isPassword = u.providerData.some(p => p.providerId === "password");
+  if (isPassword && !twoFA.isOk()) { location.replace("login.html"); return; }
+  try {
+    const s = await adminStats();
+    $("loading").classList.add("hidden"); $("panel").classList.remove("hidden");
+    $("s-total").textContent = s.totalUsers; $("s-enrolled").textContent = s.enrolled;
+    $("s-attended").textContent = s.attendedInterviews; $("s-interviews").textContent = s.totalInterviews;
+    $("s-plan1").textContent = s.plan1; $("s-plan2").textContent = s.plan2; $("s-leads").textContent = s.newLeads;
+  } catch(e){
+    $("loading").classList.add("hidden");
+    if (String(e.message).includes("forbidden")) $("denied").classList.remove("hidden");
+    else { $("denied").classList.remove("hidden"); $("denied").querySelector("p").textContent = "Error: " + e.message; }
+  }
+});
+
+$("enrollForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const btn = $("enrollBtn"); btn.disabled = true; const lbl = btn.textContent; btn.innerHTML='<span class="spin"></span> Enrolling';
+  const m = $("enrollMsg");
+  try {
+    const r = await adminEnroll($("eemail").value.trim(), $("eplan").value);
+    m.className = "msg ok show"; m.textContent = `Enrolled ${$("eemail").value.trim()} on ${r.plan} with ${r.tokens.toLocaleString("en-IN")} tokens.`;
+    $("enrollForm").reset();
+    adminStats().then(s => { $("s-enrolled").textContent = s.enrolled; $("s-plan1").textContent = s.plan1; $("s-plan2").textContent = s.plan2; }).catch(()=>{});
+  } catch(err){ m.className = "msg err show"; m.textContent = err.message || String(err); }
+  finally { btn.disabled = false; btn.textContent = lbl; }
+};
+</script>
+</body>
+</html>

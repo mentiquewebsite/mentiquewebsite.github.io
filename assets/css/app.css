@@ -1,0 +1,65 @@
+/* Mentique app pages (login / account / admin). Builds on style.css tokens. */
+.app-wrap{max-width:1100px;margin:0 auto;padding:120px 20px 80px}
+.app-narrow{max-width:460px}
+.app-top{position:fixed;left:0;right:0;top:calc(14px + env(safe-area-inset-top,0px));z-index:70;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
+.app-top .bar{pointer-events:auto;display:flex;align-items:center;gap:12px;width:100%;max-width:1100px;background:var(--nav-bg);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 18px;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4)}
+.app-top .bar .brand img{height:28px}
+.app-top .bar .sp{flex:1}
+.app-top .who{font-size:.85rem;color:var(--ink-2)}
+
+.card{border-radius:var(--r);padding:28px}
+.card + .card{margin-top:20px}
+.card h1{font-size:1.9rem}
+.card h2{font-size:1.3rem}
+.sub{color:var(--ink-2);margin-top:6px}
+
+.field{display:grid;gap:7px;margin-top:16px}
+.field label{font-size:.82rem;color:var(--ink-2);font-weight:500}
+.field input{width:100%;background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;padding:13px 15px;color:var(--ink);font:inherit;font-size:1rem}
+.field input:focus{outline:none;border-color:var(--violet-2);box-shadow:0 0 0 3px rgba(139,92,246,.22)}
+.field.otp input{letter-spacing:.5em;text-align:center;font-size:1.4rem;font-weight:600}
+
+.btn-full{width:100%;margin-top:20px}
+.btn-google{width:100%;margin-top:4px;gap:12px}
+.btn-google svg{width:18px;height:18px}
+
+.divider{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:.8rem;margin:22px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.switch-link{margin-top:22px;text-align:center;color:var(--ink-2);font-size:.92rem}
+.switch-link a{color:var(--violet-2);font-weight:600;text-decoration:none;cursor:pointer}
+.link{color:var(--violet-2);cursor:pointer;text-decoration:none;font-size:.86rem}
+
+.msg{margin-top:16px;padding:12px 14px;border-radius:12px;font-size:.9rem;display:none}
+.msg.show{display:block}
+.msg.err{background:rgba(255,138,160,.12);border:1px solid rgba(255,138,160,.4);color:var(--err)}
+.msg.ok{background:rgba(94,230,180,.12);border:1px solid rgba(94,230,180,.4);color:var(--ok)}
+.msg.info{background:var(--glass);border:1px solid var(--line-2);color:var(--ink-2)}
+
+.hidden{display:none !important}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* dashboard */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stat-card{border-radius:var(--r);padding:22px}
+.stat-card .k{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--violet-2)}
+.stat-card .v{font-size:2.4rem;font-weight:700;margin-top:8px;line-height:1}
+.stat-card .d{color:var(--ink-2);font-size:.88rem;margin-top:6px}
+
+.pill-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:600}
+.pill-tag.ok{background:rgba(94,230,180,.14);color:var(--ok)}
+.pill-tag.warn{background:rgba(255,196,120,.14);color:#ffc478}
+.pill-tag.none{background:var(--glass);color:var(--ink-2)}
+
+.plan-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+.plan-box{flex:1;min-width:220px;border-radius:var(--r);padding:20px;border:1px solid var(--line)}
+.plan-box.active{border-color:var(--violet-2);box-shadow:0 0 0 2px rgba(139,92,246,.3)}
+.plan-box .price{font-size:1.7rem;font-weight:700;margin:6px 0}
+
+.token-bar{height:12px;border-radius:999px;background:var(--bg-2);overflow:hidden;margin-top:12px}
+.token-bar i{display:block;height:100%;background:var(--grad)}
+
+table.simple{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+table.simple th,table.simple td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+table.simple th{color:var(--ink-2);font-weight:500;font-size:.8rem}

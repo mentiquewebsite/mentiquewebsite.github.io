@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in | Mentique</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="app-top"><div class="bar">
+  <a class="brand" href="index.html" aria-label="Mentique home"><img class="logo-d" src="assets/img/logo-dark.png" alt="Mentique"><img class="logo-l" src="assets/img/logo-light.png" alt="Mentique"></a>
+  <span class="sp"></span>
+  <a class="btn btn-o btn-sm" href="index.html">← Back to site</a>
+</div></div>
+
+<div class="app-wrap app-narrow">
+  <div class="card glass">
+    <!-- STEP: credentials -->
+    <div id="step-auth">
+      <h1 id="title">Welcome back</h1>
+      <p class="sub" id="subtitle">Sign in to your Mentique account.</p>
+
+      <button class="btn btn-o btn-google" id="googleBtn" type="button">
+        <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.4-.2-2H12v3.9h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-2 3.2-4.9 3.2-7.9z"/><path fill="#34A853" d="M12 23c2.9 0 5.4-1 7.2-2.6l-3.6-2.7c-1 .7-2.3 1.1-3.6 1.1-2.8 0-5.2-1.9-6-4.4H2.3v2.8A10.9 10.9 0 0 0 12 23z"/><path fill="#FBBC05" d="M6 14.4a6.6 6.6 0 0 1 0-4.2V7.4H2.3a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .5 4.1 1.6l3.1-3.1A10.9 10.9 0 0 0 12 1 10.9 10.9 0 0 0 2.3 7.4L6 10.2c.9-2.6 3.2-4.4 6-4.4z"/></svg>
+        Continue with Google
+      </button>
+
+      <div class="divider">or</div>
+
+      <form id="authForm">
+        <div class="field" id="nameField" hidden>
+          <label for="name">Full name</label>
+          <input id="name" type="text" autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" minlength="6" required>
+        </div>
+        <a class="link" id="forgot" style="display:inline-block;margin-top:10px">Forgot password?</a>
+        <button class="btn btn-v btn-full" id="submitBtn" type="submit">Sign in</button>
+      </form>
+
+      <div class="msg" id="msg"></div>
+      <p class="switch-link">
+        <span id="switchText">New to Mentique?</span>
+        <a id="switchBtn">Create an account</a>
+      </p>
+    </div>
+
+    <!-- STEP: OTP 2FA -->
+    <div id="step-otp" class="hidden">
+      <h1>Verify it's you</h1>
+      <p class="sub" id="otpSub">We sent a 6-digit code to your email.</p>
+      <form id="otpForm">
+        <div class="field otp">
+          <label for="code">Verification code</label>
+          <input id="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" autocomplete="one-time-code" required>
+        </div>
+        <button class="btn btn-v btn-full" id="otpBtn" type="submit">Verify &amp; continue</button>
+      </form>
+      <div class="msg" id="otpMsg"></div>
+      <p class="switch-link"><a id="resend">Resend code</a> · <a id="otpCancel">Cancel</a></p>
+    </div>
+  </div>
+
+  <div class="msg info show" id="cfgNote" style="margin-top:16px"></div>
+</div>
+
+<script type="module">
+import { CONFIGURED, API_BASE, onUser, signInGoogle, signUpEmail, signInEmail, resetPassword, twoFA } from "./assets/js/auth.js";
+
+const $ = (id) => document.getElementById(id);
+let mode = "signin"; // or "signup"
+
+function show(el, text, kind){ el.textContent = text; el.className = "msg show " + (kind||"info"); }
+function hide(el){ el.className = "msg"; }
+function busy(btn, on, label){ btn.disabled = on; btn.innerHTML = on ? '<span class="spin"></span> ' + (label||"Please wait") : btn.dataset.label; }
+
+// Config banner
+if (!CONFIGURED) {
+  show($("cfgNote"), "Demo mode: Firebase isn't configured yet, so sign-in is disabled. Add your Firebase web config to assets/js/firebase-config.js to enable it.", "info");
+  ["googleBtn","submitBtn"].forEach(id => $(id).disabled = true);
+} else if (!API_BASE) {
+  show($("cfgNote"), "Note: the API (Cloudflare Worker) isn't connected yet, so email 2FA and account data are limited until API_BASE is set.", "info");
+} else {
+  $("cfgNote").classList.remove("show");
+}
+
+// Already signed in → go to account
+onUser(u => { if (u && (u.providerData.some(p=>p.providerId==="google.com") || twoFA.isOk())) location.replace("account.html"); });
+
+// Toggle sign in / sign up
+function setMode(m){
+  mode = m;
+  const signup = m === "signup";
+  $("title").textContent = signup ? "Create your account" : "Welcome back";
+  $("subtitle").textContent = signup ? "Join Mentique to track your plan and interview tokens." : "Sign in to your Mentique account.";
+  $("nameField").hidden = !signup;
+  $("submitBtn").textContent = signup ? "Create account" : "Sign in";
+  $("password").autocomplete = signup ? "new-password" : "current-password";
+  $("switchText").textContent = signup ? "Already have an account?" : "New to Mentique?";
+  $("switchBtn").textContent = signup ? "Sign in" : "Create an account";
+  $("forgot").style.display = signup ? "none" : "inline-block";
+  hide($("msg"));
+}
+$("switchBtn").onclick = () => setMode(mode === "signin" ? "signup" : "signin");
+
+// Save default labels for spinner restore
+["submitBtn","googleBtn","otpBtn"].forEach(id => $(id).dataset.label = $(id).innerHTML);
+
+$("googleBtn").onclick = async () => {
+  hide($("msg")); busy($("googleBtn"), true, "Opening Google");
+  try { await signInGoogle(); location.replace("account.html"); }
+  catch(e){ busy($("googleBtn"), false); show($("msg"), friendly(e), "err"); }
+};
+
+$("authForm").onsubmit = async (e) => {
+  e.preventDefault(); hide($("msg")); busy($("submitBtn"), true);
+  const email = $("email").value.trim(), pwd = $("password").value, name = $("name").value.trim();
+  try {
+    if (mode === "signup") await signUpEmail(email, pwd, name);
+    else await signInEmail(email, pwd);
+    // Email/password → require email OTP second factor
+    await startOtp();
+  } catch(e){ busy($("submitBtn"), false); show($("msg"), friendly(e), "err"); }
+};
+
+$("forgot").onclick = async () => {
+  const email = $("email").value.trim();
+  if (!email) return show($("msg"), "Enter your email first, then tap Forgot password.", "info");
+  try { await resetPassword(email); show($("msg"), "Password reset email sent.", "ok"); }
+  catch(e){ show($("msg"), friendly(e), "err"); }
+};
+
+async function startOtp(){
+  if (!API_BASE) { location.replace("account.html"); return; } // no API → skip 2FA in dev
+  $("step-auth").classList.add("hidden");
+  $("step-otp").classList.remove("hidden");
+  try { const r = await twoFA.send(); $("otpSub").textContent = "We sent a 6-digit code to " + (r.sentTo || "your email") + "."; }
+  catch(e){ show($("otpMsg"), friendly(e), "err"); }
+}
+
+$("otpForm").onsubmit = async (e) => {
+  e.preventDefault(); hide($("otpMsg")); busy($("otpBtn"), true, "Verifying");
+  try { await twoFA.verify($("code").value.trim()); twoFA.markOk(); location.replace("account.html"); }
+  catch(e){ busy($("otpBtn"), false); show($("otpMsg"), friendly(e), "err"); }
+};
+$("resend").onclick = async () => { try { await twoFA.send(); show($("otpMsg"), "Code resent.", "ok"); } catch(e){ show($("otpMsg"), friendly(e), "err"); } };
+$("otpCancel").onclick = () => { $("step-otp").classList.add("hidden"); $("step-auth").classList.remove("hidden"); };
+
+function friendly(e){
+  const m = String(e.message || e);
+  if (m.includes("auth/invalid-credential") || m.includes("auth/wrong-password")) return "Incorrect email or password.";
+  if (m.includes("auth/email-already-in-use")) return "That email already has an account. Try signing in.";
+  if (m.includes("auth/weak-password")) return "Password should be at least 6 characters.";
+  if (m.includes("auth/popup-closed")) return "Google sign-in was cancelled.";
+  if (m.includes("auth/invalid-email")) return "That email address looks invalid.";
+  return m;
+}
+</script>
+</body>
+</html>
