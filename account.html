@@ -61,8 +61,8 @@
             <div class="two-col">
               <div class="field"><label for="pf-name">Full name</label><input id="pf-name" type="text" maxlength="60" autocomplete="name" placeholder="Your name"></div>
               <div class="field"><label for="pf-phone">Mobile number</label>
-                <div style="display:flex;gap:8px"><span style="display:flex;align-items:center;padding:0 14px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;color:var(--ink-2)">+91</span>
-                <input id="pf-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile"></div>
+                <div class="phone-group"><select id="pf-ccode" class="ccode" aria-label="Country code"></select>
+                <input id="pf-phone" type="tel" inputmode="numeric" maxlength="14" placeholder="Mobile number"></div>
               </div>
             </div>
             <div class="two-col">
@@ -88,6 +88,7 @@
         <div class="card glass">
           <div class="panel-head"><h1>Daily updates</h1><p class="sub">Log the companies and HRs you've contacted so Mentique can follow up for you.</p></div>
           <form id="updForm" style="margin-top:8px">
+            <input type="hidden" id="u-id">
             <div class="two-col">
               <div class="field"><label for="u-company">Company *</label><input id="u-company" type="text" maxlength="120" placeholder="Company name" required></div>
               <div class="field"><label for="u-role">Role applied for</label><input id="u-role" type="text" maxlength="100" placeholder="e.g. QA Engineer"></div>
@@ -97,16 +98,32 @@
               <div class="field"><label for="u-hrc">HR contact (email/phone)</label><input id="u-hrc" type="text" maxlength="80" placeholder="Email or phone"></div>
             </div>
             <div class="two-col">
-              <div class="field"><label for="u-date">Date</label><input id="u-date" type="date"></div>
+              <div class="field"><label for="u-date">Date contacted</label><input id="u-date" type="date"></div>
               <div class="field"><label for="u-status">Status</label>
                 <select id="u-status"><option value="">Select</option><option>Applied</option><option>Recruiter contacted</option><option>Interview scheduled</option><option>Interviewed</option><option>Awaiting response</option><option>Offer</option><option>Rejected</option></select>
               </div>
             </div>
+            <p class="sub" style="margin:18px 0 2px;font-weight:600;color:var(--ink)">What the recruiter asked</p>
+            <div class="two-col">
+              <div class="field"><label for="u-notice">Notice period</label><input id="u-notice" type="text" maxlength="40" placeholder="e.g. 30 days / immediate"></div>
+              <div class="field"><label for="u-idate">Interview date</label><input id="u-idate" type="date"></div>
+            </div>
+            <div class="two-col">
+              <div class="field"><label for="u-cctc">Current CTC (CCTC)</label><input id="u-cctc" type="text" maxlength="30" placeholder="e.g. 12 LPA"></div>
+              <div class="field"><label for="u-ectc">Expected CTC (ECTC)</label><input id="u-ectc" type="text" maxlength="30" placeholder="e.g. 18 LPA"></div>
+            </div>
             <div class="field"><label for="u-notes">Notes</label><input id="u-notes" type="text" maxlength="500" placeholder="Anything to follow up on"></div>
-            <button class="btn btn-v btn-sm" id="u-save" type="submit" style="margin-top:18px">Add update</button>
+            <div style="display:flex;gap:10px;align-items:center;margin-top:18px">
+              <button class="btn btn-v btn-sm" id="u-save" type="submit">Add update</button>
+              <button class="btn btn-o btn-sm hidden" id="u-cancel" type="button">Cancel edit</button>
+            </div>
             <div class="msg" id="u-msg" style="margin-top:14px"></div>
           </form>
           <div class="upd-list" id="updList"></div>
+          <div class="pager hidden" id="updPager">
+            <span class="pinfo" id="updInfo"></span>
+            <span class="pbtns"><button class="btn-mini" id="updPrev" type="button">Prev</button><button class="btn-mini" id="updNext" type="button">Next</button></span>
+          </div>
         </div>
       </section>
 
@@ -147,8 +164,19 @@
 <script src="assets/js/support.js" defer></script>
 <script type="module">
 import { CONFIGURED, API_BASE, onUser, signOutUser, apiFetch, me, twoFA, resetPassword } from "./assets/js/auth.js";
+import { COUNTRIES, flagOf } from "./assets/js/countries.js";
 const $ = (id) => document.getElementById(id);
 let current = null;
+
+// Populate country-code dropdown (India selected by default).
+$("pf-ccode").innerHTML = COUNTRIES.map(([iso,dial,name]) => `<option value="${dial}" data-iso="${iso}"${iso==="IN"?" selected":""}>${flagOf(iso)} ${dial}</option>`).join("");
+// Longest dial codes first so phone parsing matches greedily.
+const DIALS = [...new Set(COUNTRIES.map(c=>c[1]))].sort((a,b)=>b.length-a.length);
+function splitPhone(full){
+  const s = String(full||"").replace(/\s/g,"");
+  for (const d of DIALS) if (s.startsWith(d)) return { code:d, num:s.slice(d.length) };
+  return { code:"+91", num:s.replace(/^\+/,"") };
+}
 
 $("signout").onclick = async () => { await signOutUser(); location.replace("login.html"); };
 if (!CONFIGURED) location.replace("login.html");
@@ -201,7 +229,8 @@ function render(p){
   document.querySelectorAll(".buy-plan").forEach(b=>b.style.display=active?"none":"");
   if (active) $("topupCard").classList.remove("hidden");
   // prefill details
-  $("pf-name").value=p.displayName||""; $("pf-phone").value=(p.phone||"").replace(/^\+91/,"");
+  $("pf-name").value=p.displayName||"";
+  const ph=splitPhone(p.phone||""); $("pf-ccode").value=ph.code; $("pf-phone").value=ph.num;
   if(p.role)$("pf-role").value=p.role; if(p.interestedIn)$("pf-want").value=p.interestedIn;
   if(p.bestTime)$("pf-time").value=p.bestTime; $("pf-note").value=p.note||"";
   if(!p.profileComplete){ const pr=$("profilePrompt"); pr.style.display="block"; pr.className="msg info show"; pr.textContent="Please complete your details so we can start guiding you."; }
@@ -210,34 +239,65 @@ function render(p){
 $("profileForm").onsubmit = async (e) => {
   e.preventDefault();
   const m=$("pf-msg"), btn=$("pf-save"), lbl=btn.textContent;
-  const phone=$("pf-phone").value.replace(/\D/g,"");
-  if(phone && !/^[6-9]\d{9}$/.test(phone)){ m.className="msg err show"; m.textContent="Enter a valid 10-digit Indian mobile number."; return; }
+  const code=$("pf-ccode").value, digits=$("pf-phone").value.replace(/\D/g,"");
+  if(digits){
+    if(code==="+91" && !/^[6-9]\d{9}$/.test(digits)){ m.className="msg err show"; m.textContent="Enter a valid 10-digit Indian mobile number."; return; }
+    if(code!=="+91" && !/^\d{6,13}$/.test(digits)){ m.className="msg err show"; m.textContent="Enter a valid mobile number."; return; }
+  }
+  const phone=digits?code+digits:"";
   btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
-  try{ await apiFetch("/me/profile",{method:"POST",body:JSON.stringify({displayName:$("pf-name").value.trim(),role:$("pf-role").value,interestedIn:$("pf-want").value,bestTime:$("pf-time").value,note:$("pf-note").value.trim(),phone:phone?"+91"+phone:""})});
+  try{ await apiFetch("/me/profile",{method:"POST",body:JSON.stringify({displayName:$("pf-name").value.trim(),role:$("pf-role").value,interestedIn:$("pf-want").value,bestTime:$("pf-time").value,note:$("pf-note").value.trim(),phone})});
     m.className="msg ok show"; m.textContent="Details saved."; $("profilePrompt").style.display="none";
   }catch(err){ m.className="msg err show"; m.textContent=err.message||String(err); }
   finally{ btn.disabled=false; btn.textContent=lbl; }
 };
 
-// Daily updates
+// Daily updates (paginated history + edit, never delete)
+let allUpdates = [], updPage = 0; const PAGE = 8;
 async function loadUpdates(){
-  try{ const r=await apiFetch("/me/updates",{method:"GET"}); current._updatesLoaded=true; renderUpdates(r.updates||[]); }
-  catch(e){ $("updList").innerHTML='<div class="upd-empty">Couldn\'t load updates: '+(e.message||e)+'</div>'; }
+  try{ const r=await apiFetch("/me/updates",{method:"GET"}); current._updatesLoaded=true; allUpdates=r.updates||[]; updPage=0; renderPage(); }
+  catch(e){ $("updList").innerHTML='<div class="upd-empty">Couldn\'t load updates: '+esc(e.message||e)+'</div>'; }
 }
-function renderUpdates(list){
-  if(!list.length){ $("updList").innerHTML='<div class="upd-empty">No updates yet. Add your first one above.</div>'; return; }
-  $("updList").innerHTML = list.map(u=>`<div class="upd-row"><div class="top"><b>${esc(u.company)}</b><span class="date">${esc(u.date||"")}</span></div>
+function renderPage(){
+  const pager=$("updPager");
+  if(!allUpdates.length){ $("updList").innerHTML='<div class="upd-empty">No updates yet. Add your first one above.</div>'; pager.classList.add("hidden"); return; }
+  const pages=Math.ceil(allUpdates.length/PAGE);
+  if(updPage>pages-1) updPage=pages-1;
+  const slice=allUpdates.slice(updPage*PAGE,updPage*PAGE+PAGE);
+  $("updList").innerHTML = slice.map(u=>{
+    const chip=(l,v)=>v?`<span class="chip">${l}: ${esc(v)}</span>`:"";
+    return `<div class="upd-row"><div class="top"><b>${esc(u.company)}</b><span class="date">${esc(u.date||"")}</span></div>
     <div class="meta">${u.role?'<span>Role: '+esc(u.role)+'</span>':''}${u.status?'<span>Status: '+esc(u.status)+'</span>':''}${u.hrName?'<span>HR: '+esc(u.hrName)+'</span>':''}${u.hrContact?'<span>'+esc(u.hrContact)+'</span>':''}</div>
-    ${u.notes?'<div class="sub" style="margin-top:6px">'+esc(u.notes)+'</div>':''}</div>`).join("");
+    <div class="chips">${chip("Notice",u.noticePeriod)}${chip("Interview",u.interviewDate)}${chip("CCTC",u.currentCtc)}${chip("ECTC",u.expectedCtc)}</div>
+    ${u.notes?'<div class="sub" style="margin-top:8px">'+esc(u.notes)+'</div>':''}
+    <div class="acts"><button class="btn-mini" data-edit="${esc(u.id)}" type="button">Edit</button></div></div>`;
+  }).join("");
+  $("updList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>startEdit(b.getAttribute("data-edit")));
+  pager.classList.remove("hidden");
+  $("updInfo").textContent=`Showing ${updPage*PAGE+1} to ${Math.min(allUpdates.length,updPage*PAGE+PAGE)} of ${allUpdates.length}`;
+  $("updPrev").disabled=updPage===0; $("updNext").disabled=updPage>=pages-1;
 }
+$("updPrev").onclick=()=>{ if(updPage>0){updPage--;renderPage();} };
+$("updNext").onclick=()=>{ if(updPage<Math.ceil(allUpdates.length/PAGE)-1){updPage++;renderPage();} };
+function startEdit(id){
+  const u=allUpdates.find(x=>x.id===id); if(!u) return;
+  $("u-id").value=u.id; $("u-company").value=u.company||""; $("u-role").value=u.role||"";
+  $("u-hr").value=u.hrName||""; $("u-hrc").value=u.hrContact||""; $("u-date").value=u.date||"";
+  $("u-status").value=u.status||""; $("u-notice").value=u.noticePeriod||""; $("u-idate").value=u.interviewDate||"";
+  $("u-cctc").value=u.currentCtc||""; $("u-ectc").value=u.expectedCtc||""; $("u-notes").value=u.notes||"";
+  $("u-save").textContent="Save changes"; $("u-cancel").classList.remove("hidden");
+  $("updForm").scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("u-cancel").onclick=()=>resetUpdForm();
+function resetUpdForm(){ $("updForm").reset(); $("u-id").value=""; $("u-date").value=new Date().toISOString().slice(0,10); $("u-save").textContent="Add update"; $("u-cancel").classList.add("hidden"); }
 function esc(s){ return String(s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 $("updForm").onsubmit = async (e) => {
   e.preventDefault();
-  const m=$("u-msg"), btn=$("u-save"), lbl=btn.textContent; btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
-  try{ await apiFetch("/me/updates",{method:"POST",body:JSON.stringify({company:$("u-company").value.trim(),role:$("u-role").value.trim(),hrName:$("u-hr").value.trim(),hrContact:$("u-hrc").value.trim(),date:$("u-date").value,status:$("u-status").value,notes:$("u-notes").value.trim()})});
-    m.className="msg ok show"; m.textContent="Update added."; $("updForm").reset(); loadUpdates();
+  const m=$("u-msg"), btn=$("u-save"), lbl=btn.textContent; const editing=!!$("u-id").value; btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
+  try{ await apiFetch("/me/updates",{method:"POST",body:JSON.stringify({id:$("u-id").value||undefined,company:$("u-company").value.trim(),role:$("u-role").value.trim(),hrName:$("u-hr").value.trim(),hrContact:$("u-hrc").value.trim(),date:$("u-date").value,status:$("u-status").value,noticePeriod:$("u-notice").value.trim(),interviewDate:$("u-idate").value,currentCtc:$("u-cctc").value.trim(),expectedCtc:$("u-ectc").value.trim(),notes:$("u-notes").value.trim()})});
+    m.className="msg ok show"; m.textContent=editing?"Update saved.":"Update added."; resetUpdForm(); loadUpdates();
   }catch(err){ m.className="msg err show"; m.textContent=err.message||String(err); }
-  finally{ btn.disabled=false; btn.textContent=lbl; }
+  finally{ btn.disabled=false; btn.textContent=$("u-id").value?"Save changes":"Add update"; }
 };
 
 // Purchases

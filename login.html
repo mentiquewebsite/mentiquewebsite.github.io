@@ -156,7 +156,8 @@ async function startOtp(){
   if (!API_BASE) { location.replace("account.html"); return; } // no API → skip 2FA in dev
   $("step-auth").classList.add("hidden");
   $("step-otp").classList.remove("hidden");
-  try { const r = await twoFA.send(); $("otpSub").textContent = "We sent a 6-digit code to " + (r.sentTo || "your email") + "."; startResendCooldown(); }
+  startResendCooldown(); // lock resend the moment the code is requested
+  try { const r = await twoFA.send(); $("otpSub").textContent = "We sent a 6-digit code to " + (r.sentTo || "your email") + "."; }
   catch(e){ show($("otpMsg"), friendly(e), "err"); }
 }
 
@@ -167,9 +168,9 @@ $("otpForm").onsubmit = async (e) => {
 };
 $("resend").onclick = async () => {
   if (resendLock) return;
+  startResendCooldown(); // start countdown immediately on click
   try { await twoFA.send(); show($("otpMsg"), "Code resent.", "ok"); }
   catch(e){ show($("otpMsg"), friendly(e), "err"); }
-  startResendCooldown();
 };
 $("otpCancel").onclick = () => { $("step-otp").classList.add("hidden"); $("step-auth").classList.remove("hidden"); };
 

@@ -1,0 +1,48 @@
+// Country dial codes for the phone field. [ISO-2, dial, name].
+// Flag emoji is derived from the ISO code at runtime, so this stays compact.
+export const COUNTRIES = [
+  ["IN","+91","India"],["US","+1","United States"],["GB","+44","United Kingdom"],
+  ["AE","+971","United Arab Emirates"],["AU","+61","Australia"],["CA","+1","Canada"],
+  ["SG","+65","Singapore"],["DE","+49","Germany"],["FR","+33","France"],
+  ["NL","+31","Netherlands"],["IE","+353","Ireland"],["NZ","+64","New Zealand"],
+  ["SA","+966","Saudi Arabia"],["QA","+974","Qatar"],["KW","+965","Kuwait"],
+  ["OM","+968","Oman"],["BH","+973","Bahrain"],["MY","+60","Malaysia"],
+  ["JP","+81","Japan"],["CN","+86","China"],["HK","+852","Hong Kong"],
+  ["ZA","+27","South Africa"],["CH","+41","Switzerland"],["SE","+46","Sweden"],
+  ["NO","+47","Norway"],["DK","+45","Denmark"],["FI","+358","Finland"],
+  ["IT","+39","Italy"],["ES","+34","Spain"],["PT","+351","Portugal"],
+  ["BE","+32","Belgium"],["AT","+43","Austria"],["PL","+48","Poland"],
+  ["LK","+94","Sri Lanka"],["NP","+977","Nepal"],["BD","+880","Bangladesh"],
+  ["PK","+92","Pakistan"],["PH","+63","Philippines"],["ID","+62","Indonesia"],
+  ["TH","+66","Thailand"],["VN","+84","Vietnam"],["KR","+82","South Korea"],
+  ["BR","+55","Brazil"],["MX","+52","Mexico"],["AR","+54","Argentina"],
+  ["RU","+7","Russia"],["TR","+90","Turkey"],["EG","+20","Egypt"],
+  ["NG","+234","Nigeria"],["KE","+254","Kenya"],["GH","+233","Ghana"],
+  ["IL","+972","Israel"],["GR","+30","Greece"],["CZ","+420","Czechia"],
+  ["RO","+40","Romania"],["HU","+36","Hungary"],["UA","+380","Ukraine"],
+  ["TW","+886","Taiwan"],["MM","+95","Myanmar"],["KH","+855","Cambodia"],
+  ["MV","+960","Maldives"],["BT","+975","Bhutan"],["AF","+93","Afghanistan"],
+  ["CL","+56","Chile"],["CO","+57","Colombia"],["PE","+51","Peru"],
+  ["MA","+212","Morocco"],["DZ","+213","Algeria"],["TN","+216","Tunisia"],
+  ["ET","+251","Ethiopia"],["TZ","+255","Tanzania"],["UG","+256","Uganda"],
+  ["LU","+352","Luxembourg"],["IS","+354","Iceland"],["MT","+356","Malta"],
+  ["CY","+357","Cyprus"],["BG","+359","Bulgaria"],["HR","+385","Croatia"],
+  ["RS","+381","Serbia"],["SK","+421","Slovakia"],["SI","+386","Slovenia"],
+  ["LT","+370","Lithuania"],["LV","+371","Latvia"],["EE","+372","Estonia"],
+  ["JO","+962","Jordan"],["LB","+961","Lebanon"],["IQ","+964","Iraq"],
+  ["IR","+98","Iran"],["KZ","+7","Kazakhstan"],["UZ","+998","Uzbekistan"],
+  ["AZ","+994","Azerbaijan"],["GE","+995","Georgia"],["AM","+374","Armenia"],
+  ["FJ","+679","Fiji"],["MU","+230","Mauritius"],["ZM","+260","Zambia"],
+  ["ZW","+263","Zimbabwe"],["RW","+250","Rwanda"],["SN","+221","Senegal"],
+  ["CI","+225","Cote d'Ivoire"],["CM","+237","Cameroon"],["AO","+244","Angola"],
+  ["BO","+591","Bolivia"],["PY","+595","Paraguay"],["UY","+598","Uruguay"],
+  ["EC","+593","Ecuador"],["VE","+58","Venezuela"],["CR","+506","Costa Rica"],
+  ["PA","+507","Panama"],["DO","+1","Dominican Republic"],["JM","+1","Jamaica"],
+  ["BN","+673","Brunei"],["LA","+856","Laos"],["MN","+976","Mongolia"],
+  ["MO","+853","Macau"],["PG","+675","Papua New Guinea"],["BW","+267","Botswana"],
+  ["NA","+264","Namibia"],["MZ","+258","Mozambique"],["MG","+261","Madagascar"],
+];
+
+export function flagOf(iso) {
+  return iso.toUpperCase().replace(/./g, (c) => String.fromCodePoint(127397 + c.charCodeAt(0)));
+}

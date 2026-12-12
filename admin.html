@@ -76,6 +76,32 @@
     </div>
 
     <div class="card glass" style="margin-top:20px">
+      <h2>Manage a member</h2>
+      <p class="sub">Enable or disable a user's membership directly, for example when they paid by cash. Enabling grants their plan and 10,000 tokens if they have none.</p>
+      <form id="memForm" style="margin-top:12px">
+        <div class="two-col">
+          <div class="field"><label for="memail">User email</label><input id="memail" type="email" placeholder="user@email.com" required></div>
+          <div class="field"><label for="mplan">Plan</label>
+            <select id="mplan">
+              <option value="plan1">Plan 1 · ₹5,000 (no app support)</option>
+              <option value="plan2">Plan 2 · ₹7,500 (with app support)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-v btn-sm" id="memEnable" type="button">Enable membership</button>
+          <button class="btn btn-o btn-sm" id="memDisable" type="button">Disable membership</button>
+        </div>
+        <div class="toggle-line">
+          <label class="switch"><input type="checkbox" id="memReminder" checked><span class="sl"></span></label>
+          <span class="sub" style="margin:0">Send this user the nightly recruiter-update reminder email</span>
+          <button class="btn-mini" id="memReminderSave" type="button">Apply</button>
+        </div>
+      </form>
+      <div class="msg" id="memMsg" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card glass" style="margin-top:20px">
       <h2>Dashboard password</h2>
       <p class="sub">Change this admin account's password. We'll email a one-time code to confirm it's you.</p>
       <form id="pwForm" style="margin-top:12px">
@@ -138,6 +164,30 @@ $("creditForm").onsubmit = async (e) => {
     $("creditForm").reset();
   } catch(err){ m.className = "msg err show"; m.textContent = err.message || String(err); }
   finally { btn.disabled = false; btn.textContent = lbl; }
+};
+
+// Manage a member: enable/disable membership, toggle reminder emails
+async function memAction(action){
+  const m = $("memMsg"), email = $("memail").value.trim();
+  if (!email) { m.className="msg err show"; m.textContent="Enter the user's email first."; return; }
+  const btn = action==="enable" ? $("memEnable") : $("memDisable"); const lbl = btn.textContent;
+  btn.disabled = true; btn.innerHTML='<span class="spin"></span>';
+  try {
+    const r = await apiFetch("/admin/membership", { method:"POST", body: JSON.stringify({ email, action, plan: $("mplan").value }) });
+    m.className="msg ok show"; m.textContent = action==="enable" ? `Membership enabled for ${email} on ${r.plan}.` : `Membership disabled for ${email}.`;
+    adminStats().then(s => { $("s-active").textContent = s.activeMembers; $("s-plan1").textContent = s.plan1; $("s-plan2").textContent = s.plan2; }).catch(()=>{});
+  } catch(err){ m.className="msg err show"; m.textContent = err.message || String(err); }
+  finally { btn.disabled = false; btn.textContent = lbl; }
+}
+$("memEnable").onclick = () => memAction("enable");
+$("memDisable").onclick = () => memAction("disable");
+$("memReminderSave").onclick = async () => {
+  const m = $("memMsg"), email = $("memail").value.trim();
+  if (!email) { m.className="msg err show"; m.textContent="Enter the user's email first."; return; }
+  try {
+    await apiFetch("/admin/reminders", { method:"POST", body: JSON.stringify({ email, enabled: $("memReminder").checked }) });
+    m.className="msg ok show"; m.textContent = `Reminder emails ${$("memReminder").checked ? "enabled" : "disabled"} for ${email}.`;
+  } catch(err){ m.className="msg err show"; m.textContent = err.message || String(err); }
 };
 
 // OTP-gated password change (two steps: send code, then verify + update)
