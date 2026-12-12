@@ -3,6 +3,5 @@ Allow: /
 # Private app pages (also noindex via meta)
 Disallow: /login.html
 Disallow: /account.html
-Disallow: /admin.html
 
 Sitemap: https://mentique.online/sitemap.xml
