@@ -25,22 +25,10 @@
 <div class="app-wrap">
   <div id="loading" class="card glass"><span class="spin"></span> Loading your account…</div>
 
-  <!-- Email verification gate -->
-  <div id="verifyGate" class="card glass verify-card hidden">
-    <div class="vi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></div>
-    <h1>Verify your email</h1>
-    <p class="sub" style="max-width:40ch;margin:10px auto 0">We've sent a verification link to <b id="vEmail"></b>. Please click it, then come back and continue.</p>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px">
-      <button class="btn btn-v btn-sm" id="vCheck">I've verified — continue</button>
-      <button class="btn btn-o btn-sm" id="vResend">Resend email</button>
-    </div>
-    <div class="msg" id="vMsg" style="margin-top:16px;text-align:left"></div>
-  </div>
-
   <!-- Dashboard -->
   <div id="dash" class="dash hidden">
     <nav class="side glass">
-      <div class="side-user"><b id="su-name">—</b><small id="su-email">—</small></div>
+      <div class="side-user"><b id="su-name">-</b><small id="su-email">-</small></div>
       <a class="nav-item on" data-panel="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="lbl">Overview</span></a>
       <a class="nav-item" data-panel="details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4.5-6 8-6s7 2 8 6"/></svg><span class="lbl">My details</span></a>
       <a class="nav-item" data-panel="updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><span class="lbl">Daily updates</span></a>
@@ -58,9 +46,9 @@
           <div class="msg" id="payReturn" style="margin-top:14px"></div>
         </div>
         <div class="grid-cards" style="margin-top:20px">
-          <div class="stat-card glass"><div class="k">Interview tokens</div><div class="v" id="tokens">—</div><div class="token-bar"><i id="tokenFill" style="width:0"></i></div><div class="d">of 10,000</div></div>
-          <div class="stat-card glass"><div class="k">Interviews attended</div><div class="v" id="attended">—</div><div class="d">through Mentique</div></div>
-          <div class="stat-card glass"><div class="k">Membership</div><div class="v" id="membership" style="font-size:1.5rem">—</div><div class="d" id="planName"></div></div>
+          <div class="stat-card glass"><div class="k">Interview tokens</div><div class="v" id="tokens">-</div><div class="token-bar"><i id="tokenFill" style="width:0"></i></div><div class="d">of 10,000</div></div>
+          <div class="stat-card glass"><div class="k">Interviews attended</div><div class="v" id="attended">-</div><div class="d">through Mentique</div></div>
+          <div class="stat-card glass"><div class="k">Membership</div><div class="v" id="membership" style="font-size:1.5rem">-</div><div class="d" id="planName"></div></div>
         </div>
       </section>
 
@@ -86,7 +74,7 @@
               </div>
             </div>
             <div class="field"><label for="pf-time">Best time to call</label>
-              <select id="pf-time"><option value="">Any time</option><option>Morning (9am–12pm)</option><option>Afternoon (12pm–4pm)</option><option>Evening (4pm–8pm)</option></select>
+              <select id="pf-time"><option value="">Any time</option><option>Morning (9am-12pm)</option><option>Afternoon (12pm-4pm)</option><option>Evening (4pm-8pm)</option></select>
             </div>
             <div class="field"><label for="pf-note">Anything else we should know?</label><input id="pf-note" type="text" maxlength="500" placeholder="Optional message"></div>
             <button class="btn btn-v btn-sm" id="pf-save" type="submit" style="margin-top:18px">Save details</button>
@@ -158,7 +146,7 @@
 <script src="assets/js/theme-toggle.js" defer></script>
 <script src="assets/js/support.js" defer></script>
 <script type="module">
-import { CONFIGURED, API_BASE, onUser, signOutUser, apiFetch, me, twoFA, resetPassword, resendVerification, reloadUser } from "./assets/js/auth.js";
+import { CONFIGURED, API_BASE, onUser, signOutUser, apiFetch, me, twoFA, resetPassword } from "./assets/js/auth.js";
 const $ = (id) => document.getElementById(id);
 let current = null;
 
@@ -184,16 +172,6 @@ onUser(async (u) => {
   $("su-email").textContent = u.email || "";
   $("hello").textContent = "Hi " + (u.displayName ? u.displayName.split(" ")[0] : "there");
 
-  // Email verification gate (password accounts only; Google is pre-verified)
-  if (isPassword && !u.emailVerified) {
-    // Note: the verification email was already sent at signup — don't auto-send again
-    // (that triggers Firebase "too many requests"). The user can Resend, with a 30s cooldown.
-    $("loading").classList.add("hidden");
-    $("vEmail").textContent = u.email || "your email";
-    $("verifyGate").classList.remove("hidden");
-    return;
-  }
-
   if (!API_BASE) { $("loading").classList.add("hidden"); $("dash").classList.remove("hidden");
     $("apiNote").style.display="block"; $("apiNote").className="msg info show"; $("apiNote").textContent="Your plan and tokens will appear once the API is connected."; return; }
   try {
@@ -203,20 +181,6 @@ onUser(async (u) => {
     handlePayReturn();
   } catch(e){ $("loading").innerHTML=""; $("apiNote").style.display="block"; $("apiNote").className="msg err show"; $("apiNote").textContent="Couldn't load your account: "+(e.message||e); }
 });
-
-// Shared 30-second cooldown for "resend" buttons (with visible countdown)
-function cooldown(btn, secs, baseLabel){
-  var n = secs; btn.disabled = true; btn.textContent = baseLabel + " (" + n + "s)";
-  var t = setInterval(function(){ n--; if (n <= 0){ clearInterval(t); btn.disabled = false; btn.textContent = baseLabel; } else btn.textContent = baseLabel + " (" + n + "s)"; }, 1000);
-}
-
-// Verify gate buttons
-$("vResend").onclick = async () => {
-  const m = $("vMsg");
-  try { await resendVerification(); m.className="msg ok show"; m.textContent="Verification email sent. Check your inbox (and spam)."; cooldown($("vResend"), 30, "Resend email"); }
-  catch(e){ const msg=String(e.message||e); m.className="msg err show"; m.textContent = msg.includes("too-many-requests") ? "Please wait a little before requesting another email." : msg; cooldown($("vResend"), 30, "Resend email"); }
-};
-$("vCheck").onclick = async () => { const u = await reloadUser(); if (u && u.emailVerified) location.reload(); else { $("vMsg").className="msg info show"; $("vMsg").textContent="Not verified yet — click the link in your email, then try again."; } };
 
 function render(p){
   const enrolled = p.plan === "plan1" || p.plan === "plan2";
@@ -230,8 +194,8 @@ function render(p){
   $("planName").textContent = enrolled ? (names[p.plan]+(p.appSupport?" · app support":"")) : "No active plan";
   if (enrolled) $("box-plan"+p.plan.slice(-1)).classList.add("active");
   const tag=$("statusTag");
-  if (canInterview) tag.innerHTML='<span class="pill-tag ok">● You can attend interviews — '+p.tokens.toLocaleString("en-IN")+' tokens available</span>';
-  else if (processing) tag.innerHTML='<span class="pill-tag warn">● Payment received — activating within 24 hours</span>';
+  if (canInterview) tag.innerHTML='<span class="pill-tag ok">● You can attend interviews. '+p.tokens.toLocaleString("en-IN")+' tokens available</span>';
+  else if (processing) tag.innerHTML='<span class="pill-tag warn">● Payment received, activating within 24 hours</span>';
   else if (active) tag.innerHTML='<span class="pill-tag warn">● Active, but no interview tokens left</span>';
   else tag.innerHTML='<span class="pill-tag none">● Not enrolled yet</span>';
   document.querySelectorAll(".buy-plan").forEach(b=>b.style.display=active?"none":"");
@@ -300,7 +264,7 @@ async function handlePayReturn(){
   const el=$("payReturn");
   try{ const s=await apiFetch("/pay/status?id="+encodeURIComponent(id),{method:"GET"});
     if(s.status==="paid"||s.status==="processing"){ el.className="msg ok show"; el.textContent="Payment received. Your membership and tokens will reflect within 24 hours."; }
-    else if(s.status==="credited"){ el.className="msg ok show"; el.textContent="Payment complete — your account is updated."; }
+    else if(s.status==="credited"){ el.className="msg ok show"; el.textContent="Payment complete. Your account is updated."; }
     else if(s.status==="failed"){ el.className="msg err show"; el.textContent="That payment didn't go through. Please try again."; }
   }catch{}
 }

@@ -41,7 +41,8 @@ export async function signUpEmail(email, password, name) {
   requireConfig();
   const res = await createUserWithEmailAndPassword(auth, email, password);
   if (name) await updateProfile(res.user, { displayName: name });
-  try { await sendEmailVerification(res.user); } catch {}
+  // Email ownership is proven by the OTP code (sent via our own mail), so we don't
+  // send Firebase's separate verification-link email.
   return res.user;
 }
 

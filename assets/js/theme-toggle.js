@@ -1,4 +1,4 @@
-/* Shared light/dark toggle for app pages — mirrors the homepage (localStorage key "mq-theme"). */
+/* Shared light/dark toggle for app pages. Mirrors the homepage (localStorage key "mq-theme"). */
 (function () {
   function isDark() {
     var a = document.documentElement.getAttribute("data-theme");

@@ -1,4 +1,4 @@
-// Firebase WEB config — these values are public-safe (not secrets).
+// Firebase web config (these values are public-safe, not secrets).
 export const firebaseConfig = {
   apiKey: "AIzaSyAWWTGVEN87Ak1_1D3Ipdi_2JAwwAJijWg",
   authDomain: "mentique.firebaseapp.com",
