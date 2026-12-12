@@ -61,6 +61,17 @@ export async function resetPassword(email) {
   await sendPasswordResetEmail(auth, email);
 }
 
+export async function resendVerification() {
+  requireConfig();
+  if (auth.currentUser) await sendEmailVerification(auth.currentUser);
+}
+
+export async function reloadUser() {
+  requireConfig();
+  if (auth.currentUser) await auth.currentUser.reload();
+  return auth.currentUser;
+}
+
 // Re-authenticate an email/password user (needed before a sensitive change).
 export async function reauthEmail(currentPassword) {
   requireConfig();

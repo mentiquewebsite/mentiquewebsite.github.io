@@ -48,7 +48,7 @@
     </div>
 
     <div class="card glass" style="margin-top:20px">
-      <h2>Enrol a user</h2>
+      <h2>Enroll a user</h2>
       <p class="sub">Set a user's plan and grant 10,000 interview tokens. The user must already have an account.</p>
       <form id="enrollForm" style="margin-top:12px">
         <div class="field"><label for="eemail">User email</label><input id="eemail" type="email" placeholder="user@email.com" required></div>
@@ -58,7 +58,7 @@
             <option value="plan2">Plan 2 · ₹7,500 (with app support)</option>
           </select>
         </div>
-        <button class="btn btn-v btn-sm" id="enrollBtn" type="submit" style="margin-top:16px">Enrol &amp; grant 10,000 tokens</button>
+        <button class="btn btn-v btn-sm" id="enrollBtn" type="submit" style="margin-top:16px">Enroll &amp; grant 10,000 tokens</button>
       </form>
       <div class="msg" id="enrollMsg" style="margin-top:14px"></div>
     </div>
@@ -167,5 +167,6 @@ $("pwForm").onsubmit = async (e) => {
   } finally { btn.disabled = false; btn.textContent = pwStage === 1 ? "Update password" : "Send code"; }
 };
 </script>
+<script src="assets/js/support.js" defer></script>
 </body>
 </html>
