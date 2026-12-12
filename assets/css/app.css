@@ -108,6 +108,7 @@ table.simple th{color:var(--ink-2);font-weight:500;font-size:.8rem}
 /* ----- responsive: keep everything from overlapping on small screens ----- */
 .app-top .bar{flex-wrap:nowrap;min-width:0}
 .app-top .who{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
+.app-top #themeBtn{margin-left:0;flex:none}
 .app-top .btn{flex:none}
 .card,.stat-card,.plan-box{min-width:0;overflow-wrap:anywhere}
 .stat-card .v,.card h1{overflow-wrap:anywhere}
