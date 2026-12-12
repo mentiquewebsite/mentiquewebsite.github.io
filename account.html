@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My account | Mentique</title>
 <meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem("mq-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,6 +50,42 @@
         <div class="v" id="membership" style="font-size:1.5rem">—</div>
         <div class="d" id="planName"></div>
       </div>
+    </div>
+
+    <div class="card glass" style="margin-top:20px">
+      <h2>Your details</h2>
+      <p class="sub">These help us guide and place you. You can update them any time.</p>
+      <div class="msg" id="profilePrompt" style="margin-top:12px;display:none"></div>
+      <form id="profileForm">
+        <div class="field"><label for="pf-name">Full name</label><input id="pf-name" type="text" maxlength="60" autocomplete="name" placeholder="Your name"></div>
+        <div class="field"><label for="pf-phone">Mobile number</label>
+          <div style="display:flex;gap:8px"><span style="display:flex;align-items:center;padding:0 14px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;color:var(--ink-2)">+91</span>
+          <input id="pf-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile"></div>
+        </div>
+        <div class="field"><label for="pf-role">I am a</label>
+          <select id="pf-role">
+            <option value="">Select</option>
+            <option>Student looking for my first job</option>
+            <option>Fresher looking for employment</option>
+            <option>Working professional wanting a job change</option>
+            <option>Professional moving to a new role or technology</option>
+            <option>Confused about my career direction</option>
+            <option>Someone who needs complete job-search support</option>
+          </select>
+        </div>
+        <div class="field"><label for="pf-want">Interested in</label>
+          <select id="pf-want">
+            <option value="">Select</option>
+            <option>Job Placement &amp; Mentorship Program</option>
+            <option>Career guidance only</option>
+            <option>Skill-gap guidance</option>
+            <option>Resume &amp; profile help</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <button class="btn btn-v btn-sm" id="pf-save" type="submit" style="margin-top:18px">Save details</button>
+        <div class="msg" id="pf-msg" style="margin-top:14px"></div>
+      </form>
     </div>
 
     <div class="card glass" style="margin-top:20px">
@@ -147,7 +184,34 @@ function render(p){
   // Show plan buttons only when not active; token top-up only when active.
   document.querySelectorAll(".buy-plan").forEach(b => b.style.display = active ? "none" : "");
   if (active) $("topupCard").classList.remove("hidden");
+
+  // Prefill the editable details form
+  $("pf-name").value = p.displayName || "";
+  $("pf-phone").value = (p.phone || "").replace(/^\+91/, "");
+  if (p.role) $("pf-role").value = p.role;
+  if (p.interestedIn) $("pf-want").value = p.interestedIn;
+  if (!p.profileComplete) {
+    const pr = $("profilePrompt"); pr.style.display = "block"; pr.className = "msg info show";
+    pr.textContent = "Please complete your details so we can start guiding you.";
+  }
 }
+
+document.getElementById("profileForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const m = $("pf-msg"), btn = $("pf-save"), lbl = btn.textContent;
+  const phone = $("pf-phone").value.replace(/\D/g, "");
+  if (phone && !/^[6-9]\d{9}$/.test(phone)) { m.className = "msg err show"; m.textContent = "Enter a valid 10-digit Indian mobile number."; return; }
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+  try {
+    await apiFetch("/me/profile", { method: "POST", body: JSON.stringify({
+      displayName: $("pf-name").value.trim(), role: $("pf-role").value,
+      interestedIn: $("pf-want").value, phone: phone ? "+91" + phone : "",
+    }) });
+    m.className = "msg ok show"; m.textContent = "Details saved.";
+    $("profilePrompt").style.display = "none";
+  } catch(err){ m.className = "msg err show"; m.textContent = err.message || String(err); }
+  finally { btn.disabled = false; btn.textContent = lbl; }
+};
 
 // ---- Purchases (PhonePe-ready; graceful when gateway not live yet) ----
 document.querySelectorAll(".buy-plan").forEach(btn => {

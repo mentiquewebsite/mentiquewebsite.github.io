@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Admin | Mentique</title>
 <meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem("mq-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,8 +27,8 @@
 
   <div id="denied" class="card glass hidden">
     <h1>Access restricted</h1>
-    <p class="sub">This page is for Mentique administrators. If you should have access, ask for the <code>admin</code> role to be granted to your account, then sign out and back in.</p>
-    <a class="btn btn-o btn-sm" href="account.html" style="margin-top:18px">Back to my account</a>
+    <p class="sub" id="deniedMsg">This dashboard is limited to the Mentique administrator account. Sign in with the admin email and complete the email verification step.</p>
+    <a class="btn btn-o btn-sm" href="login.html" style="margin-top:18px">Go to sign in</a>
   </div>
 
   <div id="panel" class="hidden">
@@ -38,7 +39,7 @@
 
     <div class="grid-cards" style="margin-top:20px">
       <div class="stat-card glass"><div class="k">Total users</div><div class="v" id="s-total">—</div><div class="d">signed-up accounts</div></div>
-      <div class="stat-card glass"><div class="k">Enrolled</div><div class="v" id="s-enrolled">—</div><div class="d">on a paid plan</div></div>
+      <div class="stat-card glass"><div class="k">Active members</div><div class="v" id="s-active">—</div><div class="d">membership active</div></div>
       <div class="stat-card glass"><div class="k">Attended interviews</div><div class="v" id="s-attended">—</div><div class="d">users with ≥1 interview</div></div>
       <div class="stat-card glass"><div class="k">Total interviews</div><div class="v" id="s-interviews">—</div><div class="d">sessions recorded</div></div>
       <div class="stat-card glass"><div class="k">Plan 1 · ₹5,000</div><div class="v" id="s-plan1">—</div><div class="d">no app support</div></div>
@@ -52,57 +53,118 @@
       <form id="enrollForm" style="margin-top:12px">
         <div class="field"><label for="eemail">User email</label><input id="eemail" type="email" placeholder="user@email.com" required></div>
         <div class="field"><label for="eplan">Plan</label>
-          <select id="eplan" style="width:100%;background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px;padding:13px 15px;color:var(--ink);font:inherit">
+          <select id="eplan">
             <option value="plan1">Plan 1 · ₹5,000 (no app support)</option>
             <option value="plan2">Plan 2 · ₹7,500 (with app support)</option>
           </select>
         </div>
-        <button class="btn btn-v btn-full" id="enrollBtn" type="submit">Enrol & grant 10,000 tokens</button>
+        <button class="btn btn-v btn-sm" id="enrollBtn" type="submit" style="margin-top:16px">Enrol &amp; grant 10,000 tokens</button>
       </form>
-      <div class="msg" id="enrollMsg"></div>
+      <div class="msg" id="enrollMsg" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card glass" style="margin-top:20px">
+      <h2>Add interview tokens</h2>
+      <p class="sub">Top up an existing user's token balance.</p>
+      <form id="creditForm" style="margin-top:12px">
+        <div class="field"><label for="cemail">User email</label><input id="cemail" type="email" placeholder="user@email.com" required></div>
+        <div class="field"><label for="ctokens">Tokens to add</label><input id="ctokens" type="number" min="1" step="1" placeholder="10000" required></div>
+        <button class="btn btn-o btn-sm" id="creditBtn" type="submit" style="margin-top:16px">Add tokens</button>
+      </form>
+      <div class="msg" id="creditMsg" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card glass" style="margin-top:20px">
+      <h2>Dashboard password</h2>
+      <p class="sub">Change this admin account's password. We'll email a one-time code to confirm it's you.</p>
+      <form id="pwForm" style="margin-top:12px">
+        <div class="field"><label for="np">New password</label><input id="np" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></div>
+        <div class="field"><label for="np2">Confirm new password</label><input id="np2" type="password" minlength="8" autocomplete="new-password"></div>
+        <div id="pwOtpRow" class="hidden">
+          <div class="field otp"><label for="pwcode">Email verification code</label><input id="pwcode" type="text" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code"></div>
+        </div>
+        <button class="btn btn-v btn-sm" id="pwBtn" type="submit" style="margin-top:16px">Send code</button>
+        <div class="msg" id="pwMsg" style="margin-top:14px"></div>
+      </form>
     </div>
   </div>
 </div>
 
 <script type="module">
-import { CONFIGURED, API_BASE, onUser, signOutUser, adminStats, adminEnroll, twoFA } from "./assets/js/auth.js";
+import { CONFIGURED, API_BASE, auth, onUser, signOutUser, adminStats, adminEnroll, apiFetch, twoFA, changePassword } from "./assets/js/auth.js";
 const $ = (id) => document.getElementById(id);
+const ADMIN_EMAIL = "mentique.support@gmail.com";
 $("signout").onclick = async () => { await signOutUser(); location.replace("login.html"); };
 
-if (!CONFIGURED || !API_BASE) {
-  $("loading").innerHTML = "The admin dashboard needs the API (Cloudflare Worker) connected. Set API_BASE in assets/js/firebase-config.js.";
-}
+if (!CONFIGURED || !API_BASE) $("loading").innerHTML = "The admin dashboard needs the API connected.";
 
 onUser(async (u) => {
-  if (!CONFIGURED) { location.replace("login.html"); return; }
-  if (!u) { location.replace("login.html"); return; }
+  if (!CONFIGURED || !u) { location.replace("login.html"); return; }
   if (!API_BASE) return;
-  const isPassword = u.providerData.some(p => p.providerId === "password");
-  if (isPassword && !twoFA.isOk()) { location.replace("login.html"); return; }
+  // Hard client-side gate: only the admin email, and always require the email OTP step.
+  if ((u.email || "").toLowerCase() !== ADMIN_EMAIL) { $("loading").classList.add("hidden"); $("denied").classList.remove("hidden"); return; }
+  if (!twoFA.isOk()) { location.replace("login.html"); return; }
   try {
     const s = await adminStats();
     $("loading").classList.add("hidden"); $("panel").classList.remove("hidden");
-    $("s-total").textContent = s.totalUsers; $("s-enrolled").textContent = s.enrolled;
+    $("s-total").textContent = s.totalUsers; $("s-active").textContent = s.activeMembers;
     $("s-attended").textContent = s.attendedInterviews; $("s-interviews").textContent = s.totalInterviews;
     $("s-plan1").textContent = s.plan1; $("s-plan2").textContent = s.plan2; $("s-leads").textContent = s.newLeads;
   } catch(e){
-    $("loading").classList.add("hidden");
-    if (String(e.message).includes("forbidden")) $("denied").classList.remove("hidden");
-    else { $("denied").classList.remove("hidden"); $("denied").querySelector("p").textContent = "Error: " + e.message; }
+    $("loading").classList.add("hidden"); $("denied").classList.remove("hidden");
+    if (!String(e.message).includes("forbidden")) $("deniedMsg").textContent = "Error: " + e.message;
   }
 });
 
 $("enrollForm").onsubmit = async (e) => {
   e.preventDefault();
-  const btn = $("enrollBtn"); btn.disabled = true; const lbl = btn.textContent; btn.innerHTML='<span class="spin"></span> Enrolling';
-  const m = $("enrollMsg");
+  const btn = $("enrollBtn"), lbl = btn.textContent, m = $("enrollMsg"); btn.disabled = true; btn.innerHTML='<span class="spin"></span>';
   try {
     const r = await adminEnroll($("eemail").value.trim(), $("eplan").value);
     m.className = "msg ok show"; m.textContent = `Enrolled ${$("eemail").value.trim()} on ${r.plan} with ${r.tokens.toLocaleString("en-IN")} tokens.`;
     $("enrollForm").reset();
-    adminStats().then(s => { $("s-enrolled").textContent = s.enrolled; $("s-plan1").textContent = s.plan1; $("s-plan2").textContent = s.plan2; }).catch(()=>{});
+    adminStats().then(s => { $("s-active").textContent = s.activeMembers; $("s-plan1").textContent = s.plan1; $("s-plan2").textContent = s.plan2; }).catch(()=>{});
   } catch(err){ m.className = "msg err show"; m.textContent = err.message || String(err); }
   finally { btn.disabled = false; btn.textContent = lbl; }
+};
+
+$("creditForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const btn = $("creditBtn"), lbl = btn.textContent, m = $("creditMsg"); btn.disabled = true; btn.innerHTML='<span class="spin"></span>';
+  try {
+    const r = await apiFetch("/admin/credit", { method:"POST", body: JSON.stringify({ email: $("cemail").value.trim(), tokens: Number($("ctokens").value) }) });
+    m.className = "msg ok show"; m.textContent = `Added ${r.added.toLocaleString("en-IN")} tokens. New balance: ${r.tokens.toLocaleString("en-IN")}.`;
+    $("creditForm").reset();
+  } catch(err){ m.className = "msg err show"; m.textContent = err.message || String(err); }
+  finally { btn.disabled = false; btn.textContent = lbl; }
+};
+
+// OTP-gated password change (two steps: send code, then verify + update)
+let pwStage = 0;
+$("pwForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const m = $("pwMsg"), btn = $("pwBtn");
+  const np = $("np").value, np2 = $("np2").value;
+  if (np.length < 8) { m.className="msg err show"; m.textContent="Password must be at least 8 characters."; return; }
+  if (np !== np2) { m.className="msg err show"; m.textContent="Passwords don't match."; return; }
+  btn.disabled = true; const lbl = btn.textContent; btn.innerHTML='<span class="spin"></span>';
+  try {
+    if (pwStage === 0) {
+      await twoFA.send();
+      $("pwOtpRow").classList.remove("hidden");
+      btn.textContent = "Update password"; pwStage = 1;
+      m.className="msg info show"; m.textContent="We emailed you a code. Enter it and press Update password.";
+    } else {
+      await twoFA.verify($("pwcode").value.trim());
+      await changePassword(np);
+      m.className="msg ok show"; m.textContent="Password updated.";
+      $("pwForm").reset(); $("pwOtpRow").classList.add("hidden"); btn.textContent="Send code"; pwStage = 0;
+    }
+  } catch(err){
+    const msg = String(err.message||err);
+    m.className="msg err show";
+    m.textContent = msg.includes("recent-login") ? "For security, sign out and sign in again, then change the password." : msg;
+  } finally { btn.disabled = false; btn.textContent = pwStage === 1 ? "Update password" : "Send code"; }
 };
 </script>
 </body>

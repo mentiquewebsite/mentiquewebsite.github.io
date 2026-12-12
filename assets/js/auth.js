@@ -7,6 +7,7 @@ import {
   createUserWithEmailAndPassword, signInWithEmailAndPassword,
   signOut, onAuthStateChanged, updateProfile,
   sendPasswordResetEmail, sendEmailVerification,
+  updatePassword, reauthenticateWithCredential, EmailAuthProvider,
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { firebaseConfig, API_BASE, CONFIGURED } from "./firebase-config.js";
 
@@ -58,6 +59,27 @@ export async function signOutUser() {
 export async function resetPassword(email) {
   requireConfig();
   await sendPasswordResetEmail(auth, email);
+}
+
+// Re-authenticate an email/password user (needed before a sensitive change).
+export async function reauthEmail(currentPassword) {
+  requireConfig();
+  const u = auth.currentUser;
+  const cred = EmailAuthProvider.credential(u.email, currentPassword);
+  await reauthenticateWithCredential(u, cred);
+}
+
+// Change the signed-in user's password. Caller should gate this behind OTP.
+export async function changePassword(newPassword, currentPassword) {
+  requireConfig();
+  try {
+    await updatePassword(auth.currentUser, newPassword);
+  } catch (e) {
+    if (String(e.message).includes("requires-recent-login") && currentPassword) {
+      await reauthEmail(currentPassword);
+      await updatePassword(auth.currentUser, newPassword);
+    } else throw e;
+  }
 }
 
 export async function getIdToken(force = false) {
