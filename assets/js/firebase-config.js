@@ -13,6 +13,6 @@ export const firebaseConfig = {
 // Base URL of the Cloudflare Worker API. Set after `wrangler deploy`.
 // Dev example: https://mentique-api.<your-subdomain>.workers.dev
 // Prod: https://api.mentique.in
-export const API_BASE = "";
+export const API_BASE = "https://mentique-api.mentique-support.workers.dev";
 
 export const CONFIGURED = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
