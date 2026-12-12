@@ -1,0 +1,14 @@
+{
+  "name": "Mentique — Job Placement & Career Mentorship",
+  "short_name": "Mentique",
+  "description": "Personal career mentorship and end-to-end job placement support.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07050f",
+  "theme_color": "#6c3be0",
+  "icons": [
+    { "src": "assets/img/logo-mark.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/favicon.png", "sizes": "any", "type": "image/png" }
+  ]
+}
