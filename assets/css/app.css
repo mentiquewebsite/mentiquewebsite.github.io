@@ -63,3 +63,26 @@
 table.simple{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
 table.simple th,table.simple td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
 table.simple th{color:var(--ink-2);font-weight:500;font-size:.8rem}
+
+/* ----- responsive: keep everything from overlapping on small screens ----- */
+.app-top .bar{flex-wrap:nowrap;min-width:0}
+.app-top .who{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
+.app-top .btn{flex:none}
+.card,.stat-card,.plan-box{min-width:0;overflow-wrap:anywhere}
+.stat-card .v,.card h1{overflow-wrap:anywhere}
+@media (max-width:620px){
+  .app-top .who{display:none}
+  .app-top .bar{padding:7px 7px 7px 14px;gap:8px}
+  .app-top .bar .brand img{height:24px}
+  .app-wrap{padding:100px 14px 64px}
+  .card{padding:20px}
+  .card h1{font-size:1.5rem}
+  .card h2{font-size:1.15rem}
+  .stat-card .v{font-size:2rem}
+  .divider{margin:18px 0}
+}
+@media (max-width:400px){
+  .btn-sm{padding:9px 12px;font-size:.82rem}
+  .app-top .bar{gap:6px}
+  .field.otp input{letter-spacing:.35em;font-size:1.2rem}
+}

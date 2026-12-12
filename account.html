@@ -29,6 +29,7 @@
       <h1 id="hello">Hi there</h1>
       <p class="sub" id="helloSub">Here's your Mentique account.</p>
       <div style="margin-top:16px" id="statusTag"></div>
+      <div class="msg" id="payReturn" style="margin-top:14px"></div>
     </div>
 
     <div class="grid-cards" style="margin-top:20px">
@@ -44,71 +45,75 @@
         <div class="d">through Mentique</div>
       </div>
       <div class="stat-card glass">
-        <div class="k">Your plan</div>
-        <div class="v" id="planName" style="font-size:1.5rem">—</div>
-        <div class="d" id="appSupport"></div>
+        <div class="k">Membership</div>
+        <div class="v" id="membership" style="font-size:1.5rem">—</div>
+        <div class="d" id="planName"></div>
       </div>
     </div>
 
     <div class="card glass" style="margin-top:20px">
       <h2>Plans</h2>
-      <p class="sub">One-time registration. Enrolment is confirmed by the Mentique team.</p>
+      <p class="sub">One-time registration fee. After payment, membership and tokens reflect within 24 hours.</p>
       <div class="plan-row">
         <div class="plan-box glass" id="box-plan1">
           <div class="label">Plan 1</div>
           <div class="price">₹5,000</div>
-          <div class="sub">Full placement & mentorship program.</div>
+          <div class="sub">Full placement &amp; mentorship program.</div>
+          <button class="btn btn-v btn-sm buy-plan" data-plan="plan1" style="margin-top:14px;width:100%">Enrol on Plan 1</button>
         </div>
         <div class="plan-box glass" id="box-plan2">
           <div class="label">Plan 2</div>
           <div class="price">₹7,500</div>
           <div class="sub">Everything in Plan 1 + Mentique interview app support.</div>
+          <button class="btn btn-v btn-sm buy-plan" data-plan="plan2" style="margin-top:14px;width:100%">Enrol on Plan 2</button>
         </div>
       </div>
-      <div class="msg info show" id="enrollNote" style="margin-top:18px">Not enrolled yet? <a class="link" href="index.html#book">Book a free demo</a> or contact the team to enrol.</div>
+      <div class="msg" id="buyMsg" style="margin-top:16px"></div>
+    </div>
+
+    <div class="card glass hidden" id="topupCard" style="margin-top:20px">
+      <h2>Need more interview tokens?</h2>
+      <p class="sub">Top up your balance for more interviews. Purchased tokens can take up to 24 hours to reflect.</p>
+      <button class="btn btn-o btn-sm" id="buyTokens" style="margin-top:14px">Buy more tokens</button>
+      <div class="msg" id="topupMsg" style="margin-top:14px"></div>
     </div>
 
     <div class="card glass" style="margin-top:20px">
       <h2>Security</h2>
-      <p class="sub" id="twofaState">Two-factor authentication (email code) protects password sign-ins.</p>
+      <p class="sub">Two-factor authentication (a one-time email code) protects password sign-ins. Keep your email secure.</p>
     </div>
   </div>
 
-  <div class="msg show" id="apiNote" style="margin-top:16px;display:none"></div>
+  <div class="msg" id="apiNote" style="margin-top:16px;display:none"></div>
 </div>
 
 <script type="module">
-import { CONFIGURED, API_BASE, onUser, signOutUser, me, twoFA } from "./assets/js/auth.js";
+import { CONFIGURED, API_BASE, onUser, signOutUser, apiFetch, me, twoFA } from "./assets/js/auth.js";
 const $ = (id) => document.getElementById(id);
 
 $("signout").onclick = async () => { await signOutUser(); location.replace("login.html"); };
-
 if (!CONFIGURED) { location.replace("login.html"); }
 
 onUser(async (u) => {
   if (!u) { location.replace("login.html"); return; }
   const isPassword = u.providerData.some(p => p.providerId === "password");
-  // Enforce 2FA for password sign-ins when the API is available
   if (isPassword && API_BASE && !twoFA.isOk()) { location.replace("login.html"); return; }
 
   $("who").textContent = u.displayName || u.email || "";
   $("hello").textContent = "Hi " + (u.displayName ? u.displayName.split(" ")[0] : "there");
 
   if (!API_BASE) {
-    // Degraded: show Firebase identity only
     $("loading").classList.add("hidden"); $("dash").classList.remove("hidden");
-    $("apiNote").style.display = "block";
-    $("apiNote").className = "msg info show";
-    $("apiNote").textContent = "Your plan and token balance will appear here once the API (Cloudflare Worker) is connected.";
-    renderProfile({ plan: "none", appSupport:false, tokens:0, interviewsAttended:0, admin:false });
+    $("apiNote").style.display = "block"; $("apiNote").className = "msg info show";
+    $("apiNote").textContent = "Your plan and token balance will appear here once the API is connected.";
     return;
   }
-
   try {
     const p = await me();
     $("loading").classList.add("hidden"); $("dash").classList.remove("hidden");
     if (p.admin) $("adminLink").classList.remove("hidden");
-    renderProfile(p);
+    render(p);
+    handlePayReturn();
   } catch(e){
     $("loading").innerHTML = "";
     $("apiNote").style.display="block"; $("apiNote").className="msg err show";
@@ -116,24 +121,70 @@ onUser(async (u) => {
   }
 });
 
-function renderProfile(p){
+function render(p){
   const enrolled = p.plan === "plan1" || p.plan === "plan2";
-  const canInterview = enrolled && p.tokens > 0;
+  const active = p.membership === "active";
+  const processing = p.membership === "processing";
+  const canInterview = active && p.tokens > 0;
 
   $("tokens").textContent = (p.tokens||0).toLocaleString("en-IN");
   $("tokenFill").style.width = Math.min(100, (p.tokens||0)/10000*100) + "%";
   $("attended").textContent = p.interviewsAttended || 0;
 
-  const names = { plan1:"Plan 1 · ₹5,000", plan2:"Plan 2 · ₹7,500", none:"Not enrolled" };
-  $("planName").textContent = names[p.plan] || "Not enrolled";
-  $("appSupport").textContent = p.plan === "plan2" ? "App support included" : (enrolled ? "No app support" : "");
+  const mLabels = { active:"Active", processing:"Processing", inactive:"Not enrolled" };
+  $("membership").textContent = mLabels[p.membership] || "Not enrolled";
+  const names = { plan1:"Plan 1 · ₹5,000", plan2:"Plan 2 · ₹7,500" };
+  $("planName").textContent = enrolled ? (names[p.plan] + (p.appSupport ? " · app support" : "")) : "No active plan";
 
-  if (enrolled) { $("box-plan"+p.plan.slice(-1)).classList.add("active"); $("enrollNote").style.display = "none"; }
+  if (enrolled) $("box-plan"+p.plan.slice(-1)).classList.add("active");
 
   const tag = $("statusTag");
   if (canInterview) tag.innerHTML = '<span class="pill-tag ok">● You can attend interviews — '+p.tokens.toLocaleString("en-IN")+' tokens available</span>';
-  else if (enrolled) tag.innerHTML = '<span class="pill-tag warn">● Enrolled, but no interview tokens left</span>';
+  else if (processing) tag.innerHTML = '<span class="pill-tag warn">● Payment received — activating within 24 hours</span>';
+  else if (active) tag.innerHTML = '<span class="pill-tag warn">● Active, but no interview tokens left</span>';
   else tag.innerHTML = '<span class="pill-tag none">● Not enrolled yet</span>';
+
+  // Show plan buttons only when not active; token top-up only when active.
+  document.querySelectorAll(".buy-plan").forEach(b => b.style.display = active ? "none" : "");
+  if (active) $("topupCard").classList.remove("hidden");
+}
+
+// ---- Purchases (PhonePe-ready; graceful when gateway not live yet) ----
+document.querySelectorAll(".buy-plan").forEach(btn => {
+  btn.onclick = async () => {
+    const m = $("buyMsg"); m.className = "msg info show"; m.textContent = "Starting…";
+    const lbl = btn.textContent; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+    try {
+      const r = await apiFetch("/pay/create", { method:"POST", body: JSON.stringify({ type:"plan", plan: btn.dataset.plan }) });
+      if (r.configured && r.redirectUrl) { location.href = r.redirectUrl; return; }
+      m.className = "msg info show";
+      m.innerHTML = (r.message || "Payment gateway launching soon.") + ' You can also <a class="link" href="index.html#book">book a demo</a> or reach us on WhatsApp to enrol.';
+    } catch(e){ m.className = "msg err show"; m.textContent = e.message || String(e); }
+    finally { btn.disabled = false; btn.textContent = lbl; }
+  };
+});
+
+$("buyTokens").onclick = async () => {
+  const m = $("topupMsg"); m.className = "msg info show"; m.textContent = "Checking…";
+  try {
+    const r = await apiFetch("/pay/create", { method:"POST", body: JSON.stringify({ type:"tokens", tokens: 10000 }) });
+    if (r.configured && r.redirectUrl) { location.href = r.redirectUrl; return; }
+    m.innerHTML = (r.message || "Token top-ups are launching soon.") + " Please contact Mentique to add tokens.";
+  } catch(e){ m.className = "msg info show"; m.textContent = (e.message || String(e)) + " Please contact Mentique to add tokens."; }
+};
+
+// ---- Handle return from the payment gateway (?pay=<txn>) ----
+async function handlePayReturn(){
+  const id = new URLSearchParams(location.search).get("pay");
+  if (!id) return;
+  const el = $("payReturn");
+  try {
+    const s = await apiFetch("/pay/status?id=" + encodeURIComponent(id), { method:"GET" });
+    if (s.status === "paid" || s.status === "processing") { el.className = "msg ok show"; el.textContent = "Payment received. Your membership and tokens will reflect within 24 hours."; }
+    else if (s.status === "credited") { el.className = "msg ok show"; el.textContent = "Payment complete — your account is updated."; }
+    else if (s.status === "failed") { el.className = "msg err show"; el.textContent = "That payment didn't go through. Please try again."; }
+    else { el.className = "msg info show"; el.textContent = "Payment status: " + s.status + "."; }
+  } catch { /* ignore */ }
 }
 </script>
 </body>
