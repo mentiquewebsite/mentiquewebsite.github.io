@@ -15,6 +15,7 @@
 </head>
 <body>
 <div class="app-top"><div class="bar">
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <a class="brand" href="index.html" aria-label="Mentique home"><img class="logo-d" src="assets/img/logo-dark.png" alt="Mentique"><img class="logo-l" src="assets/img/logo-light.png" alt="Mentique"></a>
   <span class="sp"></span>
   <button id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="Switch light or dark theme" title="Switch light / dark theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
@@ -132,8 +133,8 @@
         <div class="card glass">
           <div class="panel-head"><h1>Plans &amp; billing</h1><p class="sub">One-time registration fee. After payment, membership &amp; tokens reflect within 24 hours.</p></div>
           <div class="plan-row">
-            <div class="plan-box glass" id="box-plan1"><div class="label">Plan 1</div><div class="price">₹5,000</div><div class="sub">Full placement &amp; mentorship program.</div><button class="btn btn-v btn-sm buy-plan" data-plan="plan1" style="margin-top:14px;width:100%">Purchase Plan 1</button></div>
-            <div class="plan-box glass" id="box-plan2"><div class="label">Plan 2</div><div class="price">₹7,500</div><div class="sub">Everything in Plan 1 + Mentique interview app support.</div><button class="btn btn-v btn-sm buy-plan" data-plan="plan2" style="margin-top:14px;width:100%">Purchase Plan 2</button></div>
+            <div class="plan-box glass" id="box-plan1"><div class="label">Plan 1</div><div class="price">₹5,000</div><div class="sub">Full placement &amp; mentorship program.</div><button class="btn btn-v btn-sm buy-plan" data-plan="plan1" style="width:100%">Purchase Plan 1</button></div>
+            <div class="plan-box glass" id="box-plan2"><div class="label">Plan 2</div><div class="price">₹7,500</div><div class="sub">Everything in Plan 1 plus Mentique interview app support.</div><button class="btn btn-v btn-sm buy-plan" data-plan="plan2" style="width:100%">Purchase Plan 2</button></div>
           </div>
           <div class="msg" id="buyMsg" style="margin-top:16px"></div>
         </div>
@@ -181,6 +182,18 @@ function splitPhone(full){
 $("signout").onclick = async () => { await signOutUser(); location.replace("login.html"); };
 if (!CONFIGURED) location.replace("login.html");
 
+// Hamburger menu (small screens): toggle the sidebar dropdown
+const dash = document.getElementById("dash");
+$("menuBtn").onclick = () => {
+  const open = dash.classList.toggle("menu-open");
+  $("menuBtn").setAttribute("aria-expanded", open ? "true" : "false");
+};
+document.addEventListener("click", (e) => {
+  if (dash.classList.contains("menu-open") && !e.target.closest(".side") && !e.target.closest("#menuBtn")) {
+    dash.classList.remove("menu-open"); $("menuBtn").setAttribute("aria-expanded", "false");
+  }
+});
+
 // Sidebar navigation
 document.querySelectorAll(".nav-item").forEach(a => a.onclick = () => {
   document.querySelectorAll(".nav-item").forEach(x => x.classList.remove("on"));
@@ -188,6 +201,7 @@ document.querySelectorAll(".nav-item").forEach(a => a.onclick = () => {
   a.classList.add("on");
   document.querySelector('.panel[data-panel="'+a.dataset.panel+'"]').classList.add("on");
   if (a.dataset.panel === "updates" && !current?._updatesLoaded) loadUpdates();
+  dash.classList.remove("menu-open"); $("menuBtn").setAttribute("aria-expanded", "false"); // close after choosing
 });
 
 onUser(async (u) => {

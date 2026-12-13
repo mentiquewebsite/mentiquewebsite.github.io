@@ -53,10 +53,13 @@
 .pill-tag.warn{background:rgba(255,196,120,.14);color:#ffc478}
 .pill-tag.none{background:var(--glass);color:var(--ink-2)}
 
-.plan-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
-.plan-box{flex:1;min-width:220px;border-radius:var(--r);padding:20px;border:1px solid var(--line)}
+.plan-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px;align-items:stretch}
+.plan-box{display:flex;flex-direction:column;border-radius:var(--r);padding:22px;border:1px solid var(--line)}
 .plan-box.active{border-color:var(--violet-2);box-shadow:0 0 0 2px rgba(139,92,246,.3)}
-.plan-box .price{font-size:1.7rem;font-weight:700;margin:6px 0}
+.plan-box .label{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--violet-2)}
+.plan-box .price{font-size:1.9rem;font-weight:700;margin:6px 0}
+.plan-box .sub{flex:1 0 auto}
+.plan-box .buy-plan{margin-top:16px}
 
 .token-bar{height:12px;border-radius:999px;background:var(--bg-2);overflow:hidden;margin-top:12px}
 .token-bar i{display:block;height:100%;background:var(--grad)}
@@ -96,12 +99,19 @@ table.simple th{color:var(--ink-2);font-weight:500;font-size:.8rem}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:520px){.two-col{grid-template-columns:1fr}}
 
+/* hamburger menu button (shown on small screens; lives in the top bar) */
+.menu-btn{display:none;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;flex:none;transition:background .18s,border-color .18s}
+.menu-btn:hover{border-color:var(--violet-2)}
+.menu-btn svg{width:20px;height:20px}
+
 @media (max-width:860px){
   .dash{grid-template-columns:1fr;gap:16px}
-  .side{position:static;display:flex;flex-direction:row;overflow-x:auto;gap:4px;padding:8px}
-  .side .side-user{display:none}
-  .side .side-sep{display:none}
-  .side a.nav-item{white-space:nowrap;padding:9px 13px}
+  .menu-btn{display:inline-flex}
+  /* sidebar becomes a dropdown panel toggled by the hamburger, not a scroll strip */
+  .side{position:fixed;left:16px;right:16px;top:70px;z-index:65;flex-direction:column;display:none;max-width:340px;box-shadow:0 24px 60px -24px rgba(0,0,0,.6)}
+  .dash.menu-open .side{display:flex;animation:rise .2s ease both}
+  .side .side-user{display:block}
+  .side a.nav-item{white-space:nowrap;padding:12px 13px}
   .side a.nav-item span.lbl{display:inline}
 }
 
