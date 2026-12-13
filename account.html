@@ -134,7 +134,7 @@
 
             <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--text)">Resume</p>
             <div style="padding:14px 16px;border:1px solid rgba(128,128,128,.25);border-radius:12px">
-              <p class="sub" style="margin:0 0 10px">Upload your latest resume (PDF, DOC or DOCX, up to 4 MB) so Mentique can review it and prepare your profile.</p>
+              <p class="sub" style="margin:0 0 10px">Upload your latest resume (PDF, DOC or DOCX, up to 2 MB) so Mentique can review it and prepare your profile. You can upload up to 5 times a month.</p>
               <div id="resCurrent" class="sub" style="display:none;margin-bottom:10px">Current resume: <a id="resLink" class="link" href="#" target="_blank" rel="noopener">view</a></div>
               <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
                 <input id="pf-resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="font-size:.9rem">
@@ -490,7 +490,7 @@ $("resUpload").onclick = async () => {
   const f=input.files && input.files[0];
   if(!f){ m.className="msg err show"; m.textContent="Please choose a file first."; return; }
   if(!/\.(pdf|doc|docx)$/i.test(f.name)){ m.className="msg err show"; m.textContent="Resume must be a PDF, DOC or DOCX file."; return; }
-  if(f.size>4*1024*1024){ m.className="msg err show"; m.textContent="File is too large. Maximum size is 4 MB."; return; }
+  if(f.size>2*1024*1024){ m.className="msg err show"; m.textContent="File is too large. Maximum size is 2 MB."; return; }
   const b64=await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result)); r.onerror=()=>rej(new Error("Could not read the file")); r.readAsDataURL(f); });
   const lbl=btn.textContent; btn.disabled=true; btn.innerHTML='<span class="spin"></span>'; m.className="msg info show"; m.textContent="Uploading…";
   try{ const r=await apiFetch("/me/resume",{method:"POST",body:JSON.stringify({filename:f.name,dataBase64:b64})});
