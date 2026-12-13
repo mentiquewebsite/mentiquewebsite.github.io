@@ -1,41 +1,68 @@
-/* Mentique DEV theme ("Aurora") — loaded ONLY on dev.mentique.online, after style.css,
-   so it overrides the design tokens for a fresh look without touching the live site.
-   Emerald/teal/indigo palette, sharper radii, cleaner headings. */
+/* Mentique DEV theme ("Mono") — loaded ONLY on dev.mentique.online, after style.css.
+   Minimalist black & white, Google-clean and sober. Light mode is near-pure white/black;
+   dark mode is near-black with a subtle gradient glow. Smooth transitions throughout. */
 
+/* ---- Dark (default) ---- */
 :root{
-  --bg:#080c12; --bg-2:#0f1621; --bg-3:#17202e;
-  --glass:rgba(255,255,255,.04); --glass-2:rgba(255,255,255,.08); --line:rgba(140,220,210,.12); --line-2:rgba(140,220,210,.22);
-  --ink:#eaf5f2; --ink-2:#a9bcc5; --muted:#78909b; --on-ink:#04150f;
-  --violet:#2dd4bf; --violet-2:#5eead4; --pink:#fbbf24; --sky:#38bdf8; --ok:#34d399; --err:#fb7185;
-  --surf:rgba(8,12,18,.55); --nav-bg:rgba(15,22,33,.55); --nav-solid:rgba(15,22,33,.94);
-  --grad:linear-gradient(100deg,#5eead4 0%,#38bdf8 48%,#818cf8 100%);
-  --r:16px; --r-lg:26px;
+  --bg:#09090b; --bg-2:#141417; --bg-3:#1c1c20;
+  --glass:rgba(255,255,255,.028); --glass-2:rgba(255,255,255,.06); --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --ink:#fafafa; --ink-2:#a1a1aa; --muted:#71717a; --on-ink:#09090b;
+  --violet:#fafafa; --violet-2:#e4e4e7; --pink:#d4d4d8; --sky:#d4d4d8; --ok:#4ade80; --err:#f87171;
+  --surf:rgba(9,9,11,.6); --nav-bg:rgba(15,15,18,.6); --nav-solid:rgba(15,15,18,.95);
+  --grad:linear-gradient(100deg,#ffffff 0%,#a1a1aa 55%,#ffffff 100%);
+  --r:12px; --r-lg:20px;
 }
+/* ---- Light ---- */
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
-  --bg:#f4faf8; --bg-2:#e8f3ef; --bg-3:#dcefe8;
-  --glass:rgba(255,255,255,.66); --glass-2:rgba(255,255,255,.92); --line:rgba(13,120,110,.13); --line-2:rgba(13,120,110,.22);
-  --ink:#06211b; --ink-2:#395049; --muted:#6a8279; --on-ink:#ffffff;
-  --violet:#0d9488; --violet-2:#0f766e; --pink:#b45309; --sky:#0369a1; --ok:#0f8a62; --err:#be123c;
-  --surf:rgba(255,255,255,.74); --nav-bg:rgba(255,255,255,.68); --nav-solid:rgba(255,255,255,.96);
-  --grad:linear-gradient(100deg,#0d9488 0%,#0369a1 50%,#4f46e5 100%);
+  --bg:#ffffff; --bg-2:#f6f6f7; --bg-3:#ededef;
+  --glass:rgba(0,0,0,.018); --glass-2:rgba(0,0,0,.045); --line:rgba(0,0,0,.10); --line-2:rgba(0,0,0,.16);
+  --ink:#0a0a0a; --ink-2:#52525b; --muted:#8e8e97; --on-ink:#ffffff;
+  --violet:#111113; --violet-2:#18181b; --pink:#3f3f46; --sky:#3f3f46; --ok:#16a34a; --err:#dc2626;
+  --surf:rgba(255,255,255,.78); --nav-bg:rgba(255,255,255,.7); --nav-solid:rgba(255,255,255,.97);
+  --grad:linear-gradient(100deg,#09090b 0%,#52525b 55%,#09090b 100%);
 }}
 :root[data-theme="light"]{
-  --bg:#f4faf8; --bg-2:#e8f3ef; --bg-3:#dcefe8;
-  --glass:rgba(255,255,255,.66); --glass-2:rgba(255,255,255,.92); --line:rgba(13,120,110,.13); --line-2:rgba(13,120,110,.22);
-  --ink:#06211b; --ink-2:#395049; --muted:#6a8279; --on-ink:#ffffff;
-  --violet:#0d9488; --violet-2:#0f766e; --pink:#b45309; --sky:#0369a1; --ok:#0f8a62; --err:#be123c;
-  --surf:rgba(255,255,255,.74); --nav-bg:rgba(255,255,255,.68); --nav-solid:rgba(255,255,255,.96);
-  --grad:linear-gradient(100deg,#0d9488 0%,#0369a1 50%,#4f46e5 100%);
+  --bg:#ffffff; --bg-2:#f6f6f7; --bg-3:#ededef;
+  --glass:rgba(0,0,0,.018); --glass-2:rgba(0,0,0,.045); --line:rgba(0,0,0,.10); --line-2:rgba(0,0,0,.16);
+  --ink:#0a0a0a; --ink-2:#52525b; --muted:#8e8e97; --on-ink:#ffffff;
+  --violet:#111113; --violet-2:#18181b; --pink:#3f3f46; --sky:#3f3f46; --ok:#16a34a; --err:#dc2626;
+  --surf:rgba(255,255,255,.78); --nav-bg:rgba(255,255,255,.7); --nav-solid:rgba(255,255,255,.97);
+  --grad:linear-gradient(100deg,#09090b 0%,#52525b 55%,#09090b 100%);
 }
 
-/* A few component touches so it reads as a different system, not just a recolor */
-.serif{transform:none;letter-spacing:-.02em}            /* cleaner, un-skewed headings */
-.btn-v{background:var(--grad);color:#04150f;font-weight:700;border:none;box-shadow:0 10px 26px -12px rgba(45,212,191,.55)}
-.btn-v:not(:disabled):hover{box-shadow:0 14px 30px -12px rgba(56,189,248,.6)}
-.stat-card{position:relative;overflow:hidden}
-.stat-card::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--grad)}
-.plan-box.active{box-shadow:0 0 0 2px rgba(45,212,191,.4)}
-.pill-tag.ok{background:rgba(52,211,153,.16);color:var(--ok)}
+/* ---- Gradient background in dark; flat white in light ---- */
+body{
+  min-height:100vh; background-attachment:fixed;
+  background:
+    radial-gradient(1100px 640px at 80% -10%, rgba(99,102,241,.14), transparent 60%),
+    radial-gradient(820px 520px at 6% 2%, rgba(236,72,153,.08), transparent 55%),
+    radial-gradient(900px 700px at 50% 120%, rgba(56,189,248,.08), transparent 60%),
+    var(--bg) !important;
+  transition:background-color .4s ease, color .3s ease;
+}
+:root[data-theme="light"] body{ background:var(--bg) !important; }
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) body{ background:var(--bg) !important; }}
 
-/* Small DEV badge so staging is never mistaken for production */
-body::after{content:"DEV";position:fixed;right:14px;bottom:14px;z-index:200;font:700 .66rem/1 var(--f-mono,monospace);letter-spacing:.18em;color:var(--on-ink);background:var(--grad);padding:7px 10px;border-radius:8px;box-shadow:0 8px 20px -10px rgba(0,0,0,.6);pointer-events:none}
+/* ---- Sober monochrome components ---- */
+.serif{transform:none;letter-spacing:-.025em;font-weight:600}
+.btn-v{background:var(--violet);color:var(--on-ink);border:none;font-weight:600;box-shadow:0 8px 22px -12px rgba(0,0,0,.5)}
+.btn-v:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 12px 28px -12px rgba(0,0,0,.6)}
+.label::before,.pill-tag.ok{box-shadow:none}
+
+/* ---- Smooth, modern transitions (sober, not flashy) ---- */
+.card,.stat-card,.glass,.plan-box,.upd-row,.field input,.field select,.btn,.nav-item,.menu-btn{
+  transition:background-color .28s ease, border-color .28s ease, color .2s ease, transform .22s cubic-bezier(.22,1,.36,1), box-shadow .28s ease;
+}
+.stat-card:hover,.plan-box:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(0,0,0,.55)}
+a,.link{transition:color .2s ease, opacity .2s ease}
+.field input:focus,.field select:focus{box-shadow:0 0 0 3px rgba(127,127,127,.18)!important;border-color:var(--ink-2)!important}
+
+/* Thin hairline accent on stat cards instead of color */
+.stat-card{position:relative;overflow:hidden}
+.stat-card::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--ink);opacity:.5}
+.plan-box.active{border-color:var(--ink-2);box-shadow:0 0 0 1.5px var(--ink-2)}
+
+@media (prefers-reduced-motion:reduce){ body{transition:none} }
+
+/* DEV badge (monochrome) */
+body::after{content:"DEV";position:fixed;right:14px;bottom:14px;z-index:200;font:700 .64rem/1 var(--f-mono,monospace);letter-spacing:.2em;color:var(--on-ink);background:var(--ink);padding:7px 10px;border-radius:7px;box-shadow:0 8px 20px -10px rgba(0,0,0,.6);pointer-events:none}
