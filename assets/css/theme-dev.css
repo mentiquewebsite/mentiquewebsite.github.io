@@ -1,68 +1,116 @@
-/* Mentique DEV theme ("Mono") — loaded ONLY on dev.mentique.online, after style.css.
-   Minimalist black & white, Google-clean and sober. Light mode is near-pure white/black;
-   dark mode is near-black with a subtle gradient glow. Smooth transitions throughout. */
+/* ============================================================================
+   Mentique DEV theme — "Mono"
+   Loaded ONLY on dev.mentique.online (after style.css). Minimalist black & white,
+   Google-clean and sober; dark mode is near-black with a soft gradient glow.
+   This is a full design layer (tokens + components + motion), not just a recolor.
+   ========================================================================== */
 
-/* ---- Dark (default) ---- */
+/* ---------------- Tokens: Dark (default) ---------------- */
 :root{
   --bg:#09090b; --bg-2:#141417; --bg-3:#1c1c20;
-  --glass:rgba(255,255,255,.028); --glass-2:rgba(255,255,255,.06); --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+  --glass:rgba(255,255,255,.028); --glass-2:rgba(255,255,255,.06); --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.17);
   --ink:#fafafa; --ink-2:#a1a1aa; --muted:#71717a; --on-ink:#09090b;
   --violet:#fafafa; --violet-2:#e4e4e7; --pink:#d4d4d8; --sky:#d4d4d8; --ok:#4ade80; --err:#f87171;
-  --surf:rgba(9,9,11,.6); --nav-bg:rgba(15,15,18,.6); --nav-solid:rgba(15,15,18,.95);
+  --surf:rgba(9,9,11,.6); --nav-bg:rgba(16,16,19,.64); --nav-solid:rgba(16,16,19,.95);
   --grad:linear-gradient(100deg,#ffffff 0%,#a1a1aa 55%,#ffffff 100%);
-  --r:12px; --r-lg:20px;
+  --r:13px; --r-lg:22px;
 }
-/* ---- Light ---- */
+/* ---------------- Tokens: Light ---------------- */
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
   --bg:#ffffff; --bg-2:#f6f6f7; --bg-3:#ededef;
-  --glass:rgba(0,0,0,.018); --glass-2:rgba(0,0,0,.045); --line:rgba(0,0,0,.10); --line-2:rgba(0,0,0,.16);
+  --glass:rgba(0,0,0,.016); --glass-2:rgba(0,0,0,.04); --line:rgba(0,0,0,.09); --line-2:rgba(0,0,0,.15);
   --ink:#0a0a0a; --ink-2:#52525b; --muted:#8e8e97; --on-ink:#ffffff;
   --violet:#111113; --violet-2:#18181b; --pink:#3f3f46; --sky:#3f3f46; --ok:#16a34a; --err:#dc2626;
-  --surf:rgba(255,255,255,.78); --nav-bg:rgba(255,255,255,.7); --nav-solid:rgba(255,255,255,.97);
+  --surf:rgba(255,255,255,.8); --nav-bg:rgba(255,255,255,.72); --nav-solid:rgba(255,255,255,.97);
   --grad:linear-gradient(100deg,#09090b 0%,#52525b 55%,#09090b 100%);
 }}
 :root[data-theme="light"]{
   --bg:#ffffff; --bg-2:#f6f6f7; --bg-3:#ededef;
-  --glass:rgba(0,0,0,.018); --glass-2:rgba(0,0,0,.045); --line:rgba(0,0,0,.10); --line-2:rgba(0,0,0,.16);
+  --glass:rgba(0,0,0,.016); --glass-2:rgba(0,0,0,.04); --line:rgba(0,0,0,.09); --line-2:rgba(0,0,0,.15);
   --ink:#0a0a0a; --ink-2:#52525b; --muted:#8e8e97; --on-ink:#ffffff;
   --violet:#111113; --violet-2:#18181b; --pink:#3f3f46; --sky:#3f3f46; --ok:#16a34a; --err:#dc2626;
-  --surf:rgba(255,255,255,.78); --nav-bg:rgba(255,255,255,.7); --nav-solid:rgba(255,255,255,.97);
+  --surf:rgba(255,255,255,.8); --nav-bg:rgba(255,255,255,.72); --nav-solid:rgba(255,255,255,.97);
   --grad:linear-gradient(100deg,#09090b 0%,#52525b 55%,#09090b 100%);
 }
 
-/* ---- Gradient background in dark; flat white in light ---- */
+/* ---------------- Background: gradient glow in dark, flat white in light ---- */
 body{
   min-height:100vh; background-attachment:fixed;
   background:
-    radial-gradient(1100px 640px at 80% -10%, rgba(99,102,241,.14), transparent 60%),
-    radial-gradient(820px 520px at 6% 2%, rgba(236,72,153,.08), transparent 55%),
-    radial-gradient(900px 700px at 50% 120%, rgba(56,189,248,.08), transparent 60%),
+    radial-gradient(1200px 700px at 82% -12%, rgba(99,102,241,.13), transparent 60%),
+    radial-gradient(820px 520px at 4% 0%, rgba(236,72,153,.07), transparent 55%),
+    radial-gradient(1000px 760px at 50% 128%, rgba(56,189,248,.07), transparent 60%),
     var(--bg) !important;
   transition:background-color .4s ease, color .3s ease;
 }
 :root[data-theme="light"] body{ background:var(--bg) !important; }
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) body{ background:var(--bg) !important; }}
 
-/* ---- Sober monochrome components ---- */
-.serif{transform:none;letter-spacing:-.025em;font-weight:600}
-.btn-v{background:var(--violet);color:var(--on-ink);border:none;font-weight:600;box-shadow:0 8px 22px -12px rgba(0,0,0,.5)}
-.btn-v:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 12px 28px -12px rgba(0,0,0,.6)}
-.label::before,.pill-tag.ok{box-shadow:none}
+/* ---------------- Typography: tighter, more editorial ---------------- */
+h1,.hero h1{letter-spacing:-.035em;font-weight:700}
+h2{letter-spacing:-.03em}
+.serif{transform:none;letter-spacing:-.03em;font-weight:600}
+.lead{color:var(--ink-2);font-weight:400}
+.label{color:var(--ink-2)}
+.label::before{background:var(--ink-2);box-shadow:none;width:5px;height:5px}
 
-/* ---- Smooth, modern transitions (sober, not flashy) ---- */
-.card,.stat-card,.glass,.plan-box,.upd-row,.field input,.field select,.btn,.nav-item,.menu-btn{
-  transition:background-color .28s ease, border-color .28s ease, color .2s ease, transform .22s cubic-bezier(.22,1,.36,1), box-shadow .28s ease;
+/* ---------------- Nav ---------------- */
+.nav-in{box-shadow:0 10px 40px -24px rgba(0,0,0,.7)}
+.nav ul a.on{background:var(--glass-2);color:var(--ink)}
+.pill.glass{border-radius:999px}
+.pill b{color:var(--ink)}
+.nbadge{background:var(--ink);color:var(--on-ink);border:none}
+
+/* ---------------- Buttons: solid monochrome ---------------- */
+.btn-v{background:var(--violet);color:var(--on-ink);border:none;font-weight:600;box-shadow:0 10px 26px -14px rgba(0,0,0,.6)}
+.btn-v:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 14px 30px -14px rgba(0,0,0,.7)}
+.btn-w{background:var(--ink);color:var(--on-ink);border:none}
+.btn-o{background:var(--glass);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.btn-o:hover{background:var(--glass-2)}
+
+/* ---------------- Surfaces / cards ---------------- */
+.glass{backdrop-filter:blur(16px) saturate(1.1);-webkit-backdrop-filter:blur(16px) saturate(1.1)}
+.tile,.frow,.demo-card,.ait,.wach,.stats,.tbl-wrap,.glance,.guar{border-radius:var(--r-lg)}
+.tile{transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .28s ease}
+.tile:hover{transform:translateY(-4px);border-color:var(--line-2);box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+.frow{transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease}
+.frow:hover{transform:translateY(-3px);border-color:var(--line-2)}
+.tn{color:var(--muted);letter-spacing:.14em}
+.f-tag.ok{color:var(--ok)}
+.t-h{background:var(--ink);color:var(--on-ink)}
+.t-h .tn,.t-h p{color:rgba(130,130,140,.9)}
+
+/* ---------------- Stats ---------------- */
+.stats .stat b{letter-spacing:-.03em}
+.stats .stat b small{color:var(--ink-2)}
+.stats .stat span{color:var(--ink-2)}
+
+/* ---------------- Tables ---------------- */
+.resp th[scope=row] .rn{color:var(--muted)}
+.resp thead th{color:var(--ink-2)}
+
+/* ---------------- Marquee ---------------- */
+.marq{opacity:.9}
+.marq .t span{color:var(--muted)}
+
+/* ---------------- Desaturate decorative illustrations to keep it monochrome ---- */
+.viz,.demo3d,.aiapp,.wach-phone,.dz,.hz-card,.ob-card,.heroGL,#heroGL{filter:grayscale(1) contrast(1.02)}
+.frow[style*="--c"]{--c:var(--line-2) !important}
+
+/* ---------------- Motion: smooth, sober ---------------- */
+.card,.stat-card,.glass,.plan-box,.upd-row,.field input,.field select,.btn,.nav-item,.menu-btn,.tile,.frow,a,.link{
+  transition:background-color .28s ease, border-color .28s ease, color .2s ease, transform .22s cubic-bezier(.22,1,.36,1), box-shadow .28s ease, filter .25s ease;
 }
-.stat-card:hover,.plan-box:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(0,0,0,.55)}
-a,.link{transition:color .2s ease, opacity .2s ease}
-.field input:focus,.field select:focus{box-shadow:0 0 0 3px rgba(127,127,127,.18)!important;border-color:var(--ink-2)!important}
-
-/* Thin hairline accent on stat cards instead of color */
-.stat-card{position:relative;overflow:hidden}
-.stat-card::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--ink);opacity:.5}
-.plan-box.active{border-color:var(--ink-2);box-shadow:0 0 0 1.5px var(--ink-2)}
-
+.field input:focus,.field select:focus{box-shadow:0 0 0 3px rgba(127,127,127,.2)!important;border-color:var(--ink-2)!important}
 @media (prefers-reduced-motion:reduce){ body{transition:none} }
 
-/* DEV badge (monochrome) */
+/* ---------------- App pages (login/account) parity ---------------- */
+.stat-card{position:relative;overflow:hidden}
+.stat-card::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--ink);opacity:.5}
+.stat-card .k,.plan-box .label{color:var(--ink-2)}
+.plan-box.active{border-color:var(--ink-2);box-shadow:0 0 0 1.5px var(--ink-2)}
+.pill-tag.ok{background:rgba(74,222,128,.14);color:var(--ok)}
+.side a.nav-item.on{background:var(--glass-2)}
+
+/* ---------------- DEV badge ---------------- */
 body::after{content:"DEV";position:fixed;right:14px;bottom:14px;z-index:200;font:700 .64rem/1 var(--f-mono,monospace);letter-spacing:.2em;color:var(--on-ink);background:var(--ink);padding:7px 10px;border-radius:7px;box-shadow:0 8px 20px -10px rgba(0,0,0,.6);pointer-events:none}
