@@ -117,6 +117,7 @@ export const twoFA = {
   verify: (code) => apiFetch("/otp/verify", { method: "POST", body: JSON.stringify({ code }) }),
   markOk: () => sessionStorage.setItem("mq_2fa_ok", "1"),
   isOk: () => sessionStorage.getItem("mq_2fa_ok") === "1",
+  setEnabled: (enabled) => apiFetch("/me/mfa", { method: "POST", body: JSON.stringify({ enabled: !!enabled }) }),
 };
 
 export const me = () => apiFetch("/me", { method: "GET" });

@@ -56,16 +56,82 @@
       <!-- My details -->
       <section class="panel" data-panel="details">
         <div class="card glass">
-          <div class="panel-head"><h1>My details</h1><p class="sub">These help us guide and place you. Update them any time.</p></div>
-          <div class="msg" id="profilePrompt" style="margin-top:12px;display:none"></div>
+          <div class="panel-head"><h1>My details</h1><p class="sub">Your candidate joining and mentorship profile. Update it any time. Fields marked * are required.</p></div>
+          <div id="idStrip" style="display:none;margin:14px 0 4px;padding:12px 14px;border:1px solid rgba(128,128,128,.25);border-radius:12px;display:flex;flex-wrap:wrap;gap:22px;align-items:center">
+            <div><div class="sub" style="font-size:.72rem;text-transform:uppercase;letter-spacing:.06em">Candidate ID</div><div style="font-weight:700" id="idVal">-</div></div>
+            <div><div class="sub" style="font-size:.72rem;text-transform:uppercase;letter-spacing:.06em">Registration date</div><div style="font-weight:700" id="regVal">-</div></div>
+          </div>
+          <div class="msg info show" id="detailsNote" style="margin:10px 0 2px">Please give accurate, complete information. Mentique uses it to prepare your career roadmap, search and apply for roles, and speak to recruiters on your behalf. Salary figures should be your gross in-hand as per payslip, not the amount credited to your bank after tax.</div>
+          <div class="msg" id="profilePrompt" style="margin-top:10px;display:none"></div>
           <form id="profileForm" style="margin-top:6px">
+            <p class="sub" style="margin:18px 0 2px;font-weight:600;color:var(--text)">Personal details</p>
             <div class="two-col">
-              <div class="field"><label for="pf-name">Full name</label><input id="pf-name" type="text" maxlength="60" autocomplete="name" placeholder="Your name"></div>
-              <div class="field"><label for="pf-phone">Mobile number</label>
+              <div class="field"><label for="pf-name">Full name *</label><input id="pf-name" type="text" maxlength="60" autocomplete="name" placeholder="Your name" required></div>
+              <div class="field"><label for="pf-phone">Mobile number *</label>
                 <div class="phone-group"><select id="pf-ccode" class="ccode" aria-label="Country code"></select>
-                <input id="pf-phone" type="tel" inputmode="numeric" maxlength="14" placeholder="Mobile number"></div>
+                <input id="pf-phone" type="tel" inputmode="numeric" maxlength="14" placeholder="Mobile number" required></div>
               </div>
             </div>
+            <div class="two-col">
+              <div class="field"><label for="pf-whatsapp">WhatsApp number</label><input id="pf-whatsapp" type="tel" inputmode="numeric" maxlength="16" placeholder="If different from mobile"></div>
+              <div class="field"><label for="pf-email">Email address</label><input id="pf-email" type="email" placeholder="Your email" readonly></div>
+            </div>
+            <div class="two-col">
+              <div class="field"><label for="pf-dob">Date of birth *</label><input id="pf-dob" type="date" required></div>
+              <div class="field"><label for="pf-curloc">Current location</label><input id="pf-curloc" type="text" maxlength="80" placeholder="City"></div>
+            </div>
+            <div class="field"><label for="pf-address">Address *</label><input id="pf-address" type="text" maxlength="300" placeholder="Full address" required></div>
+
+            <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--text)">Education &amp; professional background</p>
+            <div class="two-col">
+              <div class="field"><label for="pf-totalexp">Total work experience</label><input id="pf-totalexp" type="text" maxlength="40" placeholder="e.g. 4 years"></div>
+              <div class="field"><label for="pf-relexp">Relevant experience</label><input id="pf-relexp" type="text" maxlength="40" placeholder="e.g. 3 years"></div>
+            </div>
+            <div class="two-col">
+              <div class="field"><label for="pf-qual">Highest qualification *</label><input id="pf-qual" type="text" maxlength="120" placeholder="e.g. B.E. Computer Science" required></div>
+              <div class="field"><label for="pf-qualpct">Passing year &amp; percentage</label><input id="pf-qualpct" type="text" maxlength="60" placeholder="e.g. 2020, 72%"></div>
+            </div>
+            <div class="two-col">
+              <div class="field"><label for="pf-tenth">10th passing year &amp; percentage</label><input id="pf-tenth" type="text" maxlength="60" placeholder="e.g. 2012, 85%"></div>
+              <div class="field"><label for="pf-twelfth">12th passing year &amp; percentage</label><input id="pf-twelfth" type="text" maxlength="60" placeholder="e.g. 2014, 78%"></div>
+            </div>
+            <div class="two-col">
+              <div class="field"><label for="pf-cctc">Current CTC (fixed + variable)</label><input id="pf-cctc" type="text" maxlength="40" placeholder="Gross in-hand, e.g. 12 LPA"></div>
+              <div class="field"><label for="pf-ectc">Expected CTC (fixed)</label><input id="pf-ectc" type="text" maxlength="40" placeholder="e.g. 18 LPA"></div>
+            </div>
+            <div class="two-col">
+              <div class="field"><label for="pf-lwd">If serving, last working day (LWD)</label><input id="pf-lwd" type="date"></div>
+              <div class="field"><label for="pf-uan">Do you have UAN / Form 16?</label>
+                <select id="pf-uan"><option value="">Select</option><option>Yes</option><option>No</option></select>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field"><label for="pf-offer">Holding any offer? (fixed CTC)</label><input id="pf-offer" type="text" maxlength="60" placeholder="No, or the offered fixed CTC"></div>
+              <div class="field"><label for="pf-linkedin">LinkedIn profile URL</label><input id="pf-linkedin" type="url" maxlength="200" placeholder="https://linkedin.com/in/..."></div>
+            </div>
+            <div class="field"><label for="pf-prefloc">Preferred locations</label><input id="pf-prefloc" type="text" maxlength="160" placeholder="e.g. Pune, Bengaluru, Remote"></div>
+
+            <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--text)">Career goal &amp; target role</p>
+            <div class="two-col">
+              <div class="field"><label for="pf-ctitle">Current job title / role</label><input id="pf-ctitle" type="text" maxlength="100" placeholder="e.g. QA Engineer"></div>
+              <div class="field"><label for="pf-cind">Current industry</label><input id="pf-cind" type="text" maxlength="80" placeholder="e.g. IT Services"></div>
+            </div>
+            <div class="two-col">
+              <div class="field"><label for="pf-ttitle">Target job title / role</label><input id="pf-ttitle" type="text" maxlength="100" placeholder="e.g. SDET"></div>
+              <div class="field"><label for="pf-tind">Target industry</label><input id="pf-tind" type="text" maxlength="80" placeholder="e.g. Product"></div>
+            </div>
+
+            <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--text)">Skills &amp; assessment</p>
+            <div class="two-col">
+              <div class="field"><label for="pf-skills">Key skills / technologies</label><input id="pf-skills" type="text" maxlength="400" placeholder="e.g. Selenium, Java, API testing"></div>
+              <div class="field"><label for="pf-certs">Certifications / courses</label><input id="pf-certs" type="text" maxlength="300" placeholder="e.g. ISTQB"></div>
+            </div>
+            <div class="two-col">
+              <div class="field"><label for="pf-tools">Tools / platforms</label><input id="pf-tools" type="text" maxlength="300" placeholder="e.g. Jira, Postman, Git"></div>
+              <div class="field"><label for="pf-improve">Areas you want to improve</label><input id="pf-improve" type="text" maxlength="300" placeholder="Optional"></div>
+            </div>
+
+            <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--text)">Mentorship preferences</p>
             <div class="two-col">
               <div class="field"><label for="pf-role">I am a</label>
                 <select id="pf-role"><option value="">Select</option><option>Student looking for my first job</option><option>Fresher looking for employment</option><option>Working professional wanting a job change</option><option>Professional moving to a new role or technology</option><option>Confused about my career direction</option><option>Someone who needs complete job-search support</option></select>
@@ -78,7 +144,8 @@
               <select id="pf-time"><option value="">Any time</option><option>Morning (9am-12pm)</option><option>Afternoon (12pm-4pm)</option><option>Evening (4pm-8pm)</option></select>
             </div>
             <div class="field"><label for="pf-note">Anything else we should know?</label><input id="pf-note" type="text" maxlength="500" placeholder="Optional message"></div>
-            <button class="btn btn-v btn-sm" id="pf-save" type="submit" style="margin-top:18px">Save details</button>
+            <p class="sub" style="margin-top:16px;font-size:.82rem">By saving, you confirm these details are accurate and complete to the best of your knowledge, and you agree to the registration and success-fee terms in our <a href="index.html#terms">Terms</a>.</p>
+            <button class="btn btn-v btn-sm" id="pf-save" type="submit" style="margin-top:14px">Save details</button>
             <div class="msg" id="pf-msg" style="margin-top:14px"></div>
           </form>
         </div>
@@ -131,12 +198,23 @@
       <!-- Plans & billing -->
       <section class="panel" data-panel="billing">
         <div class="card glass">
-          <div class="panel-head"><h1>Plans &amp; billing</h1><p class="sub">One-time registration fee. After payment, membership &amp; tokens reflect within 24 hours.</p></div>
+          <div class="panel-head"><h1>Plans &amp; billing</h1><p class="sub">A one-time registration fee starts your placement and mentorship program. After payment, your membership and interview tokens reflect within 24 hours.</p></div>
           <div class="plan-row">
             <div class="plan-box glass" id="box-plan1"><div class="label">Plan 1</div><div class="price">₹10,000</div><div class="sub">Registration fee. Full placement &amp; mentorship program.</div><button class="btn btn-v btn-sm buy-plan" data-plan="plan1" style="width:100%">Pay registration fee</button></div>
             <div class="plan-box glass" id="box-plan2"><div class="label">Plan 2</div><div class="price">₹12,500</div><div class="sub">Registration fee plus ₹2,500 Mentique app support. Everything in Plan 1 plus interview app access.</div><button class="btn btn-v btn-sm buy-plan" data-plan="plan2" style="width:100%">Pay registration fee + app support</button></div>
           </div>
-          <div class="msg" id="buyMsg" style="margin-top:16px"></div>
+          <div class="msg info show" id="prePayNote" style="margin-top:16px">This registration fee is a one-time charge to begin your program. A separate success fee applies only after you join a new company. Please read how fees work below and in our <a href="index.html#terms">Terms</a> before paying.</div>
+          <div class="msg" id="buyMsg" style="margin-top:14px"></div>
+        </div>
+        <div class="card glass" style="margin-top:20px">
+          <h2>How our fees work</h2>
+          <p class="sub" style="margin-top:8px"><b>Registration fee (one-time):</b> paid now to start your placement and mentorship program. Plan 1 is ₹10,000. Plan 2 is ₹12,500, which adds Mentique interview app support for ₹2,500 more.</p>
+          <p class="sub" style="margin-top:12px"><b>Success fee (only after you join a new company):</b></p>
+          <ul class="sub" style="margin:6px 0 0;padding-left:20px;line-height:1.8">
+            <li><b>Experienced candidates:</b> the success fee is based on the difference between your old and new monthly salary, measured on gross in-hand as per payslip, not the amount credited to your bank after tax. Your registration fee has already been paid separately.</li>
+            <li><b>Freshers:</b> the success fee is one full month of your new salary, minus the registration fee you have already paid.</li>
+          </ul>
+          <p class="sub" style="margin-top:12px">The success fee is payable once you join the new company. Full terms are in our <a href="index.html#terms">Terms &amp; Conditions</a>.</p>
         </div>
         <div class="card glass hidden" id="topupCard" style="margin-top:20px">
           <h2>Need more interview tokens?</h2>
@@ -150,8 +228,18 @@
       <section class="panel" data-panel="security">
         <div class="card glass">
           <div class="panel-head"><h1>Security</h1><p class="sub">Your account protection.</p></div>
-          <p class="sub" style="margin-top:12px">Two-factor authentication (a one-time email code) protects password sign-ins. Keep your email secure and never share your codes.</p>
-          <button class="btn btn-o btn-sm" id="pwReset" style="margin-top:16px">Send me a password-reset email</button>
+          <div style="margin-top:14px;padding:14px 16px;border:1px solid rgba(128,128,128,.25);border-radius:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+              <div>
+                <div style="font-weight:600">Two-factor authentication (email OTP)</div>
+                <p class="sub" style="margin:4px 0 0;max-width:46ch">Asks for a one-time code sent to your email on every password sign-in. We recommend keeping this on. It does not apply to Google sign-in.</p>
+              </div>
+              <button class="btn btn-o btn-sm" id="mfaToggle" type="button" style="white-space:nowrap">...</button>
+            </div>
+            <div class="msg" id="mfaMsg" style="margin-top:10px"></div>
+          </div>
+          <p class="sub" style="margin-top:16px">Keep your email secure and never share your codes.</p>
+          <button class="btn btn-o btn-sm" id="pwReset" style="margin-top:12px">Send me a password-reset email</button>
           <div class="msg" id="secMsg" style="margin-top:14px"></div>
         </div>
       </section>
@@ -207,7 +295,6 @@ document.querySelectorAll(".nav-item").forEach(a => a.onclick = () => {
 onUser(async (u) => {
   if (!u) { location.replace("login.html"); return; }
   const isPassword = u.providerData.some(p => p.providerId === "password");
-  if (isPassword && API_BASE && !twoFA.isOk()) { location.replace("login.html"); return; }
 
   $("who").textContent = u.displayName || u.email || "";
   $("su-name").textContent = u.displayName || "Your account";
@@ -245,23 +332,48 @@ function render(p){
   // prefill details
   $("pf-name").value=p.displayName||"";
   const ph=splitPhone(p.phone||""); $("pf-ccode").value=ph.code; $("pf-phone").value=ph.num;
+  $("pf-email").value=p.email||"";
+  const setv=(id,v)=>{ const el=$(id); if(el) el.value=v||""; };
+  setv("pf-whatsapp",p.whatsapp); setv("pf-dob",p.dob); setv("pf-curloc",p.currentLocation); setv("pf-address",p.address);
+  setv("pf-totalexp",p.totalExp); setv("pf-relexp",p.relevantExp); setv("pf-qual",p.highestQual);
+  setv("pf-qualpct",p.qualPercent); setv("pf-tenth",p.tenthPercent); setv("pf-twelfth",p.twelfthPercent);
+  setv("pf-cctc",p.currentCtc); setv("pf-ectc",p.expectedCtc); setv("pf-lwd",p.lwd);
+  setv("pf-uan",p.uanForm16); setv("pf-offer",p.holdingOffer); setv("pf-linkedin",p.linkedin); setv("pf-prefloc",p.preferredLocations);
+  setv("pf-ctitle",p.currentTitle); setv("pf-cind",p.currentIndustry); setv("pf-ttitle",p.targetTitle); setv("pf-tind",p.targetIndustry);
+  setv("pf-skills",p.keySkills); setv("pf-certs",p.certifications); setv("pf-tools",p.toolsPlatforms); setv("pf-improve",p.improveAreas);
   if(p.role)$("pf-role").value=p.role; if(p.interestedIn)$("pf-want").value=p.interestedIn;
   if(p.bestTime)$("pf-time").value=p.bestTime; $("pf-note").value=p.note||"";
+  if(p.candidateId){ $("idStrip").style.display="flex"; $("idVal").textContent=p.candidateId; $("regVal").textContent=p.registrationDate||"-"; }
+  renderMfa(p.mfaEnabled!==false);
   if(!p.profileComplete){ const pr=$("profilePrompt"); pr.style.display="block"; pr.className="msg info show"; pr.textContent="Please complete your details so we can start guiding you."; }
 }
+function renderMfa(on){ const b=$("mfaToggle"); if(!b) return; b.dataset.on=on?"1":"0"; b.textContent=on?"Turn off":"Turn on"; }
 
 $("profileForm").onsubmit = async (e) => {
   e.preventDefault();
   const m=$("pf-msg"), btn=$("pf-save"), lbl=btn.textContent;
+  const req=[["pf-name","Full name"],["pf-phone","Mobile number"],["pf-dob","Date of birth"],["pf-address","Address"],["pf-qual","Highest qualification"]];
+  for(const [id,label] of req){ if(!$(id).value.trim()){ m.className="msg err show"; m.textContent=label+" is required."; $(id).focus(); return; } }
   const code=$("pf-ccode").value, digits=$("pf-phone").value.replace(/\D/g,"");
   if(digits){
     if(code==="+91" && !/^[6-9]\d{9}$/.test(digits)){ m.className="msg err show"; m.textContent="Enter a valid 10-digit Indian mobile number."; return; }
     if(code!=="+91" && !/^\d{6,13}$/.test(digits)){ m.className="msg err show"; m.textContent="Enter a valid mobile number."; return; }
   }
   const phone=digits?code+digits:"";
+  const g=id=>{ const el=$(id); return el?el.value.trim():""; };
   btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
-  try{ await apiFetch("/me/profile",{method:"POST",body:JSON.stringify({displayName:$("pf-name").value.trim(),role:$("pf-role").value,interestedIn:$("pf-want").value,bestTime:$("pf-time").value,note:$("pf-note").value.trim(),phone})});
+  try{ const r=await apiFetch("/me/profile",{method:"POST",body:JSON.stringify({
+      displayName:$("pf-name").value.trim(), phone,
+      whatsapp:g("pf-whatsapp"), dob:$("pf-dob").value, address:g("pf-address"), currentLocation:g("pf-curloc"),
+      totalExp:g("pf-totalexp"), relevantExp:g("pf-relexp"), highestQual:g("pf-qual"),
+      qualPercent:g("pf-qualpct"), tenthPercent:g("pf-tenth"), twelfthPercent:g("pf-twelfth"),
+      currentCtc:g("pf-cctc"), expectedCtc:g("pf-ectc"), lwd:$("pf-lwd").value,
+      uanForm16:g("pf-uan"), holdingOffer:g("pf-offer"), linkedin:g("pf-linkedin"), preferredLocations:g("pf-prefloc"),
+      currentTitle:g("pf-ctitle"), currentIndustry:g("pf-cind"), targetTitle:g("pf-ttitle"), targetIndustry:g("pf-tind"),
+      keySkills:g("pf-skills"), certifications:g("pf-certs"), toolsPlatforms:g("pf-tools"), improveAreas:g("pf-improve"),
+      role:$("pf-role").value, interestedIn:$("pf-want").value, bestTime:$("pf-time").value, note:g("pf-note")})});
     m.className="msg ok show"; m.textContent="Details saved."; $("profilePrompt").style.display="none";
+    if(r&&r.candidateId){ $("idStrip").style.display="flex"; $("idVal").textContent=r.candidateId; $("regVal").textContent=r.registrationDate||"-"; if(current){current.candidateId=r.candidateId;current.registrationDate=r.registrationDate;} }
   }catch(err){ m.className="msg err show"; m.textContent=err.message||String(err); }
   finally{ btn.disabled=false; btn.textContent=lbl; }
 };
@@ -332,6 +444,16 @@ $("buyTokens").onclick=async()=>{ const m=$("topupMsg"); m.className="msg info s
 
 // Security
 $("pwReset").onclick=async()=>{ const m=$("secMsg"); try{ await resetPassword(current?.email||$("su-email").textContent); m.className="msg ok show"; m.textContent="Password-reset email sent."; }catch(e){ m.className="msg err show"; m.textContent=e.message||String(e); } };
+
+$("mfaToggle").onclick=async()=>{
+  const b=$("mfaToggle"), m=$("mfaMsg"), on=b.dataset.on==="1", next=!on;
+  if(next===false && !confirm("Turn off two-factor authentication? You will sign in with just your password, which is less secure.")) return;
+  b.disabled=true; const lbl=b.textContent; b.innerHTML='<span class="spin"></span>';
+  try{ const r=await twoFA.setEnabled(next); renderMfa(r.mfaEnabled); if(current) current.mfaEnabled=r.mfaEnabled;
+    m.className="msg ok show"; m.textContent=r.mfaEnabled?"Two-factor authentication is on.":"Two-factor authentication is off.";
+  }catch(e){ b.textContent=lbl; m.className="msg err show"; m.textContent=e.message||String(e); }
+  finally{ b.disabled=false; }
+};
 
 async function handlePayReturn(){
   const id=new URLSearchParams(location.search).get("pay"); if(!id) return;

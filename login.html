@@ -79,7 +79,7 @@
 </div>
 
 <script type="module">
-import { CONFIGURED, API_BASE, onUser, signInGoogle, signUpEmail, signInEmail, resetPassword, twoFA } from "./assets/js/auth.js";
+import { CONFIGURED, API_BASE, onUser, signInGoogle, signUpEmail, signInEmail, resetPassword, twoFA, me } from "./assets/js/auth.js";
 
 const $ = (id) => document.getElementById(id);
 let mode = "signin"; // or "signup"
@@ -132,7 +132,10 @@ $("authForm").onsubmit = async (e) => {
   try {
     if (mode === "signup") await signUpEmail(email, pwd, name);
     else await signInEmail(email, pwd);
-    // Email/password → require email OTP second factor
+    // Email/password → require email OTP second factor, unless the user turned 2FA off.
+    if (mode !== "signup" && API_BASE) {
+      try { const p = await me(); if (p && p.mfaEnabled === false) { twoFA.markOk(); location.replace("account.html"); return; } } catch(_) {}
+    }
     await startOtp();
   } catch(e){ busy($("submitBtn"), false); show($("msg"), friendly(e), "err"); }
 };
