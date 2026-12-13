@@ -297,22 +297,23 @@ renderRoles();
 var FORM_ENDPOINT=(window.MENTIQUE_API_BASE?String(window.MENTIQUE_API_BASE).replace(/\/$/,"")+"/lead":"");
 function setErr(id,m){$("#f-"+id).closest(".fld").classList.toggle("bad",!!m);$("#e-"+id).textContent=m||""}
 $("#bookForm").addEventListener("submit",function(e){e.preventDefault();
-  var name=$("#f-name").value.trim(),phone=$("#f-phone").value.replace(/\D/g,"").replace(/^(91|0)(?=\d{10}$)/,""),bad=false;
+  var name=$("#f-name").value.trim(),phone=$("#f-phone").value.replace(/\D/g,"").replace(/^(91|0)(?=\d{10}$)/,""),email=$("#f-email").value.trim(),bad=false;
   if(name.length<2){setErr("name","Please enter your name.");bad=true}else if(!/^[\p{L}\p{M} ]+$/u.test(name)){setErr("name","Use letters and spaces only.");bad=true}else setErr("name");
   if(!/^[6-9]\d{9}$/.test(phone)){setErr("phone","Enter a 10-digit Indian mobile number.");bad=true}else setErr("phone");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){setErr("email","Enter a valid email address.");bad=true}else setErr("email");
   if(!$("#f-role").value){setErr("role","Please choose an option.");bad=true}else setErr("role");
   setErr("want");
   if(bad){var fb=document.querySelector("#bookForm .fld.bad");if(fb){var fi=fb.querySelector("input,.cs-btn");if(fi)fi.focus()}return}
   var time=(document.querySelector('input[name="time"]:checked')||{}).value||"Any time",note=$("#f-msg").value.trim();
-  var msg="Hi Mentique, I'd like to book a FREE demo lecture.\n\nName: "+name+"\nMobile: +91 "+phone+"\nI am a: "+$("#f-role").value+"\nInterested in: "+($("#f-want").value||"Not sure yet")+"\nBest time to call: "+time+(note?"\nNote: "+note:"");
-  var data={name:name,mobile:"+91"+phone,profile:$("#f-role").value,interested_in:$("#f-want").value||"Not sure yet",best_time:time,note:note,page:location.href,submitted_at:new Date().toISOString()};
+  var msg="Hi Mentique, I'd like to book a FREE demo lecture.\n\nName: "+name+"\nMobile: +91 "+phone+"\nEmail: "+email+"\nI am a: "+$("#f-role").value+"\nInterested in: "+($("#f-want").value||"Not sure yet")+"\nBest time to call: "+time+(note?"\nNote: "+note:"");
+  var data={name:name,mobile:"+91"+phone,email:email,profile:$("#f-role").value,interested_in:$("#f-want").value||"Not sure yet",best_time:time,note:note,page:location.href,submitted_at:new Date().toISOString()};
   var form=this,btn=form.querySelector('button[type="submit"]');btn.disabled=true;
   function done(){form.reset();["#f-role","#f-want"].forEach(function(id){$(id).selectedIndex=0;$(id).dispatchEvent(new Event("change"))});btn.disabled=false;toast("Thank you, "+name.split(" ")[0]+"! We'll contact you soon.")}
   if(!FORM_ENDPOINT){console.info("[Mentique] Booking form data (set FORM_ENDPOINT to send it to your backend):",data);done();return}
   fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
     .then(function(r){if(!r.ok)throw new Error(r.status);done()})
     .catch(function(){btn.disabled=false;toast("Couldn't submit right now. Please try again.")});});
-["name","phone"].forEach(function(id){$("#f-"+id).addEventListener("input",function(){setErr(id)})});
+["name","phone","email"].forEach(function(id){$("#f-"+id).addEventListener("input",function(){setErr(id)})});
 
 /* journey data + UI */
 var STEPS=[
