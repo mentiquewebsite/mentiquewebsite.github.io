@@ -33,6 +33,7 @@
       <a class="nav-item on" data-panel="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="lbl">Overview</span></a>
       <a class="nav-item" data-panel="details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4.5-6 8-6s7 2 8 6"/></svg><span class="lbl">My details</span></a>
       <a class="nav-item" data-panel="updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><span class="lbl">Daily updates</span></a>
+      <a class="nav-item" data-panel="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg><span class="lbl">Records</span></a>
       <a class="nav-item" data-panel="billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span class="lbl">Plans &amp; billing</span></a>
       <div class="side-sep"></div>
       <a class="nav-item" data-panel="security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></svg><span class="lbl">Security</span></a>
@@ -131,6 +132,17 @@
               <div class="field"><label for="pf-improve">Areas you want to improve</label><input id="pf-improve" type="text" maxlength="300" placeholder="Optional"></div>
             </div>
 
+            <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--text)">Resume</p>
+            <div style="padding:14px 16px;border:1px solid rgba(128,128,128,.25);border-radius:12px">
+              <p class="sub" style="margin:0 0 10px">Upload your latest resume (PDF, DOC or DOCX, up to 4 MB) so Mentique can review it and prepare your profile.</p>
+              <div id="resCurrent" class="sub" style="display:none;margin-bottom:10px">Current resume: <a id="resLink" class="link" href="#" target="_blank" rel="noopener">view</a></div>
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                <input id="pf-resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="font-size:.9rem">
+                <button class="btn btn-o btn-sm" id="resUpload" type="button">Upload resume</button>
+              </div>
+              <div class="msg" id="resMsg" style="margin-top:10px"></div>
+            </div>
+
             <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--text)">Mentorship preferences</p>
             <div class="two-col">
               <div class="field"><label for="pf-role">I am a</label>
@@ -162,14 +174,18 @@
               <div class="field"><label for="u-role">Role applied for</label><input id="u-role" type="text" maxlength="100" placeholder="e.g. QA Engineer"></div>
             </div>
             <div class="two-col">
-              <div class="field"><label for="u-hr">HR / contact name</label><input id="u-hr" type="text" maxlength="80" placeholder="Recruiter name"></div>
-              <div class="field"><label for="u-hrc">HR contact (email/phone)</label><input id="u-hrc" type="text" maxlength="80" placeholder="Email or phone"></div>
+              <div class="field"><label for="u-hr">HR / recruiter name</label><input id="u-hr" type="text" maxlength="80" placeholder="Recruiter name"></div>
+              <div class="field"><label for="u-hrc">HR / recruiter phone *</label><input id="u-hrc" type="text" maxlength="80" placeholder="Phone number" required></div>
             </div>
             <div class="two-col">
               <div class="field"><label for="u-date">Date contacted</label><input id="u-date" type="date"></div>
-              <div class="field"><label for="u-status">Status</label>
-                <select id="u-status"><option value="">Select</option><option>Applied</option><option>Recruiter contacted</option><option>Interview scheduled</option><option>Interviewed</option><option>Awaiting response</option><option>Offer</option><option>Rejected</option></select>
+              <div class="field"><label for="u-stage">Stage *</label>
+                <select id="u-stage" required><option value="">Select</option><option>Pre-Screening Call</option><option>L1</option><option>L2</option><option>L3</option><option>Interview</option><option>Follow Up 1</option><option>Follow Up 2</option><option>Follow Up 3</option><option>Follow Up 4</option><option>Follow Up 5</option></select>
               </div>
+            </div>
+            <div class="two-col">
+              <div class="field"><label for="u-package">Package offered / discussed *</label><input id="u-package" type="text" maxlength="40" placeholder="e.g. 18 LPA" required></div>
+              <div class="field"><label for="u-lwd">Last working day (LWD) *</label><input id="u-lwd" type="text" maxlength="20" placeholder="e.g. 30 days / immediate" required></div>
             </div>
             <p class="sub" style="margin:18px 0 2px;font-weight:600;color:var(--ink)">What the recruiter asked</p>
             <div class="two-col">
@@ -187,6 +203,17 @@
             </div>
             <div class="msg" id="u-msg" style="margin-top:14px"></div>
           </form>
+        </div>
+      </section>
+
+      <!-- Records: view and edit all logged recruiter/HR interactions -->
+      <section class="panel" data-panel="records">
+        <div class="card glass">
+          <div class="panel-head"><h1>Records</h1><p class="sub">Every recruiter and HR interaction you have logged. Edit any entry to update its stage as you move through the process. Entries are never deleted.</p></div>
+          <div class="two-col" style="margin-top:8px">
+            <div class="field"><label for="recCompany">Filter by company</label><input id="recCompany" type="text" maxlength="120" placeholder="Type a company name"></div>
+            <div class="field"><label for="recRole">Search by position</label><input id="recRole" type="text" maxlength="100" placeholder="Type a role / position"></div>
+          </div>
           <div class="upd-list" id="updList"></div>
           <div class="pager hidden" id="updPager">
             <span class="pinfo" id="updInfo"></span>
@@ -205,6 +232,10 @@
           </div>
           <div class="msg info show" id="prePayNote" style="margin-top:16px">This registration fee is a one-time charge to begin your program. A separate success fee applies only after you join a new company. Please read how fees work below and in our <a href="index.html#terms">Terms</a> before paying.</div>
           <div class="msg" id="buyMsg" style="margin-top:14px"></div>
+          <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(128,128,128,.2)">
+            <p class="sub" style="margin:0 0 10px">Already enrolled and need more interview tokens? Request a top-up of 10,000 tokens for ₹2,500 and our team will help you complete it.</p>
+            <button class="btn btn-o btn-sm" id="buyCredits" type="button">Buy more credits</button>
+          </div>
         </div>
         <div class="card glass" style="margin-top:20px">
           <h2>How our fees work</h2>
@@ -252,7 +283,7 @@
 <script src="assets/js/theme-toggle.js" defer></script>
 <script src="assets/js/support.js" defer></script>
 <script type="module">
-import { CONFIGURED, API_BASE, onUser, signOutUser, apiFetch, me, twoFA, resetPassword } from "./assets/js/auth.js";
+import { CONFIGURED, API_BASE, onUser, signOutUser, apiFetch, me, twoFA, resetPassword } from "./assets/js/auth.js?v=2";
 import { COUNTRIES, flagOf } from "./assets/js/countries.js";
 const $ = (id) => document.getElementById(id);
 let current = null;
@@ -288,7 +319,7 @@ document.querySelectorAll(".nav-item").forEach(a => a.onclick = () => {
   document.querySelectorAll(".panel").forEach(x => x.classList.remove("on"));
   a.classList.add("on");
   document.querySelector('.panel[data-panel="'+a.dataset.panel+'"]').classList.add("on");
-  if (a.dataset.panel === "updates" && !current?._updatesLoaded) loadUpdates();
+  if ((a.dataset.panel === "records" || a.dataset.panel === "updates") && current && !current._updatesLoaded) loadUpdates();
   dash.classList.remove("menu-open"); $("menuBtn").setAttribute("aria-expanded", "false"); // close after choosing
 });
 
@@ -344,6 +375,7 @@ function render(p){
   if(p.role)$("pf-role").value=p.role; if(p.interestedIn)$("pf-want").value=p.interestedIn;
   if(p.bestTime)$("pf-time").value=p.bestTime; $("pf-note").value=p.note||"";
   if(p.candidateId){ $("idStrip").style.display="flex"; $("idVal").textContent=p.candidateId; $("regVal").textContent=p.registrationDate||"-"; }
+  if(p.resumeUrl){ $("resCurrent").style.display="block"; const a=$("resLink"); a.href=p.resumeUrl; a.textContent=p.resumeName||"view"; }
   renderMfa(p.mfaEnabled!==false);
   if(!p.profileComplete){ const pr=$("profilePrompt"); pr.style.display="block"; pr.className="msg info show"; pr.textContent="Please complete your details so we can start guiding you."; }
 }
@@ -378,52 +410,104 @@ $("profileForm").onsubmit = async (e) => {
   finally{ btn.disabled=false; btn.textContent=lbl; }
 };
 
-// Daily updates (paginated history + edit, never delete)
+function esc(s){ return String(s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+// Switch the dashboard to a named panel (used when "Edit" jumps to the Daily updates form).
+function gotoPanel(name){
+  document.querySelectorAll(".nav-item").forEach(x=>x.classList.remove("on"));
+  document.querySelectorAll(".panel").forEach(x=>x.classList.remove("on"));
+  const nav=document.querySelector('.nav-item[data-panel="'+name+'"]'); if(nav) nav.classList.add("on");
+  const pan=document.querySelector('.panel[data-panel="'+name+'"]'); if(pan) pan.classList.add("on");
+}
+
+// Records: all logged recruiter/HR interactions (view, filter, edit; never deleted)
 let allUpdates = [], updPage = 0; const PAGE = 8;
 async function loadUpdates(){
   try{ const r=await apiFetch("/me/updates",{method:"GET"}); current._updatesLoaded=true; allUpdates=r.updates||[]; updPage=0; renderPage(); }
-  catch(e){ $("updList").innerHTML='<div class="upd-empty">Couldn\'t load updates: '+esc(e.message||e)+'</div>'; }
+  catch(e){ $("updList").innerHTML='<div class="upd-empty">Couldn\'t load records: '+esc(e.message||e)+'</div>'; }
+}
+function filteredUpdates(){
+  const c=($("recCompany")?.value||"").trim().toLowerCase();
+  const r=($("recRole")?.value||"").trim().toLowerCase();
+  return allUpdates.filter(u=>
+    (!c || String(u.company||"").toLowerCase().includes(c)) &&
+    (!r || String(u.role||"").toLowerCase().includes(r)));
 }
 function renderPage(){
-  const pager=$("updPager");
-  if(!allUpdates.length){ $("updList").innerHTML='<div class="upd-empty">No updates yet. Add your first one above.</div>'; pager.classList.add("hidden"); return; }
-  const pages=Math.ceil(allUpdates.length/PAGE);
-  if(updPage>pages-1) updPage=pages-1;
-  const slice=allUpdates.slice(updPage*PAGE,updPage*PAGE+PAGE);
+  const pager=$("updPager"), list=filteredUpdates();
+  if(!allUpdates.length){ $("updList").innerHTML='<div class="upd-empty">No records yet. Log your first recruiter call under Daily updates.</div>'; pager.classList.add("hidden"); return; }
+  if(!list.length){ $("updList").innerHTML='<div class="upd-empty">No records match your filter.</div>'; pager.classList.add("hidden"); return; }
+  const pages=Math.ceil(list.length/PAGE);
+  if(updPage>pages-1) updPage=pages-1; if(updPage<0) updPage=0;
+  const slice=list.slice(updPage*PAGE,updPage*PAGE+PAGE);
   $("updList").innerHTML = slice.map(u=>{
     const chip=(l,v)=>v?`<span class="chip">${l}: ${esc(v)}</span>`:"";
-    return `<div class="upd-row"><div class="top"><b>${esc(u.company)}</b><span class="date">${esc(u.date||"")}</span></div>
-    <div class="meta">${u.role?'<span>Role: '+esc(u.role)+'</span>':''}${u.status?'<span>Status: '+esc(u.status)+'</span>':''}${u.hrName?'<span>HR: '+esc(u.hrName)+'</span>':''}${u.hrContact?'<span>'+esc(u.hrContact)+'</span>':''}</div>
-    <div class="chips">${chip("Notice",u.noticePeriod)}${chip("Interview",u.interviewDate)}${chip("CCTC",u.currentCtc)}${chip("ECTC",u.expectedCtc)}</div>
+    const stage=u.stage||u.status||"";
+    return `<div class="upd-row"><div class="top"><b>${esc(u.company)}</b><span class="date">${esc(u.date||"")}${u.edited?' · edited':''}</span></div>
+    <div class="meta">${u.role?'<span>Position: '+esc(u.role)+'</span>':''}${stage?'<span>Stage: '+esc(stage)+'</span>':''}${u.hrName?'<span>HR: '+esc(u.hrName)+'</span>':''}${u.hrContact?'<span>'+esc(u.hrContact)+'</span>':''}</div>
+    <div class="chips">${chip("Package",u.package)}${chip("LWD",u.lwd)}${chip("Notice",u.noticePeriod)}${chip("Interview",u.interviewDate)}${chip("CCTC",u.currentCtc)}${chip("ECTC",u.expectedCtc)}</div>
     ${u.notes?'<div class="sub" style="margin-top:8px">'+esc(u.notes)+'</div>':''}
     <div class="acts"><button class="btn-mini" data-edit="${esc(u.id)}" type="button">Edit</button></div></div>`;
   }).join("");
   $("updList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>startEdit(b.getAttribute("data-edit")));
   pager.classList.remove("hidden");
-  $("updInfo").textContent=`Showing ${updPage*PAGE+1} to ${Math.min(allUpdates.length,updPage*PAGE+PAGE)} of ${allUpdates.length}`;
+  $("updInfo").textContent=`Showing ${updPage*PAGE+1} to ${Math.min(list.length,updPage*PAGE+PAGE)} of ${list.length}`;
   $("updPrev").disabled=updPage===0; $("updNext").disabled=updPage>=pages-1;
 }
 $("updPrev").onclick=()=>{ if(updPage>0){updPage--;renderPage();} };
-$("updNext").onclick=()=>{ if(updPage<Math.ceil(allUpdates.length/PAGE)-1){updPage++;renderPage();} };
+$("updNext").onclick=()=>{ if(updPage<Math.ceil(filteredUpdates().length/PAGE)-1){updPage++;renderPage();} };
+if($("recCompany")) $("recCompany").oninput=()=>{ updPage=0; renderPage(); };
+if($("recRole")) $("recRole").oninput=()=>{ updPage=0; renderPage(); };
 function startEdit(id){
   const u=allUpdates.find(x=>x.id===id); if(!u) return;
   $("u-id").value=u.id; $("u-company").value=u.company||""; $("u-role").value=u.role||"";
   $("u-hr").value=u.hrName||""; $("u-hrc").value=u.hrContact||""; $("u-date").value=u.date||"";
-  $("u-status").value=u.status||""; $("u-notice").value=u.noticePeriod||""; $("u-idate").value=u.interviewDate||"";
+  $("u-stage").value=u.stage||""; $("u-package").value=u.package||""; $("u-lwd").value=u.lwd||"";
+  $("u-notice").value=u.noticePeriod||""; $("u-idate").value=u.interviewDate||"";
   $("u-cctc").value=u.currentCtc||""; $("u-ectc").value=u.expectedCtc||""; $("u-notes").value=u.notes||"";
   $("u-save").textContent="Save changes"; $("u-cancel").classList.remove("hidden");
-  $("updForm").scrollIntoView({behavior:"smooth",block:"center"});
+  gotoPanel("updates");
+  $("updForm").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("u-cancel").onclick=()=>resetUpdForm();
 function resetUpdForm(){ $("updForm").reset(); $("u-id").value=""; $("u-date").value=new Date().toISOString().slice(0,10); $("u-save").textContent="Add update"; $("u-cancel").classList.add("hidden"); }
-function esc(s){ return String(s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 $("updForm").onsubmit = async (e) => {
   e.preventDefault();
-  const m=$("u-msg"), btn=$("u-save"), lbl=btn.textContent; const editing=!!$("u-id").value; btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
-  try{ await apiFetch("/me/updates",{method:"POST",body:JSON.stringify({id:$("u-id").value||undefined,company:$("u-company").value.trim(),role:$("u-role").value.trim(),hrName:$("u-hr").value.trim(),hrContact:$("u-hrc").value.trim(),date:$("u-date").value,status:$("u-status").value,noticePeriod:$("u-notice").value.trim(),interviewDate:$("u-idate").value,currentCtc:$("u-cctc").value.trim(),expectedCtc:$("u-ectc").value.trim(),notes:$("u-notes").value.trim()})});
-    m.className="msg ok show"; m.textContent=editing?"Update saved.":"Update added."; resetUpdForm(); loadUpdates();
+  const m=$("u-msg"), btn=$("u-save"); const editing=!!$("u-id").value;
+  const req=[["u-company","Company"],["u-hrc","HR / recruiter phone"],["u-stage","Stage"],["u-package","Package"],["u-lwd","Last working day"]];
+  for(const [id,label] of req){ if(!$(id).value.trim()){ m.className="msg err show"; m.textContent=label+" is required."; $(id).focus(); return; } }
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
+  try{ await apiFetch("/me/updates",{method:"POST",body:JSON.stringify({id:$("u-id").value||undefined,company:$("u-company").value.trim(),role:$("u-role").value.trim(),hrName:$("u-hr").value.trim(),hrContact:$("u-hrc").value.trim(),date:$("u-date").value,stage:$("u-stage").value,package:$("u-package").value.trim(),lwd:$("u-lwd").value.trim(),noticePeriod:$("u-notice").value.trim(),interviewDate:$("u-idate").value,currentCtc:$("u-cctc").value.trim(),expectedCtc:$("u-ectc").value.trim(),notes:$("u-notes").value.trim()})});
+    m.className="msg ok show"; m.innerHTML=(editing?"Update saved.":"Update added.")+' You can view and edit it any time in <a class="link" id="toRecords" href="#">Records</a>.';
+    const tr=$("toRecords"); if(tr) tr.onclick=(ev)=>{ ev.preventDefault(); gotoPanel("records"); renderPage(); };
+    resetUpdForm(); if(current) current._updatesLoaded=false; loadUpdates();
   }catch(err){ m.className="msg err show"; m.textContent=err.message||String(err); }
   finally{ btn.disabled=false; btn.textContent=$("u-id").value?"Save changes":"Add update"; }
+};
+
+// Resume upload (stored in Firebase Storage via the Worker for Mentique to review)
+$("resUpload").onclick = async () => {
+  const m=$("resMsg"), input=$("pf-resume"), btn=$("resUpload");
+  const f=input.files && input.files[0];
+  if(!f){ m.className="msg err show"; m.textContent="Please choose a file first."; return; }
+  if(!/\.(pdf|doc|docx)$/i.test(f.name)){ m.className="msg err show"; m.textContent="Resume must be a PDF, DOC or DOCX file."; return; }
+  if(f.size>4*1024*1024){ m.className="msg err show"; m.textContent="File is too large. Maximum size is 4 MB."; return; }
+  const b64=await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result)); r.onerror=()=>rej(new Error("Could not read the file")); r.readAsDataURL(f); });
+  const lbl=btn.textContent; btn.disabled=true; btn.innerHTML='<span class="spin"></span>'; m.className="msg info show"; m.textContent="Uploading…";
+  try{ const r=await apiFetch("/me/resume",{method:"POST",body:JSON.stringify({filename:f.name,dataBase64:b64})});
+    m.className="msg ok show"; m.textContent="Resume uploaded. Mentique can now review it.";
+    if(r&&r.resumeUrl){ $("resCurrent").style.display="block"; const a=$("resLink"); a.href=r.resumeUrl; a.textContent=r.resumeName||"view"; if(current){current.resumeUrl=r.resumeUrl;current.resumeName=r.resumeName;} }
+    input.value="";
+  }catch(err){ m.className="msg err show"; m.textContent=err.message||String(err); }
+  finally{ btn.disabled=false; btn.textContent=lbl; }
+};
+
+// Buy more credits: open the support ticket form pre-filled; lock email for signed-in users.
+$("buyCredits").onclick = () => {
+  const email=(current&&current.email)||$("su-email").textContent||"";
+  const name=(current&&current.displayName)||$("su-name").textContent||"";
+  const cid=(current&&current.candidateId)?(" (Candidate ID: "+current.candidateId+")"):"";
+  const msg="Hi Mentique, I want to buy more interview credits (10,000 tokens for 2,500 rupees)"+cid+". Please help me complete the payment and top-up.";
+  if(window.MentiqueSupport){ window.MentiqueSupport.open({ name, email, message: msg, lockEmail: !!email }); }
 };
 
 // Purchases

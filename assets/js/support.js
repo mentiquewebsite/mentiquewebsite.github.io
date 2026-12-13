@@ -47,6 +47,27 @@
   document.getElementById("mq-fab").onclick = function(){ toggle(!panel.classList.contains("open")); };
   document.getElementById("mq-x").onclick = function(){ toggle(false); };
 
+  // Public API so other pages can open the ticket form pre-filled (e.g. "Buy more credits").
+  // When lockEmail is true the email field is pre-set and made read-only (used when a signed-in
+  // user raises a ticket, so the reply always goes to their account email).
+  window.MentiqueSupport = {
+    open: function (opts) {
+      opts = opts || {};
+      var nameEl = document.getElementById("mq-name");
+      var emailEl = document.getElementById("mq-email");
+      var textEl = document.getElementById("mq-text");
+      var msgEl = document.getElementById("mq-msg");
+      if (msgEl) { msgEl.textContent = ""; }
+      if (typeof opts.name === "string") nameEl.value = opts.name;
+      if (typeof opts.email === "string") emailEl.value = opts.email;
+      if (typeof opts.message === "string") textEl.value = opts.message;
+      if (opts.lockEmail) { emailEl.readOnly = true; emailEl.setAttribute("aria-readonly", "true"); emailEl.style.opacity = ".7"; emailEl.style.cursor = "not-allowed"; }
+      else { emailEl.readOnly = false; emailEl.removeAttribute("aria-readonly"); emailEl.style.opacity = ""; emailEl.style.cursor = ""; }
+      toggle(true);
+      (textEl.value ? textEl : (nameEl.value ? textEl : nameEl)).focus();
+    }
+  };
+
   document.getElementById("mq-send").onclick = async function(){
     var name = document.getElementById("mq-name").value.trim();
     var email = document.getElementById("mq-email").value.trim();
