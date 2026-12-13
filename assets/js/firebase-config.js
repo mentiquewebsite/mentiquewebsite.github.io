@@ -9,7 +9,7 @@ export const firebaseConfig = {
   measurementId: "G-D60XFH9RY5",
 };
 
-// Base URL of the Cloudflare Worker API.
-export const API_BASE = "https://mentique-api.mentique-support.workers.dev";
+// Base URL of the Cloudflare Worker API (custom domain on Cloudflare).
+export const API_BASE = "https://api.mentique.online";
 
 export const CONFIGURED = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
