@@ -133,15 +133,15 @@
         <div class="card glass">
           <div class="panel-head"><h1>Plans &amp; billing</h1><p class="sub">One-time registration fee. After payment, membership &amp; tokens reflect within 24 hours.</p></div>
           <div class="plan-row">
-            <div class="plan-box glass" id="box-plan1"><div class="label">Plan 1</div><div class="price">₹5,000</div><div class="sub">Full placement &amp; mentorship program.</div><button class="btn btn-v btn-sm buy-plan" data-plan="plan1" style="width:100%">Purchase Plan 1</button></div>
-            <div class="plan-box glass" id="box-plan2"><div class="label">Plan 2</div><div class="price">₹7,500</div><div class="sub">Everything in Plan 1 plus Mentique interview app support.</div><button class="btn btn-v btn-sm buy-plan" data-plan="plan2" style="width:100%">Purchase Plan 2</button></div>
+            <div class="plan-box glass" id="box-plan1"><div class="label">Plan 1</div><div class="price">₹10,000</div><div class="sub">Registration fee. Full placement &amp; mentorship program.</div><button class="btn btn-v btn-sm buy-plan" data-plan="plan1" style="width:100%">Pay registration fee</button></div>
+            <div class="plan-box glass" id="box-plan2"><div class="label">Plan 2</div><div class="price">₹12,500</div><div class="sub">Registration fee plus ₹2,500 Mentique app support. Everything in Plan 1 plus interview app access.</div><button class="btn btn-v btn-sm buy-plan" data-plan="plan2" style="width:100%">Pay registration fee + app support</button></div>
           </div>
           <div class="msg" id="buyMsg" style="margin-top:16px"></div>
         </div>
         <div class="card glass hidden" id="topupCard" style="margin-top:20px">
           <h2>Need more interview tokens?</h2>
-          <p class="sub">Top up your balance for more interviews. Purchased tokens can take up to 24 hours to reflect.</p>
-          <button class="btn btn-o btn-sm" id="buyTokens" style="margin-top:14px">Buy more tokens</button>
+          <p class="sub">Top up with 10,000 more interview tokens for ₹2,500. Purchased tokens can take up to 24 hours to reflect.</p>
+          <button class="btn btn-o btn-sm" id="buyTokens" style="margin-top:14px">Buy 10,000 tokens · ₹2,500</button>
           <div class="msg" id="topupMsg" style="margin-top:14px"></div>
         </div>
       </section>
@@ -232,7 +232,7 @@ function render(p){
   $("tokenFill").style.width = Math.min(100,(p.tokens||0)/10000*100)+"%";
   $("attended").textContent = p.interviewsAttended||0;
   $("membership").textContent = {active:"Active",processing:"Processing",inactive:"Not enrolled"}[p.membership]||"Not enrolled";
-  const names={plan1:"Plan 1 · ₹5,000",plan2:"Plan 2 · ₹7,500"};
+  const names={plan1:"Plan 1 · ₹10,000",plan2:"Plan 2 · ₹12,500"};
   $("planName").textContent = enrolled ? (names[p.plan]+(p.appSupport?" · app support":"")) : "No active plan";
   if (enrolled) $("box-plan"+p.plan.slice(-1)).classList.add("active");
   const tag=$("statusTag");
