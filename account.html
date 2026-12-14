@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/app.css?v=5">
+<link rel="stylesheet" href="assets/css/app.css?v=6">
 </head>
 <body>
 <div class="app-top"><div class="bar">
@@ -484,8 +484,11 @@ function gotoPanel(name){
   const pan=document.querySelector('.panel[data-panel="'+name+'"]'); if(pan) pan.classList.add("on");
 }
 
-// Records: all logged recruiter/HR interactions (view, filter, edit; never deleted)
+// Records: all logged recruiter/HR interactions (view, filter, edit inline; never deleted)
 let allUpdates = [], updPage = 0; const PAGE = 8;
+// Per-stage running notes the candidate fills in over time, like columns in an Excel row.
+const STAGE_NOTES=[["pre","Pre-Screening Call"],["l1","L1"],["l2","L2"],["l3","L3"],["interview","Interview"],["fu1","Follow Up 1"],["fu2","Follow Up 2"],["fu3","Follow Up 3"],["fu4","Follow Up 4"],["fu5","Follow Up 5"]];
+const STAGE_OPTS=["Pre-Screening Call","L1","L2","L3","Interview","Follow Up 1","Follow Up 2","Follow Up 3","Follow Up 4","Follow Up 5"];
 async function loadUpdates(){
   try{ const r=await apiFetch("/me/updates",{method:"GET"}); current._updatesLoaded=true; allUpdates=r.updates||[]; updPage=0; renderPage(); }
   catch(e){ $("updList").innerHTML='<div class="upd-empty">Couldn\'t load records: '+esc(e.message||e)+'</div>'; }
@@ -517,14 +520,19 @@ function renderPage(){
   $("updList").innerHTML = slice.map(u=>{
     const cell=(l,v)=>v?`<div class="rec-cell"><span class="k">${l}</span><span class="v">${esc(v)}</span></div>`:"";
     const stage=u.stage||u.status||"";
-    return `<div class="upd-row" data-s="${stageClass(stage)}">
-    <div class="rec-head"><b>${esc(u.company)}</b>${stage?`<span class="rec-badge">${esc(stage)}</span>`:''}</div>
-    <div class="rec-sub"><span>${u.role?esc(u.role):'Position not set'}</span><span class="rec-date">${esc(u.date||'')}${u.edited?' · edited':''}</span></div>
-    <div class="rec-grid">${cell("HR / recruiter",u.hrName)}${cell("Phone",u.hrContact)}${cell("Package",u.package)}${cell("LWD",u.lwd)}${cell("Notice period",u.noticePeriod)}${cell("Interview date",u.interviewDate)}${cell("Current CTC",u.currentCtc)}${cell("Expected CTC",u.expectedCtc)}</div>
-    ${u.notes?'<div class="rec-notes">'+esc(u.notes)+'</div>':''}
-    <div class="acts"><button class="btn-mini" data-edit="${esc(u.id)}" type="button">Edit</button></div></div>`;
+    const sn=u.stageNotes||{};
+    const snView=STAGE_NOTES.filter(([k])=>sn[k]&&String(sn[k]).trim()).map(([k,l])=>`<div class="sn-cell"><span class="sn-k">${l}</span><span class="sn-v">${esc(sn[k])}</span></div>`).join("");
+    return `<div class="upd-row" data-s="${stageClass(stage)}" data-row="${esc(u.id)}">
+    <div class="upd-view">
+      <div class="rec-head"><b>${esc(u.company)}</b>${stage?`<span class="rec-badge">${esc(stage)}</span>`:''}</div>
+      <div class="rec-sub"><span>${u.role?esc(u.role):'Position not set'}</span><span class="rec-date">${esc(u.date||'')}${u.edited?' · edited':''}</span></div>
+      <div class="rec-grid">${cell("HR / recruiter",u.hrName)}${cell("Phone",u.hrContact)}${cell("Package",u.package)}${cell("LWD",u.lwd)}${cell("Notice period",u.noticePeriod)}${cell("Interview date",u.interviewDate)}${cell("Current CTC",u.currentCtc)}${cell("Expected CTC",u.expectedCtc)}</div>
+      ${u.notes?'<div class="rec-notes">'+esc(u.notes)+'</div>':''}
+      ${snView?'<div class="sn-view"><div class="sn-title">Stage notes</div><div class="sn-cells">'+snView+'</div></div>':''}
+      <div class="acts"><button class="btn-mini" data-edit="${esc(u.id)}" type="button">Edit</button></div>
+    </div></div>`;
   }).join("");
-  $("updList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>startEdit(b.getAttribute("data-edit")));
+  $("updList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>startInline(b.getAttribute("data-edit")));
   pager.classList.remove("hidden");
   $("updInfo").textContent=`Showing ${updPage*PAGE+1} to ${Math.min(list.length,updPage*PAGE+PAGE)} of ${list.length}`;
   $("updPrev").disabled=updPage===0; $("updNext").disabled=updPage>=pages-1;
@@ -533,16 +541,59 @@ $("updPrev").onclick=()=>{ if(updPage>0){updPage--;renderPage();} };
 $("updNext").onclick=()=>{ if(updPage<Math.ceil(filteredUpdates().length/PAGE)-1){updPage++;renderPage();} };
 if($("recCompany")) $("recCompany").oninput=()=>{ updPage=0; renderPage(); };
 if($("recRole")) $("recRole").oninput=()=>{ updPage=0; renderPage(); };
-function startEdit(id){
+// Inline edit, like a spreadsheet row: the record itself becomes editable in place,
+// including a per-stage notes grid the user fills in as the process moves forward.
+function closeAllInline(){
+  $("updList").querySelectorAll(".upd-edit").forEach(e=>e.remove());
+  $("updList").querySelectorAll(".upd-view.hidden").forEach(v=>v.classList.remove("hidden"));
+}
+function startInline(id){
+  closeAllInline();
   const u=allUpdates.find(x=>x.id===id); if(!u) return;
-  $("u-id").value=u.id; $("u-company").value=u.company||""; $("u-role").value=u.role||"";
-  $("u-hr").value=u.hrName||""; $("u-hrc").value=u.hrContact||""; $("u-date").value=u.date||"";
-  $("u-stage").value=u.stage||""; $("u-package").value=u.package||""; $("u-lwd").value=u.lwd||"";
-  $("u-notice").value=u.noticePeriod||""; $("u-idate").value=u.interviewDate||"";
-  $("u-cctc").value=u.currentCtc||""; $("u-ectc").value=u.expectedCtc||""; $("u-notes").value=u.notes||"";
-  $("u-save").textContent="Save changes"; $("u-cancel").classList.remove("hidden");
-  gotoPanel("updates");
-  $("updForm").scrollIntoView({behavior:"smooth",block:"start"});
+  const row=$("updList").querySelector('[data-row="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]'); if(!row) return;
+  const view=row.querySelector(".upd-view");
+  const sn=u.stageNotes||{};
+  const fld=(fid,label,val,type)=>`<div class="ie-f"><label>${label}</label><input id="${fid}" type="${type||'text'}" value="${esc(val||'')}"></div>`;
+  const stageSel=`<div class="ie-f"><label>Stage</label><select id="ie-stage">${STAGE_OPTS.map(o=>`<option${o===(u.stage||'')?' selected':''}>${o}</option>`).join('')}</select></div>`;
+  const snFields=STAGE_NOTES.map(([k,l])=>`<div class="sn-f"><label>${l}</label><textarea id="ie-sn-${k}" rows="2" maxlength="500" placeholder="Note for ${l}">${esc(sn[k]||'')}</textarea></div>`).join('');
+  const ed=document.createElement("div"); ed.className="upd-edit";
+  ed.innerHTML=`
+    <div class="ie-grid">
+      ${fld("ie-company","Company",u.company)}
+      ${fld("ie-role","Position",u.role)}
+      ${fld("ie-hr","HR / recruiter",u.hrName)}
+      ${fld("ie-hrc","Phone",u.hrContact)}
+      ${stageSel}
+      ${fld("ie-package","Package",u.package)}
+      ${fld("ie-lwd","Last working day",u.lwd)}
+      ${fld("ie-notice","Notice period",u.noticePeriod)}
+      ${fld("ie-idate","Interview date",u.interviewDate,"date")}
+      ${fld("ie-cctc","Current CTC",u.currentCtc)}
+      ${fld("ie-ectc","Expected CTC",u.expectedCtc)}
+    </div>
+    <div class="ie-f ie-full"><label>General notes</label><textarea id="ie-notes" rows="2" maxlength="500">${esc(u.notes||'')}</textarea></div>
+    <div class="sn-title">Stage notes · update as you move through each round</div>
+    <div class="sn-grid">${snFields}</div>
+    <div class="ie-msg msg"></div>
+    <div class="ie-acts"><button class="btn btn-v btn-sm" id="ie-save" type="button">Save changes</button><button class="btn btn-o btn-sm" id="ie-cancel" type="button">Cancel</button></div>`;
+  view.classList.add("hidden");
+  row.appendChild(ed);
+  ed.querySelector("#ie-cancel").onclick=()=>{ ed.remove(); view.classList.remove("hidden"); };
+  ed.querySelector("#ie-save").onclick=()=>saveInline(id,ed);
+  ed.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+async function saveInline(id,ed){
+  const g=(x)=>ed.querySelector("#"+x); const m=ed.querySelector(".ie-msg"); const save=ed.querySelector("#ie-save");
+  const company=g("ie-company").value.trim(), hrc=g("ie-hrc").value.trim(), stage=g("ie-stage").value, pkg=g("ie-package").value.trim(), lwd=g("ie-lwd").value.trim();
+  const req=[[company,"Company"],[hrc,"HR / recruiter phone"],[stage,"Stage"],[pkg,"Package"],[lwd,"Last working day"]];
+  for(const [v,label] of req){ if(!v){ m.className="ie-msg msg err show"; m.textContent=label+" is required."; return; } }
+  const stageNotes={}; STAGE_NOTES.forEach(([k])=>{ stageNotes[k]=(g("ie-sn-"+k).value||"").trim(); });
+  save.disabled=true; save.innerHTML='<span class="spin"></span>';
+  try{
+    await apiFetch("/me/updates",{method:"POST",body:JSON.stringify({id,company,role:g("ie-role").value.trim(),hrName:g("ie-hr").value.trim(),hrContact:hrc,stage,package:pkg,lwd,noticePeriod:g("ie-notice").value.trim(),interviewDate:g("ie-idate").value,currentCtc:g("ie-cctc").value.trim(),expectedCtc:g("ie-ectc").value.trim(),notes:g("ie-notes").value.trim(),stageNotes})});
+    if(current) current._updatesLoaded=false;
+    await loadUpdates();
+  }catch(err){ m.className="ie-msg msg err show"; m.textContent=err.message||String(err); save.disabled=false; save.textContent="Save changes"; }
 }
 $("u-cancel").onclick=()=>resetUpdForm();
 function resetUpdForm(){ $("updForm").reset(); $("u-id").value=""; $("u-date").value=new Date().toISOString().slice(0,10); $("u-save").textContent="Add update"; $("u-cancel").classList.add("hidden"); }
