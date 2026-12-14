@@ -107,7 +107,13 @@ export async function apiFetch(path, opts = {}) {
   const headers = { "Content-Type": "application/json", Authorization: `Bearer ${token}`, ...(opts.headers || {}) };
   const res = await fetch(API_BASE.replace(/\/$/, "") + path, { ...opts, headers });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || `request failed (${res.status})`);
+  if (!res.ok) {
+    const err = new Error(data.error || `request failed (${res.status})`);
+    err.status = res.status;
+    // Server is asking for the email-OTP second factor (ENFORCE_USER_2FA on).
+    if (data.error === "2fa_required") err.twoFA = true;
+    throw err;
+  }
   return data;
 }
 

@@ -340,7 +340,7 @@ onUser(async (u) => {
     $("loading").classList.add("hidden"); $("dash").classList.remove("hidden");
     render(p);
     handlePayReturn();
-  } catch(e){ $("loading").innerHTML=""; $("apiNote").style.display="block"; $("apiNote").className="msg err show"; $("apiNote").textContent="Couldn't load your account: "+(e.message||e); }
+  } catch(e){ if(e&&e.twoFA){ location.replace("login.html"); return; } $("loading").innerHTML=""; $("apiNote").style.display="block"; $("apiNote").className="msg err show"; $("apiNote").textContent="Couldn't load your account: "+(e.message||e); }
 });
 
 function render(p){

@@ -99,7 +99,7 @@ if (!CONFIGURED) {
 }
 
 // Already signed in → go to account
-onUser(u => { if (u && (u.providerData.some(p=>p.providerId==="google.com") || twoFA.isOk())) location.replace("account.html"); });
+onUser(u => { if (u && twoFA.isOk()) location.replace("account.html"); });
 
 // Toggle sign in / sign up
 function setMode(m){
@@ -122,7 +122,16 @@ $("switchBtn").onclick = () => setMode(mode === "signin" ? "signup" : "signin");
 
 $("googleBtn").onclick = async () => {
   hide($("msg")); busy($("googleBtn"), true, "Opening Google");
-  try { await signInGoogle(); location.replace("account.html"); }
+  try {
+    await signInGoogle();
+    // If the server requires the email-OTP second factor (2FA enforcement on), run it;
+    // otherwise go straight in. me() succeeding means 2FA is satisfied or not required.
+    if (API_BASE) {
+      try { await me(); twoFA.markOk(); }
+      catch(err){ if (err && err.twoFA) { await startOtp(); return; } }
+    }
+    twoFA.markOk(); location.replace("account.html");
+  }
   catch(e){ busy($("googleBtn"), false); show($("msg"), friendly(e), "err"); }
 };
 
