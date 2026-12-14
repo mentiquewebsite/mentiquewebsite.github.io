@@ -253,7 +253,7 @@ table.simple th{color:var(--ink-2);font-weight:500;font-size:.8rem}
 .callout{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line-2);border-radius:14px;background:var(--glass);margin:12px 0 2px}
 .callout .ci{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--violet) 14%,transparent);color:var(--violet-2)}
 .callout .ci svg{width:17px;height:17px}
-.callout .cc{font-size:.88rem;color:var(--ink-2);line-height:1.55}
+.callout .cc{flex:1 1 auto;min-width:0;font-size:.88rem;color:var(--ink-2);line-height:1.55}
 .callout .cc b{color:var(--ink)}
 
 /* ===== Nicer resume uploader ===== */
