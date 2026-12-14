@@ -1,7 +1,7 @@
 /* Mentique support widget. Floating chat that raises a ticket (emails admin, CC user).
    Self-contained: injects its own styles so it works on any page (incl. the homepage). */
 (function () {
-  var API = (window.MENTIQUE_API_BASE || "https://mentique-api.mentique-support.workers.dev").replace(/\/$/, "");
+  var API = (window.MENTIQUE_API_BASE || "https://api.mentique.online").replace(/\/$/, "");
   if (document.getElementById("mq-support")) return;
 
   var css = document.createElement("style");
