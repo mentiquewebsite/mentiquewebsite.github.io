@@ -267,6 +267,10 @@ table.simple th{color:var(--ink-2);font-weight:500;font-size:.8rem}
 .uploader .up-txt p{margin:3px 0 0;color:var(--ink-2);font-size:.84rem;line-height:1.5}
 .uploader .up-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .uploader .up-file{flex:1;min-width:0;font-size:.86rem;color:var(--ink-2)}
+/* themed native file picker (matches the admin dashboard "Choose file" button) */
+.file-pick{flex:1 1 auto;min-width:0;max-width:100%;font:inherit;font-size:.86rem;color:var(--ink-2)}
+.file-pick::file-selector-button{font:inherit;font-size:.84rem;font-weight:600;margin-right:12px;padding:9px 15px;border-radius:11px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--ink);cursor:pointer;transition:border-color .18s,background .18s}
+.file-pick::file-selector-button:hover{border-color:var(--violet-2);background:color-mix(in srgb,var(--violet) 10%,transparent)}
 .res-state{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;font-size:.88rem;margin-bottom:12px}
 .res-state svg{width:18px;height:18px;flex:none}
 .res-state.have{background:color-mix(in srgb,var(--ok) 10%,transparent);border:1px solid color-mix(in srgb,var(--ok) 30%,var(--line));color:var(--ink)}
