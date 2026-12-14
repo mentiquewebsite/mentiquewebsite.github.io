@@ -136,6 +136,7 @@
             <div style="padding:14px 16px;border:1px solid rgba(128,128,128,.25);border-radius:12px">
               <p class="sub" style="margin:0 0 10px">Upload your latest resume (PDF, DOC or DOCX, up to 2 MB) so Mentique can review it and prepare your profile. You can upload up to 5 times a month.</p>
               <div id="resCurrent" class="sub" style="display:none;margin-bottom:10px">Current resume: <a id="resLink" class="link" href="#" target="_blank" rel="noopener">view</a></div>
+              <div id="resAdmin" class="msg ok" style="display:none;margin-bottom:10px">Mentique has prepared a resume for you: <a id="resAdminLink" class="link" href="#" target="_blank" rel="noopener">view your new resume</a></div>
               <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
                 <input id="pf-resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="font-size:.9rem">
                 <button class="btn btn-o btn-sm" id="resUpload" type="button">Upload resume</button>
@@ -376,6 +377,7 @@ function render(p){
   if(p.bestTime)$("pf-time").value=p.bestTime; $("pf-note").value=p.note||"";
   if(p.candidateId){ $("idStrip").style.display="flex"; $("idVal").textContent=p.candidateId; $("regVal").textContent=p.registrationDate||"-"; }
   if(p.resumeUrl){ $("resCurrent").style.display="block"; const a=$("resLink"); a.href=p.resumeUrl; a.textContent=p.resumeName||"view"; }
+  if(p.adminResumeUrl){ $("resAdmin").style.display="block"; const a=$("resAdminLink"); a.href=p.adminResumeUrl; a.textContent=(p.adminResumeName?p.adminResumeName:"view your new resume"); }
   renderMfa(p.mfaEnabled!==false);
   if(!p.profileComplete){ const pr=$("profilePrompt"); pr.style.display="block"; pr.className="msg info show"; pr.textContent="Please complete your details so we can start guiding you."; }
 }
@@ -440,12 +442,13 @@ function renderPage(){
   if(updPage>pages-1) updPage=pages-1; if(updPage<0) updPage=0;
   const slice=list.slice(updPage*PAGE,updPage*PAGE+PAGE);
   $("updList").innerHTML = slice.map(u=>{
-    const chip=(l,v)=>v?`<span class="chip">${l}: ${esc(v)}</span>`:"";
+    const cell=(l,v)=>v?`<div class="rec-cell"><span class="k">${l}</span><span class="v">${esc(v)}</span></div>`:"";
     const stage=u.stage||u.status||"";
-    return `<div class="upd-row"><div class="top"><b>${esc(u.company)}</b><span class="date">${esc(u.date||"")}${u.edited?' · edited':''}</span></div>
-    <div class="meta">${u.role?'<span>Position: '+esc(u.role)+'</span>':''}${stage?'<span>Stage: '+esc(stage)+'</span>':''}${u.hrName?'<span>HR: '+esc(u.hrName)+'</span>':''}${u.hrContact?'<span>'+esc(u.hrContact)+'</span>':''}</div>
-    <div class="chips">${chip("Package",u.package)}${chip("LWD",u.lwd)}${chip("Notice",u.noticePeriod)}${chip("Interview",u.interviewDate)}${chip("CCTC",u.currentCtc)}${chip("ECTC",u.expectedCtc)}</div>
-    ${u.notes?'<div class="sub" style="margin-top:8px">'+esc(u.notes)+'</div>':''}
+    return `<div class="upd-row">
+    <div class="rec-head"><b>${esc(u.company)}</b>${stage?`<span class="rec-badge">${esc(stage)}</span>`:''}</div>
+    <div class="rec-sub"><span>${u.role?esc(u.role):'Position not set'}</span><span class="rec-date">${esc(u.date||'')}${u.edited?' · edited':''}</span></div>
+    <div class="rec-grid">${cell("HR / recruiter",u.hrName)}${cell("Phone",u.hrContact)}${cell("Package",u.package)}${cell("LWD",u.lwd)}${cell("Notice period",u.noticePeriod)}${cell("Interview date",u.interviewDate)}${cell("Current CTC",u.currentCtc)}${cell("Expected CTC",u.expectedCtc)}</div>
+    ${u.notes?'<div class="rec-notes">'+esc(u.notes)+'</div>':''}
     <div class="acts"><button class="btn-mini" data-edit="${esc(u.id)}" type="button">Edit</button></div></div>`;
   }).join("");
   $("updList").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>startEdit(b.getAttribute("data-edit")));
