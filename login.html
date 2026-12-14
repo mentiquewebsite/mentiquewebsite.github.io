@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/app.css?v=3">
 </head>
 <body>
 <div class="app-top"><div class="bar">
@@ -47,6 +47,20 @@
         <div class="field">
           <label for="password">Password</label>
           <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" minlength="6" required>
+        </div>
+        <div id="pwStrength" hidden>
+          <div class="pw-meter"><i id="pwBar"></i></div>
+          <div class="pw-label" id="pwLabel"></div>
+          <ul class="pw-reqs" id="pwReqs">
+            <li data-r="len">At least 8 characters</li>
+            <li data-r="upper">One capital letter</li>
+            <li data-r="num">One number</li>
+            <li data-r="sym">One symbol</li>
+          </ul>
+        </div>
+        <div class="field" id="confirmField" hidden>
+          <label for="password2">Confirm password</label>
+          <input id="password2" type="password" autocomplete="new-password" placeholder="Re-enter your password" minlength="8">
         </div>
         <a class="link" id="forgot" style="display:inline-block;margin-top:10px">Forgot password?</a>
         <button class="btn btn-v btn-full" id="submitBtn" type="submit">Sign in</button>
@@ -108,17 +122,44 @@ function setMode(m){
   $("title").textContent = signup ? "Create your account" : "Welcome back";
   $("subtitle").textContent = signup ? "Join Mentique to track your plan and interview tokens." : "Sign in to your Mentique account.";
   $("nameField").hidden = !signup;
+  $("confirmField").hidden = !signup;
+  $("pwStrength").hidden = !signup;
   $("submitBtn").textContent = signup ? "Create account" : "Sign in";
   $("password").autocomplete = signup ? "new-password" : "current-password";
+  $("password").setAttribute("minlength", signup ? "8" : "6");
   $("switchText").textContent = signup ? "Already have an account?" : "New to Mentique?";
   $("switchBtn").textContent = signup ? "Sign in" : "Create an account";
   $("forgot").style.display = signup ? "none" : "inline-block";
+  if(signup) updateStrength();
   hide($("msg"));
 }
 $("switchBtn").onclick = () => setMode(mode === "signin" ? "signup" : "signin");
 
+// Password strength + criteria (signup only)
+function pwChecks(pw){
+  return { len: pw.length >= 8, upper: /[A-Z]/.test(pw), num: /[0-9]/.test(pw), sym: /[^A-Za-z0-9]/.test(pw) };
+}
+function pwValid(pw){ const c = pwChecks(pw); return c.len && c.upper && c.num && c.sym; }
+function updateStrength(){
+  const pw = $("password").value, c = pwChecks(pw);
+  let score = 0; ["len","upper","num","sym"].forEach(k => { if(c[k]) score++; });
+  // Mark each requirement row
+  document.querySelectorAll("#pwReqs li").forEach(li => li.classList.toggle("ok", !!c[li.getAttribute("data-r")]));
+  const bar = $("pwBar"), label = $("pwLabel");
+  const widths = ["0%","28%","55%","80%","100%"];
+  const colors = ["transparent","var(--err)","#f0a86a","#f0a86a","var(--ok)"];
+  const texts  = ["","Weak","Medium","Medium","Strong"];
+  const tcol   = ["","var(--err)","#f0a86a","#f0a86a","var(--ok)"];
+  bar.style.width = pw ? widths[score] : "0%";
+  bar.style.background = colors[score];
+  label.textContent = pw ? texts[score] : "";
+  label.style.color = tcol[score];
+}
+$("password").addEventListener("input", () => { if(mode === "signup") updateStrength(); });
+
 // Save default labels for spinner restore
 ["submitBtn","googleBtn","otpBtn"].forEach(id => $(id).dataset.label = $(id).innerHTML);
+setMode("signin"); // ensure name/confirm/strength are hidden on first load regardless of CSS caching
 
 $("googleBtn").onclick = async () => {
   hide($("msg")); busy($("googleBtn"), true, "Opening Google");
@@ -136,8 +177,14 @@ $("googleBtn").onclick = async () => {
 };
 
 $("authForm").onsubmit = async (e) => {
-  e.preventDefault(); hide($("msg")); busy($("submitBtn"), true);
+  e.preventDefault();
   const email = $("email").value.trim(), pwd = $("password").value, name = $("name").value.trim();
+  if (mode === "signup") {
+    if (!name) { show($("msg"), "Please enter your full name.", "err"); return; }
+    if (!pwValid(pwd)) { show($("msg"), "Password needs at least 8 characters with a capital letter, a number and a symbol.", "err"); return; }
+    if (pwd !== $("password2").value) { show($("msg"), "The two passwords do not match.", "err"); return; }
+  }
+  hide($("msg")); busy($("submitBtn"), true);
   try {
     if (mode === "signup") await signUpEmail(email, pwd, name);
     else await signInEmail(email, pwd);

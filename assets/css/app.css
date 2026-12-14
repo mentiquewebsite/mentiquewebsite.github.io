@@ -27,6 +27,16 @@
 .divider{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:.8rem;margin:22px 0}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
 
+/* password strength + criteria (signup) */
+.pw-meter{height:7px;border-radius:999px;background:var(--bg-2);overflow:hidden;margin-top:14px}
+.pw-meter i{display:block;height:100%;width:0;border-radius:999px;transition:width .25s ease,background .25s ease}
+.pw-label{font-size:.8rem;font-weight:600;margin-top:7px;min-height:1.1em}
+.pw-reqs{list-style:none;padding:0;margin:10px 0 2px;display:grid;grid-template-columns:1fr 1fr;gap:5px 14px}
+.pw-reqs li{font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:7px;transition:color .18s}
+.pw-reqs li::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line-2);flex:none}
+.pw-reqs li.ok{color:var(--ok)}
+.pw-reqs li.ok::before{border-color:var(--ok);background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/10px no-repeat}
+
 .switch-link{margin-top:22px;text-align:center;color:var(--ink-2);font-size:.92rem}
 .switch-link a{color:var(--violet-2);font-weight:600;text-decoration:none;cursor:pointer}
 .link{color:var(--violet-2);cursor:pointer;text-decoration:none;font-size:.86rem}
