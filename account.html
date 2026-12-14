@@ -43,14 +43,40 @@
       <!-- Overview -->
       <section class="panel on" data-panel="overview">
         <div class="card glass">
-          <div class="panel-head"><h1 id="hello">Hi there</h1><p class="sub">Here's your Mentique account at a glance.</p></div>
-          <div style="margin-top:16px" id="statusTag"></div>
+          <div class="ov-hero">
+            <div class="panel-head"><h1 id="hello">Hi there</h1><p class="sub" id="helloSub">Welcome to your Mentique dashboard. Here is what needs your attention.</p></div>
+            <div id="statusTag"></div>
+          </div>
           <div class="msg" id="payReturn" style="margin-top:14px"></div>
         </div>
-        <div class="grid-cards" style="margin-top:20px">
+
+        <div class="sect-label">Your next steps</div>
+        <div class="tasks" id="tasks"></div>
+
+        <div class="sect-label">At a glance</div>
+        <div class="grid-cards">
           <div class="stat-card glass"><div class="k">Interview tokens</div><div class="v" id="tokens">-</div><div class="token-bar"><i id="tokenFill" style="width:0"></i></div><div class="d">of 10,000</div></div>
           <div class="stat-card glass"><div class="k">Interviews attended</div><div class="v" id="attended">-</div><div class="d">through Mentique</div></div>
           <div class="stat-card glass"><div class="k">Membership</div><div class="v" id="membership" style="font-size:1.5rem">-</div><div class="d" id="planName"></div></div>
+        </div>
+
+        <div class="sect-label">Getting started with Mentique</div>
+        <div class="card glass">
+          <p class="sub" style="margin:0 0 14px">Short walkthroughs to help you get the most out of the platform. More guides are on the way.</p>
+          <div class="videos">
+            <div class="video-card" aria-disabled="true">
+              <div class="video-thumb"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+              <div class="vmeta"><b>Platform tour</b><span>Find your way around the dashboard.</span><span class="soon-badge">Coming soon</span></div>
+            </div>
+            <div class="video-card" aria-disabled="true">
+              <div class="video-thumb"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+              <div class="vmeta"><b>How mentorship works</b><span>What Mentique does for you after you enrol.</span><span class="soon-badge">Coming soon</span></div>
+            </div>
+            <div class="video-card" aria-disabled="true">
+              <div class="video-thumb"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
+              <div class="vmeta"><b>Logging recruiter calls</b><span>Keep your daily updates so we can follow up.</span><span class="soon-badge">Coming soon</span></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -62,10 +88,12 @@
             <div><div class="sub" style="font-size:.72rem;text-transform:uppercase;letter-spacing:.06em">Candidate ID</div><div style="font-weight:700" id="idVal">-</div></div>
             <div><div class="sub" style="font-size:.72rem;text-transform:uppercase;letter-spacing:.06em">Registration date</div><div style="font-weight:700" id="regVal">-</div></div>
           </div>
-          <div class="msg info show" id="detailsNote" style="margin:10px 0 2px">Please give accurate, complete information. Mentique uses it to prepare your career roadmap, search and apply for roles, and speak to recruiters on your behalf. Salary figures should be your gross in-hand as per payslip, not the amount credited to your bank after tax.</div>
-          <div class="msg" id="profilePrompt" style="margin-top:10px;display:none"></div>
+          <div class="callout">
+            <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span>
+            <div class="cc">Give accurate, complete details. Mentique uses them to build your career roadmap, apply for roles, and speak to recruiters for you. <b>Enter salary figures as gross in-hand per payslip,</b> not the amount credited to your bank after tax.</div>
+          </div>
           <form id="profileForm" style="margin-top:6px">
-            <p class="sub" style="margin:18px 0 2px;font-weight:600;color:var(--text)">Personal details</p>
+            <p class="sub" style="margin:18px 0 2px;font-weight:600;color:var(--ink)">Personal details</p>
             <div class="two-col">
               <div class="field"><label for="pf-name">Full name *</label><input id="pf-name" type="text" maxlength="60" autocomplete="name" placeholder="Your name" required></div>
               <div class="field"><label for="pf-phone">Mobile number *</label>
@@ -83,7 +111,7 @@
             </div>
             <div class="field"><label for="pf-address">Address *</label><input id="pf-address" type="text" maxlength="300" placeholder="Full address" required></div>
 
-            <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--text)">Education &amp; professional background</p>
+            <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--ink)">Education &amp; professional background</p>
             <div class="two-col">
               <div class="field"><label for="pf-totalexp">Total work experience</label><input id="pf-totalexp" type="text" maxlength="40" placeholder="e.g. 4 years"></div>
               <div class="field"><label for="pf-relexp">Relevant experience</label><input id="pf-relexp" type="text" maxlength="40" placeholder="e.g. 3 years"></div>
@@ -112,7 +140,7 @@
             </div>
             <div class="field"><label for="pf-prefloc">Preferred locations</label><input id="pf-prefloc" type="text" maxlength="160" placeholder="e.g. Pune, Bengaluru, Remote"></div>
 
-            <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--text)">Career goal &amp; target role</p>
+            <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--ink)">Career goal &amp; target role</p>
             <div class="two-col">
               <div class="field"><label for="pf-ctitle">Current job title / role</label><input id="pf-ctitle" type="text" maxlength="100" placeholder="e.g. QA Engineer"></div>
               <div class="field"><label for="pf-cind">Current industry</label><input id="pf-cind" type="text" maxlength="80" placeholder="e.g. IT Services"></div>
@@ -122,7 +150,7 @@
               <div class="field"><label for="pf-tind">Target industry</label><input id="pf-tind" type="text" maxlength="80" placeholder="e.g. Product"></div>
             </div>
 
-            <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--text)">Skills &amp; assessment</p>
+            <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--ink)">Skills &amp; assessment</p>
             <div class="two-col">
               <div class="field"><label for="pf-skills">Key skills / technologies</label><input id="pf-skills" type="text" maxlength="400" placeholder="e.g. Selenium, Java, API testing"></div>
               <div class="field"><label for="pf-certs">Certifications / courses</label><input id="pf-certs" type="text" maxlength="300" placeholder="e.g. ISTQB"></div>
@@ -132,19 +160,22 @@
               <div class="field"><label for="pf-improve">Areas you want to improve</label><input id="pf-improve" type="text" maxlength="300" placeholder="Optional"></div>
             </div>
 
-            <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--text)">Resume</p>
-            <div style="padding:14px 16px;border:1px solid rgba(128,128,128,.25);border-radius:12px">
-              <p class="sub" style="margin:0 0 10px">Upload your latest resume (PDF, DOC or DOCX, up to 2 MB) so Mentique can review it and prepare your profile. You can upload up to 5 times a month.</p>
-              <div id="resCurrent" class="sub" style="display:none;margin-bottom:10px">Current resume: <a id="resLink" class="link" href="#" target="_blank" rel="noopener">view</a></div>
-              <div id="resAdmin" class="msg ok" style="display:none;margin-bottom:10px">Mentique has prepared a resume for you: <a id="resAdminLink" class="link" href="#" target="_blank" rel="noopener">view your new resume</a></div>
-              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-                <input id="pf-resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="font-size:.9rem">
-                <button class="btn btn-o btn-sm" id="resUpload" type="button">Upload resume</button>
+            <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--ink)">Resume</p>
+            <div id="resCurrent" class="res-state have" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Your resume is uploaded.</span><a id="resLink" class="link" href="#" target="_blank" rel="noopener">View</a></div>
+            <div id="resAdmin" class="res-state admin" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>Mentique has prepared a resume for you.</span><a id="resAdminLink" class="link" href="#" target="_blank" rel="noopener">View new resume</a></div>
+            <div class="uploader" id="resDrop">
+              <div class="up-top">
+                <span class="up-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg></span>
+                <div class="up-txt"><b>Upload your latest resume</b><p>PDF, DOC or DOCX, up to 2 MB. Mentique reviews it to prepare your profile. Up to 5 uploads a month.</p></div>
+              </div>
+              <div class="up-row">
+                <input id="pf-resume" class="up-file" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+                <button class="btn btn-v btn-sm" id="resUpload" type="button">Upload</button>
               </div>
               <div class="msg" id="resMsg" style="margin-top:10px"></div>
             </div>
 
-            <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--text)">Mentorship preferences</p>
+            <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--ink)">Mentorship preferences</p>
             <div class="two-col">
               <div class="field"><label for="pf-role">I am a</label>
                 <select id="pf-role"><option value="">Select</option><option>Student looking for my first job</option><option>Fresher looking for employment</option><option>Working professional wanting a job change</option><option>Professional moving to a new role or technology</option><option>Confused about my career direction</option><option>Someone who needs complete job-search support</option></select>
@@ -188,7 +219,7 @@
               <div class="field"><label for="u-package">Package offered / discussed *</label><input id="u-package" type="text" maxlength="40" placeholder="e.g. 18 LPA" required></div>
               <div class="field"><label for="u-lwd">Last working day (LWD) *</label><input id="u-lwd" type="text" maxlength="20" placeholder="e.g. 30 days / immediate" required></div>
             </div>
-            <p class="sub" style="margin:18px 0 2px;font-weight:600;color:var(--ink)">What the recruiter asked</p>
+            <p class="sub" style="margin:18px 0 2px;font-weight:600;color:var(--ink)" data-recruiter-head>What the recruiter asked</p>
             <div class="two-col">
               <div class="field"><label for="u-notice">Notice period</label><input id="u-notice" type="text" maxlength="40" placeholder="e.g. 30 days / immediate"></div>
               <div class="field"><label for="u-idate">Interview date</label><input id="u-idate" type="date"></div>
@@ -211,10 +242,11 @@
       <section class="panel" data-panel="records">
         <div class="card glass">
           <div class="panel-head"><h1>Records</h1><p class="sub">Every recruiter and HR interaction you have logged. Edit any entry to update its stage as you move through the process. Entries are never deleted.</p></div>
-          <div class="two-col" style="margin-top:8px">
+          <div class="records-bar">
             <div class="field"><label for="recCompany">Filter by company</label><input id="recCompany" type="text" maxlength="120" placeholder="Type a company name"></div>
             <div class="field"><label for="recRole">Search by position</label><input id="recRole" type="text" maxlength="100" placeholder="Type a role / position"></div>
           </div>
+          <div class="rec-count" id="recCount"></div>
           <div class="upd-list" id="updList"></div>
           <div class="pager hidden" id="updPager">
             <span class="pinfo" id="updInfo"></span>
@@ -376,12 +408,42 @@ function render(p){
   if(p.role)$("pf-role").value=p.role; if(p.interestedIn)$("pf-want").value=p.interestedIn;
   if(p.bestTime)$("pf-time").value=p.bestTime; $("pf-note").value=p.note||"";
   if(p.candidateId){ $("idStrip").style.display="flex"; $("idVal").textContent=p.candidateId; $("regVal").textContent=p.registrationDate||"-"; }
-  if(p.resumeUrl){ $("resCurrent").style.display="block"; const a=$("resLink"); a.href=p.resumeUrl; a.textContent=p.resumeName||"view"; }
-  if(p.adminResumeUrl){ $("resAdmin").style.display="block"; const a=$("resAdminLink"); a.href=p.adminResumeUrl; a.textContent=(p.adminResumeName?p.adminResumeName:"view your new resume"); }
+  if(p.resumeUrl){ $("resCurrent").style.display="flex"; const a=$("resLink"); a.href=p.resumeUrl; }
+  if(p.adminResumeUrl){ $("resAdmin").style.display="flex"; const a=$("resAdminLink"); a.href=p.adminResumeUrl; }
   renderMfa(p.mfaEnabled!==false);
-  if(!p.profileComplete){ const pr=$("profilePrompt"); pr.style.display="block"; pr.className="msg info show"; pr.textContent="Please complete your details so we can start guiding you."; }
+  renderTasks(p);
 }
 function renderMfa(on){ const b=$("mfaToggle"); if(!b) return; b.dataset.on=on?"1":"0"; b.textContent=on?"Turn off":"Turn on"; }
+
+// Overview "next steps": build the task / notification list from the user's state.
+const TASK_ICONS={
+  profile:'<path d="M12 2a5 5 0 1 0 0 10A5 5 0 0 0 12 2z"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+  enrol:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+  resume:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  tokens:'<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+  updates:'<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>'
+};
+function taskHtml(kind,tone,title,desc,btnLabel,panel){
+  const ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(TASK_ICONS[kind]||'')+'</svg>';
+  const act=btnLabel?`<div class="ta"><button class="btn ${tone==='warn'?'btn-v':'btn-v'} btn-sm" data-go="${panel}" type="button">${btnLabel}</button></div>`:"";
+  return `<div class="task ${tone||''}"><span class="ti">${ic}</span><div class="tb"><div class="tt">${title}</div><div class="td">${desc}</div></div>${act}</div>`;
+}
+function renderTasks(p){
+  const enrolled=p.plan==="plan1"||p.plan==="plan2";
+  const active=p.membership==="active", processing=p.membership==="processing";
+  const t=[];
+  if(!p.profileComplete) t.push(taskHtml("profile","", "Complete your details", "We need your personal, education and career details before we can start guiding you.", "Fill my details", "details"));
+  if(!enrolled && !active) t.push(taskHtml("enrol","warn", "Enrol to start your program", "Pay a one-time registration fee to begin placement and mentorship. Plan 2 also unlocks the interview app.", "View plans", "billing"));
+  else if(processing) t.push(taskHtml("enrol","", "Payment received", "Your membership and interview tokens will activate within 24 hours. Nothing more needed from you.", "", ""));
+  if(!p.resumeUrl) t.push(taskHtml("resume","", "Upload your resume", "Add your latest resume so Mentique can review it and prepare your profile.", "Upload resume", "details"));
+  if(active && (p.tokens||0)===0) t.push(taskHtml("tokens","warn", "You are out of interview tokens", "Top up with 10,000 more tokens for ₹2,500 to keep attending interviews.", "Buy more credits", "billing"));
+  else if(active && (p.tokens||0)>0 && (p.tokens||0)<=1000) t.push(taskHtml("tokens","warn", "Your interview tokens are running low", "You have "+(p.tokens||0).toLocaleString("en-IN")+" tokens left. Consider a top-up so you are not interrupted.", "Buy more credits", "billing"));
+  if(active) t.push(taskHtml("updates","", "Log today's recruiter calls", "Keep your daily updates current so Mentique can follow up with HRs on your behalf.", "Add an update", "updates"));
+  const box=$("tasks");
+  if(!t.length){ box.innerHTML='<div class="tasks-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4L12 14.01l-3-3"/></svg><span>You are all set. Nothing needs your attention right now.</span></div>'; return; }
+  box.innerHTML=t.join("");
+  box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{ const panel=b.getAttribute("data-go"); gotoPanel(panel); if(panel==="records"||panel==="updates"){ if(current&&!current._updatesLoaded) loadUpdates(); } window.scrollTo({top:0,behavior:"smooth"}); });
+}
 
 $("profileForm").onsubmit = async (e) => {
   e.preventDefault();
@@ -406,7 +468,8 @@ $("profileForm").onsubmit = async (e) => {
       currentTitle:g("pf-ctitle"), currentIndustry:g("pf-cind"), targetTitle:g("pf-ttitle"), targetIndustry:g("pf-tind"),
       keySkills:g("pf-skills"), certifications:g("pf-certs"), toolsPlatforms:g("pf-tools"), improveAreas:g("pf-improve"),
       role:$("pf-role").value, interestedIn:$("pf-want").value, bestTime:$("pf-time").value, note:g("pf-note")})});
-    m.className="msg ok show"; m.textContent="Details saved."; $("profilePrompt").style.display="none";
+    m.className="msg ok show"; m.textContent="Details saved.";
+    if(current){ current.profileComplete=true; current.displayName=$("pf-name").value.trim(); if(!current.resumeUrl){} renderTasks(current); }
     if(r&&r.candidateId){ $("idStrip").style.display="flex"; $("idVal").textContent=r.candidateId; $("regVal").textContent=r.registrationDate||"-"; if(current){current.candidateId=r.candidateId;current.registrationDate=r.registrationDate;} }
   }catch(err){ m.className="msg err show"; m.textContent=err.message||String(err); }
   finally{ btn.disabled=false; btn.textContent=lbl; }
@@ -434,17 +497,27 @@ function filteredUpdates(){
     (!c || String(u.company||"").toLowerCase().includes(c)) &&
     (!r || String(u.role||"").toLowerCase().includes(r)));
 }
+function stageClass(stage){
+  const s=String(stage||"").toLowerCase();
+  if(s.includes("offer")) return "offer";
+  if(s.includes("interview")||s==="l3") return "interview";
+  if(s.includes("follow")) return "followup";
+  if(s.includes("screen")||s==="l1"||s==="l2") return "early";
+  return "";
+}
 function renderPage(){
   const pager=$("updPager"), list=filteredUpdates();
-  if(!allUpdates.length){ $("updList").innerHTML='<div class="upd-empty">No records yet. Log your first recruiter call under Daily updates.</div>'; pager.classList.add("hidden"); return; }
-  if(!list.length){ $("updList").innerHTML='<div class="upd-empty">No records match your filter.</div>'; pager.classList.add("hidden"); return; }
+  const cnt=$("recCount");
+  if(!allUpdates.length){ $("updList").innerHTML='<div class="upd-empty">No records yet. Log your first recruiter call under Daily updates.</div>'; if(cnt)cnt.textContent=""; pager.classList.add("hidden"); return; }
+  if(!list.length){ $("updList").innerHTML='<div class="upd-empty">No records match your filter.</div>'; if(cnt)cnt.textContent=""; pager.classList.add("hidden"); return; }
+  if(cnt) cnt.textContent = list.length===allUpdates.length ? (allUpdates.length+" record"+(allUpdates.length===1?"":"s")) : (list.length+" of "+allUpdates.length+" records match");
   const pages=Math.ceil(list.length/PAGE);
   if(updPage>pages-1) updPage=pages-1; if(updPage<0) updPage=0;
   const slice=list.slice(updPage*PAGE,updPage*PAGE+PAGE);
   $("updList").innerHTML = slice.map(u=>{
     const cell=(l,v)=>v?`<div class="rec-cell"><span class="k">${l}</span><span class="v">${esc(v)}</span></div>`:"";
     const stage=u.stage||u.status||"";
-    return `<div class="upd-row">
+    return `<div class="upd-row" data-s="${stageClass(stage)}">
     <div class="rec-head"><b>${esc(u.company)}</b>${stage?`<span class="rec-badge">${esc(stage)}</span>`:''}</div>
     <div class="rec-sub"><span>${u.role?esc(u.role):'Position not set'}</span><span class="rec-date">${esc(u.date||'')}${u.edited?' · edited':''}</span></div>
     <div class="rec-grid">${cell("HR / recruiter",u.hrName)}${cell("Phone",u.hrContact)}${cell("Package",u.package)}${cell("LWD",u.lwd)}${cell("Notice period",u.noticePeriod)}${cell("Interview date",u.interviewDate)}${cell("Current CTC",u.currentCtc)}${cell("Expected CTC",u.expectedCtc)}</div>
@@ -498,11 +571,17 @@ $("resUpload").onclick = async () => {
   const lbl=btn.textContent; btn.disabled=true; btn.innerHTML='<span class="spin"></span>'; m.className="msg info show"; m.textContent="Uploading…";
   try{ const r=await apiFetch("/me/resume",{method:"POST",body:JSON.stringify({filename:f.name,dataBase64:b64})});
     m.className="msg ok show"; m.textContent="Resume uploaded. Mentique can now review it.";
-    if(r&&r.resumeUrl){ $("resCurrent").style.display="block"; const a=$("resLink"); a.href=r.resumeUrl; a.textContent=r.resumeName||"view"; if(current){current.resumeUrl=r.resumeUrl;current.resumeName=r.resumeName;} }
+    if(r&&r.resumeUrl){ $("resCurrent").style.display="flex"; const a=$("resLink"); a.href=r.resumeUrl; if(current){current.resumeUrl=r.resumeUrl;current.resumeName=r.resumeName;renderTasks(current);} }
     input.value="";
   }catch(err){ m.className="msg err show"; m.textContent=err.message||String(err); }
   finally{ btn.disabled=false; btn.textContent=lbl; }
 };
+// Drag-and-drop onto the uploader card
+(function(){ const d=$("resDrop"), input=$("pf-resume"); if(!d||!input) return;
+  ["dragenter","dragover"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add("drag");}));
+  ["dragleave","drop"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove("drag");}));
+  d.addEventListener("drop",e=>{ if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]){ input.files=e.dataTransfer.files; } });
+})();
 
 // Buy more credits: open the support ticket form pre-filled; lock email for signed-in users.
 $("buyCredits").onclick = () => {
