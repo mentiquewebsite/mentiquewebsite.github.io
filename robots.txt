@@ -4,4 +4,4 @@ Allow: /
 Disallow: /login.html
 Disallow: /account.html
 
-Sitemap: https://mentique.online/sitemap.xml
+Sitemap: https://mentique.in/sitemap.xml

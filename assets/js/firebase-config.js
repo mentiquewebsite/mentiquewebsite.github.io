@@ -10,6 +10,6 @@ export const firebaseConfig = {
 };
 
 // Base URL of the Cloudflare Worker API (custom domain on Cloudflare).
-export const API_BASE = "https://api.mentique.online";
+export const API_BASE = "https://api.mentique.in";
 
 export const CONFIGURED = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
