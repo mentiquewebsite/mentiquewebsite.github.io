@@ -201,26 +201,7 @@ if("IntersectionObserver" in window&&!reduce){var co=new IntersectionObserver(fu
     st.addEventListener("pointerleave",function(){st.classList.remove("track");st.style.setProperty("--rx","0deg");st.style.setProperty("--ry","0deg");st.style.setProperty("--hx","50%")})}
   else if(!reduce){var t0=performance.now();(function sway(t){var k=(t-t0)/1000;st.style.setProperty("--ry",(Math.sin(k*.8)*12).toFixed(1)+"deg");st.style.setProperty("--hx",(50+Math.sin(k*.8)*40).toFixed(0)+"%");requestAnimationFrame(sway)})(t0)}
   tk.addEventListener("click",function(){flipped=!flipped;st.classList.remove("track");st.style.setProperty("--flip",flipped?"180deg":"0deg");tk.setAttribute("aria-pressed",flipped?"true":"false")})})();
-/* success stories: add real, approved testimonials here (name, role, company, quote, optional photo path) */
-var STORIES=[
-  // Shown as first name + last initial (e.g. "Rohit Sharma" -> "Rohit S.") with an initials avatar; photo is optional.
-  // {name:"Full name", role:"Job title", company:"Company", from:"Fresher / Student / Job switcher", quote:"Their words, with permission.", photo:"", rating:5}
-];
-(function(){var host=$("#storyList");
-  var EX=[
-    {tag:"Fresher → first job",ic:"f",t:"From 100 ignored applications to interview calls",steps:["Profile check showed a generic resume sent to every role","Narrowed down to one target role with a clear roadmap","Mentique ran the job search: matched companies, applications, recruiter follow-ups","Interview guidance before each round, then offer &amp; joining support"]},
-    {tag:"Professional → better role",ic:"w",t:"Five years in one role, then a planned switch",steps:["Career assessment mapped experience to higher-level roles","Resume and LinkedIn repositioned for the next level","Discreet job search while still working full-time","Offer comparison and salary negotiation before joining"]},
-    {tag:"Graduate → right career",ic:"s",t:"A degree, ten opinions, and then one clear direction",steps:["Assessment of strengths, interests and goals","A personal mentor to talk the options through","Skill-gap plan for the chosen role, learned in the right order","Placement support until the first day at work"]}
-  ];
-  if(!STORIES.length){var one=function(i){return '<article class="tcard glass rv tph"><div class="ph"><span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c.9-4.2 4.1-6.5 8-6.5s7.1 2.3 8 6.5"/></svg></span></div><div class="tq tnum">'+(i<9?"0":"")+(i+1)+'</div><h3>Candidate name</h3><div class="ds">Job title · Company</div><p>The candidate\'s own words about their Mentique journey will appear here once they share their story.</p><div class="ft"><span class="tph-note">Testimonial coming soon</span><span class="placed">Placed</span></div></article>'};
-    host.innerHTML='<div class="tgrid">'+one(0)+one(1)+one(2)+'</div>';return}
-  var esc=function(t){var d=document.createElement("div");d.textContent=t||"";return d.innerHTML};
-  var shortName=function(n){var w=(n||"").trim().split(/\s+/);return w.length>1?w[0]+" "+w[w.length-1][0].toUpperCase()+".":w[0]};
-  var star='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3 6.3 20.3l1.1-6.3L2.8 9.5l6.4-.9z"/></svg>';
-  host.innerHTML='<div class="tgrid">'+STORIES.map(function(x,i){var nm=shortName(x.name),ini=(x.name||"?").split(/\s+/).map(function(w){return w[0]}).join("").slice(0,2).toUpperCase(),r=Math.max(0,Math.min(5,x.rating||0)),st="";
-    for(var k=0;k<5;k++)st+='<span class="'+(k<r?"":"off")+'">'+star+'</span>';
-    return '<article class="tcard glass rv"><div class="ph">'+(x.photo?'<img src="'+esc(x.photo)+'" alt="'+esc(nm)+'">':'<span>'+esc(ini)+'</span>')+'</div><div class="tq tnum">'+(i<9?"0":"")+(i+1)+'</div><h3>'+esc(nm)+'</h3><div class="ds">'+esc(x.role)+(x.company?' · '+esc(x.company):'')+'</div><p>'+esc(x.quote)+'</p><div class="ft">'+(r?'<div class="stars" aria-label="'+r+' out of 5 stars">'+st+'</div>':'<span></span>')+(x.company?'<span class="placed">Placed</span>':'')+'</div></article>'}).join("")+'</div>';
-})();
+/* Success stories are rendered by the auto-scrolling carousel (#stTrack) defined inline in index.html. */
 /* hero booking form -> WhatsApp */
 (function(){var f=$("#heroForm");if(!f)return;
   function er(id,m){$("#h-"+id).closest(".fld").classList.toggle("bad",!!m);$("#he-"+id).textContent=m||""}
