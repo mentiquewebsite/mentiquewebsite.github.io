@@ -95,7 +95,7 @@
 </div>
 
 <script type="module">
-import { CONFIGURED, API_BASE, onUser, signInGoogle, signUpEmail, signInEmail, resetPassword, twoFA, me } from "./assets/js/auth.js?v=2";
+import { CONFIGURED, API_BASE, onUser, signInGoogle, signUpEmail, signInEmail, resetPassword, twoFA, me } from "./assets/js/auth.js?v=3";
 
 const $ = (id) => document.getElementById(id);
 let mode = "signin"; // or "signup"
@@ -203,8 +203,11 @@ $("authForm").onsubmit = async (e) => {
 
 $("forgot").onclick = async () => {
   const email = $("email").value.trim();
-  if (!email) return show($("msg"), "Enter your email first, then tap Forgot password.", "info");
-  try { await resetPassword(email); show($("msg"), "Password reset email sent.", "ok"); }
+  if (!email) { show($("msg"), "Enter your email in the field above first, then tap Forgot password.", "info"); $("email").focus(); return; }
+  try {
+    await resetPassword(email);
+    show($("msg"), "If an account uses this email with a password, a reset link is on its way. Check your inbox and spam folder. If you signed up with Google, use the Google button to sign in instead.", "ok");
+  }
   catch(e){ show($("msg"), friendly(e), "err"); }
 };
 

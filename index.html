@@ -34,6 +34,48 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
+<style>
+/* Homepage additions (self-contained so they ship with the HTML, no separate CSS cache) */
+/* Sign-in in the nav: button on desktop, menu item on mobile */
+#menu li.signin-li{display:none}
+@media (max-width:1180px){#menu li.signin-li{display:block}}
+/* Hero font: smaller on narrow phones */
+@media (max-width:560px){.hero h1{font-size:clamp(1.9rem,8.5vw,2.35rem);line-height:1.1}.hero .lead{font-size:1rem}}
+/* Floating "Chat with us", sits just above the Help button */
+.mq-chat-fab{position:fixed;right:20px;bottom:80px;z-index:119;display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:12px 17px;font-weight:600;font-size:.93rem;color:#fff;text-decoration:none;background:#25d366;box-shadow:0 12px 34px -12px rgba(37,211,102,.9)}
+.mq-chat-fab svg{width:18px;height:18px}
+.mq-chat-fab:hover{transform:translateY(-2px);transition:transform .2s}
+/* Pricing cards */
+.pr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:24px}
+.pr-card{padding:26px;border-radius:18px;display:flex;flex-direction:column;position:relative}
+.pr-card.feat{border:1px solid rgba(124,92,255,.55)}
+.pr-badge{position:absolute;top:-12px;left:22px;background:linear-gradient(135deg,#9a6bff,#6a3ce6);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:5px 12px;border-radius:999px}
+.pr-price{font-size:2rem;font-weight:800;margin:10px 0;display:flex;align-items:baseline;gap:10px}
+.pr-was{font-size:1.1rem;font-weight:600;color:var(--ink-2);text-decoration:line-through;opacity:.7}
+.pr-pay{display:flex;align-items:center;gap:7px;margin-top:14px;flex-wrap:wrap}
+.pr-pay .lbl{font-size:.72rem;color:var(--ink-2);margin-right:2px}
+.pay-chip{display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:64px;padding:0 13px;background:#fff;border-radius:8px;font-weight:800;font-size:.86rem;letter-spacing:.02em;color:#1a1033;box-shadow:0 2px 8px rgba(0,0,0,.14);white-space:nowrap}
+.pay-chip.upi{color:#097939}.pay-chip.visa{color:#1a1f71}.pay-chip.mc{color:#eb001b}.pay-chip.rupay{color:#0a7d3e}.pay-chip.nb{color:#3b2f80}
+.pr-pay .pay-chip{height:25px;min-width:0;font-size:.72rem;padding:0 9px}
+/* Payment-methods moving strip */
+.pay-strip{overflow:hidden;margin-top:30px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.pay-strip-track{display:flex;gap:26px;width:max-content;align-items:center;animation:pay-scroll 24s linear infinite}
+.pay-strip:hover .pay-strip-track{animation-play-state:paused}
+@keyframes pay-scroll{to{transform:translateX(-50%)}}
+/* Success-stories moving strip */
+.st-strip{overflow:hidden;margin-top:28px;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.st-track{display:flex;gap:18px;width:max-content;animation:st-scroll 90s linear infinite}
+.st-strip:hover .st-track,.st-strip.paused .st-track{animation-play-state:paused}
+.st-card{flex:0 0 330px;width:330px;padding:22px;border-radius:18px;display:flex;flex-direction:column}
+.st-top{display:flex;align-items:center;gap:12px}
+.st-av{width:42px;height:42px;border-radius:50%;flex:0 0 42px;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,#9a6bff,#6a3ce6)}
+.st-nm{font-weight:700;line-height:1.2}
+.st-role{font-size:.82rem;color:var(--ink-2)}
+.st-badge{align-self:flex-start;margin:12px 0;font-size:.74rem;font-weight:700;padding:4px 11px;border-radius:999px;background:color-mix(in srgb,var(--violet) 16%,transparent);color:var(--violet-2)}
+.st-badge.ong{background:color-mix(in srgb,#f5a623 20%,transparent);color:#f5a623}
+.st-quote{font-size:.9rem;line-height:1.6;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.st-track,.pay-strip-track{animation:none}}
+</style>
 <!-- Cloudflare Worker API base. Powers the booking form. -->
 <script>window.MENTIQUE_API_BASE="https://api.mentique.in";</script>
 </head>
@@ -55,10 +97,10 @@
       <li><a href="#join" data-to="join">Who can join</a></li>
       <li><a href="#faq" data-to="faq">FAQ</a></li>
       <li><a href="#contact" data-to="contact">Contact</a></li>
-      <li><a href="login.html">Sign in</a></li>
+      <li class="signin-li"><a href="login.html">Sign in</a></li>
     </ul>
     <button id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="Dark theme" title="Switch light / dark theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-    <a class="btn btn-w btn-sm mag nav-wa" href="https://wa.me/919960625674?text=Hi%20Mentique%2C%20I%20have%20a%20question%20about%20your%20program." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Chat with us</a>
+    <a class="btn btn-w btn-sm mag nav-signin" href="login.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>Sign in</a>
     <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
@@ -342,6 +384,7 @@
   <div class="wrap">
     <div class="head rv"><span class="label">Success stories</span><h2>Placed with <span class="serif grad">Mentique.</span></h2><p>Real words from candidates who joined Mentique and landed their jobs.</p></div>
     <div id="storyList"></div>
+    <div class="st-strip rv" id="stStrip" aria-label="Candidate success stories, auto-scrolling"><div class="st-track" id="stTrack"></div></div>
   </div>
 </section>
 
@@ -373,30 +416,26 @@
 <!-- PRICING -->
 <section id="pricing" style="padding-top:20px">
   <div class="wrap">
-    <div class="head rv"><span class="label">Plans &amp; pricing</span><h2>Start your program. <span class="serif grad">Pay securely online.</span></h2><p>A one-time registration fee begins your placement and mentorship program. After payment, your membership and interview tokens reflect within 24 hours. A separate success fee applies only after you join a new company, explained in our <a href="#terms" data-to="terms">Terms</a>.</p></div>
-    <div class="rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:24px">
-      <div class="glass" style="padding:26px;border-radius:18px;display:flex;flex-direction:column">
+    <div class="head rv"><span class="label">Plans &amp; pricing</span><h2>Start your program. <span class="serif grad">Pay securely online.</span></h2><p>A one-time registration fee begins your placement and mentorship program, and your membership and interview tokens activate right after payment. A separate success fee applies only after you join a new company, explained in our <a href="#terms" data-to="terms">Terms</a>.</p></div>
+    <div class="pr-grid rv">
+      <div class="pr-card glass feat">
+        <span class="pr-badge">Most popular · App support free</span>
+        <span class="label">Plan 2</span>
+        <div class="pr-price">₹10,000 <span class="pr-was">₹12,500</span></div>
+        <p style="color:var(--ink-2);line-height:1.6;flex:1;margin:0 0 4px">Everything in Plan 1, plus Mentique interview app support. For a limited time the ₹2,500 app support is free, so you pay the same as Plan 1.</p>
+        <div class="pr-pay"><span class="lbl">Pay with</span><span class="pay-chip upi">UPI</span><span class="pay-chip visa">VISA</span><span class="pay-chip mc">Mastercard</span><span class="pay-chip rupay">RuPay</span></div>
+        <a class="btn btn-v" href="account.html?buy=plan2" style="margin-top:18px">Get Plan 2 · ₹10,000</a>
+      </div>
+      <div class="pr-card glass">
         <span class="label">Plan 1</span>
-        <div style="font-size:2rem;font-weight:800;margin:10px 0">₹10,000</div>
-        <p style="color:var(--muted);line-height:1.6;flex:1;margin:0 0 18px">One-time registration fee. The full placement &amp; mentorship program, with the Mentique interview app and 10,000 interview tokens.</p>
-        <a class="btn btn-v" href="account.html?buy=plan1">Pay registration fee</a>
+        <div class="pr-price">₹10,000</div>
+        <p style="color:var(--ink-2);line-height:1.6;flex:1;margin:0 0 4px">One-time registration fee. The full placement &amp; mentorship program, with the Mentique interview app and 10,000 interview tokens.</p>
+        <div class="pr-pay"><span class="lbl">Pay with</span><span class="pay-chip upi">UPI</span><span class="pay-chip visa">VISA</span><span class="pay-chip mc">Mastercard</span><span class="pay-chip rupay">RuPay</span></div>
+        <a class="btn btn-o" href="account.html?buy=plan1" style="margin-top:18px">Get Plan 1 · ₹10,000</a>
       </div>
-      <div class="glass" style="padding:26px;border-radius:18px;display:flex;flex-direction:column;border:1px solid rgba(124,92,255,.5)">
-        <span class="label">Plan 2 · Recommended</span>
-        <div style="font-size:2rem;font-weight:800;margin:10px 0">₹12,500</div>
-        <p style="color:var(--muted);line-height:1.6;flex:1;margin:0 0 18px">Everything in Plan 1, plus ₹2,500 Mentique interview app support for dedicated help with the interview app.</p>
-        <a class="btn btn-v" href="account.html?buy=plan2">Pay registration + app support</a>
-      </div>
-      <!-- PHONEPE-TEST-START (remove once the gateway is verified) -->
-      <div class="glass" style="padding:26px;border-radius:18px;display:flex;flex-direction:column;border:1px dashed rgba(124,92,255,.6)">
-        <span class="label">Test package</span>
-        <div style="font-size:2rem;font-weight:800;margin:10px 0">₹1</div>
-        <p style="color:var(--muted);line-height:1.6;flex:1;margin:0 0 18px">A ₹1 payment to verify the secure checkout works end to end. For testing only.</p>
-        <a class="btn btn-o" href="account.html?buy=test">Pay ₹1 (test)</a>
-      </div>
-      <!-- PHONEPE-TEST-END -->
     </div>
-    <p class="rv" style="color:var(--muted);font-size:.9rem;margin-top:16px">New to Mentique? Choosing a plan takes you to a quick sign-in, creates your account, and brings you to secure payment. Already enrolled and need more interview tokens? You can top up 10,000 tokens for ₹2,500 from your account.</p>
+    <p class="rv" style="color:var(--ink-2);font-size:.9rem;margin-top:16px">New to Mentique? Choosing a plan takes you to a quick sign-in, creates your account, and brings you straight to secure payment. Already enrolled and need more interview tokens? You can top up 10,000 tokens for ₹2,500 from your account.</p>
+    <div class="pay-strip rv" aria-hidden="true"><div class="pay-strip-track" id="payStripTrack"></div></div>
   </div>
 </section>
 
@@ -445,9 +484,6 @@
     <div class="head rv"><span class="label">Contact</span><h2>Start your career journey <span class="serif grad">today.</span></h2><p>Fill the form and your details go straight to our WhatsApp, or reach us directly.</p></div>
     <div class="contact contact-only">
       <div class="cinfo cgrid">
-        <!-- PHONEPE-CONTACT-START (temporary, required for PhonePe merchant onboarding; remove when done) -->
-        <div class="cc glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></span><div style="min-width:0"><small>Contact person</small><b>Prachi Pankesh Yadav</b></div></div>
-        <!-- PHONEPE-CONTACT-END -->
         <div class="cc glass"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span><div style="min-width:0"><small>WhatsApp &amp; call</small><b>+91 99606 25674</b></div><button class="copy" type="button" data-copy="+91 9960625674">Copy</button></div>
         <div class="cc glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></span><div style="min-width:0"><small>Email</small><b>connect.mentique@gmail.com</b></div><button class="copy" type="button" data-copy="connect.mentique@gmail.com">Copy</button></div>
         <div class="cc glass"><span class="ic" style="color:#f58ad3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span><div style="min-width:0"><small>Instagram</small><b>Follow Mentique</b></div><a class="go" href="https://www.instagram.com/" target="_blank" rel="noopener">Follow ↗</a></div>
@@ -612,7 +648,7 @@
 </div></div>
       <div><h4>Explore</h4><ul><li><a href="#home" data-to="home">Home</a></li><li><a href="#services" data-to="services">Services</a></li><li><a href="#process" data-to="process">How it works</a></li><li><a href="#stories" data-to="stories">Success stories</a></li><li><a href="#join" data-to="join">Who can join</a></li><li><a href="#faq" data-to="faq">FAQ</a></li></ul></div>
       <div><h4>Program</h4><ul><li><a href="#services" data-to="services">Placement assistance</a></li><li><a href="#ai" data-to="ai">AI Interview Helper</a></li><li><a href="#services" data-to="services">Career assessment</a></li><li><a href="#services" data-to="services">Resume &amp; profile</a></li><li><a href="#book" data-to="book" data-focus="1">Free demo lecture</a></li></ul></div>
-      <div><h4>Reach us</h4><ul><!-- PHONEPE-CONTACT-START (temporary, required for PhonePe merchant onboarding; remove when done) --><li style="color:var(--ink-2)">Contact: Prachi Pankesh Yadav</li><!-- PHONEPE-CONTACT-END --><li style="color:var(--ink-2);user-select:all">+91 99606 25674</li><li style="color:var(--ink-2);user-select:all;word-break:break-all">connect.mentique@gmail.com</li><li><a href="https://wa.me/919960625674" target="_blank" rel="noopener">WhatsApp chat ↗</a></li></ul><a class="btn btn-wa btn-sm f-chan" href="#" data-channel target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Job-updates channel</a></div>
+      <div><h4>Reach us</h4><ul><li style="color:var(--ink-2);user-select:all">+91 99606 25674</li><li style="color:var(--ink-2);user-select:all;word-break:break-all">connect.mentique@gmail.com</li><li><a href="https://wa.me/919960625674" target="_blank" rel="noopener">WhatsApp chat ↗</a></li></ul><a class="btn btn-wa btn-sm f-chan" href="#" data-channel target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Job-updates channel</a></div>
     </div>
     <div class="wordmark" aria-hidden="true">MENTIQUE</div>
     <div class="legal"><span>© <span id="yr">2026</span> Mentique. All rights reserved.</span><span class="legal-links"><a href="#privacy" data-to="privacy">Privacy Policy</a><a href="#terms" data-to="terms">Terms &amp; Conditions</a></span><span>Guidance. Confidence. Career.</span></div>
@@ -623,6 +659,50 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- Floating "Chat with us" (WhatsApp), sits just above the Help button -->
+<a class="mq-chat-fab" href="https://wa.me/919960625674?text=Hi%20Mentique%2C%20I%20have%20a%20question%20about%20your%20program." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Chat with us</a>
+<script>
+/* Payment-methods moving strip + success-stories auto-scroll carousel (pauses on hover/touch) */
+(function(){
+  var pays = ["upi UPI","visa VISA","mc Mastercard","rupay RuPay","nb Net Banking"];
+  var pt = document.getElementById("payStripTrack");
+  if(pt){ var one = pays.map(function(p){ var i=p.indexOf(" "); return '<span class="pay-chip '+p.slice(0,i)+'">'+p.slice(i+1)+'</span>'; }).join(""); pt.innerHTML = one+one+one; }
+
+  var S = [
+    {n:"Abhishek Ghadge",r:"DevOps Engineer",c:"UST",h:"110%",p:"Placed",t:`Mentique provided excellent guidance throughout my job search journey. From resume enhancement to interview preparation, every step was well-planned and structured. Their recommendations helped me identify better career opportunities and present my skills more effectively. I'm happy to have secured a new opportunity and truly grateful to the Mentique team for their continuous support and guidance.`},
+    {n:"Shahejad Hannure",r:"DevOps Engineer",c:"Infosys",h:"170%",p:"Placed",t:`The Mentique team helped me strengthen my professional profile and make it more attractive to recruiters. Their guidance on resume optimization, job applications, and career opportunities was extremely valuable. With their support, I was able to explore better opportunities and achieve significant career growth. I'm thankful to the entire Mentique team for helping me take this important step in my career.`},
+    {n:"Amol Rathod",r:"QA Automation Engineer",c:"",h:"",p:"Ongoing",t:`My experience with Mentique has been really positive. The personalized mentorship and career guidance have helped me gain better clarity about my professional goals and future growth. My mentor provides valuable insights, practical suggestions, and the right direction to improve both personally and professionally. I'm grateful for the continuous guidance and looking forward to achieving my next career milestone with Mentique.`},
+    {n:"Meera Nair",r:"Python Developer",c:"HCLTech",h:"80%",p:"Placed",t:`My experience with Mentique has been excellent. The team provided practical suggestions to improve my resume, optimize my job profiles, and strengthen my job search strategy. I started noticing better recruiter engagement and more interview opportunities. Their consistent guidance and encouragement helped me approach interviews with greater confidence. I'm truly thankful for their support throughout my career transition.`},
+    {n:"Mayur Sathe",r:"Senior Software Engineer",c:"TCS",h:"240%",p:"Placed",t:`One of the best things about Mentique is its personalized career guidance. The team took the time to understand my professional experience and career expectations before recommending improvements. Their support with profile enhancement and interview preparation played an important role in my career transition. I'm extremely happy with the outcome and grateful to Mentique for helping me achieve this career milestone.`},
+    {n:"Aarav Sharma",r:"API Test Engineer",c:"Capgemini",h:"210%",p:"Placed",t:`Before connecting with Mentique, I wasn't receiving the expected response from recruiters. The team helped me identify areas for improvement, especially in my resume and job portal profiles. After implementing their suggestions, I started noticing positive changes in recruiter engagement and interview opportunities. Their practical guidance and continuous support made my job search journey much smoother. Highly recommended!`},
+    {n:"Sonali Khalate",r:"SDET",c:"",h:"",p:"Ongoing",t:`I updated everything as suggested by the Mentique team, including my resume and job profiles. From the second day itself, I started noticing an increase in recruiter calls, and interview opportunities began coming in. The guidance and support have been really helpful. It's been a great experience so far, and I would definitely recommend Mentique to anyone looking for a job change!`},
+    {n:"Nilesh Deshmukh",r:"Full Stack Developer",c:"SpiceJet",h:"130%",p:"Placed",t:`Mentique made my job search journey more structured, focused, and effective. I received valuable guidance on identifying relevant opportunities, improving my professional profile, and preparing for interviews. The team's consistent support and encouragement helped me stay motivated throughout the process. I'm happy with my career progress and sincerely appreciate the efforts of the Mentique team.`},
+    {n:"Ishwar Shinde",r:"Manual & Automation Test Engineer",c:"Bajaj Finance",h:"200%",p:"Placed",t:`I'm extremely satisfied with the career guidance provided by Mentique. The team suggested several important improvements to my resume and professional profiles that I hadn't considered before. Their structured approach, practical recommendations, and consistent support helped me explore better career opportunities. I'm grateful for their guidance and the positive impact they made on my professional journey.`},
+    {n:"Saurabh Latambale",r:"DevOps Engineer",c:"Oracle",h:"60%",p:"Placed",t:`My experience with Mentique has been wonderful. The team guided me at every stage, from professional profile enhancement to interview preparation. Their suggestions helped me showcase my technical skills and experience more effectively. The personalized support and regular guidance made a real difference in my job search journey. I'm grateful to Mentique for helping me take the next step in my career.`},
+    {n:"Rahul Jadhav",r:"Data Engineer",c:"TCS",h:"70%",p:"Placed",t:`Mentique has been a great support throughout my career transition journey. I received valuable recommendations to improve my resume, optimize my job profiles, and target relevant career opportunities. The team is approachable, responsive, and genuinely committed to providing helpful guidance. Their support helped me move forward with confidence, and I'm thankful for the positive experience.`}
+  ];
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function initials(n){ var p=n.trim().split(/\s+/); return (p[0][0]+(p[1]?p[1][0]:"")).toUpperCase(); }
+  function card(s){
+    var placed = s.p!=="Ongoing";
+    var badge = placed ? (s.h?(s.h+" hike · "):"")+"Placed"+(s.c?" at "+esc(s.c):"") : "In progress";
+    return '<figure class="st-card glass"><div class="st-top"><span class="st-av">'+esc(initials(s.n))+'</span>'+
+      '<span><span class="st-nm">'+esc(s.n)+'</span><br><span class="st-role">'+esc(s.r)+(s.c?" · "+esc(s.c):"")+'</span></span></div>'+
+      '<span class="st-badge'+(placed?"":" ong")+'">'+badge+'</span>'+
+      '<blockquote class="st-quote">'+esc(s.t)+'</blockquote></figure>';
+  }
+  var track = document.getElementById("stTrack"), strip = document.getElementById("stStrip");
+  if(track){
+    var html = S.map(card).join(""); track.innerHTML = html + html; // duplicate for seamless loop
+    if(strip){
+      strip.addEventListener("pointerdown", function(){ strip.classList.add("paused"); });
+      window.addEventListener("pointerup", function(){ strip.classList.remove("paused"); });
+      strip.addEventListener("touchstart", function(){ strip.classList.add("paused"); }, {passive:true});
+      strip.addEventListener("touchend", function(){ strip.classList.remove("paused"); });
+    }
+  }
+})();
+</script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/support.js" defer></script>
 </body>

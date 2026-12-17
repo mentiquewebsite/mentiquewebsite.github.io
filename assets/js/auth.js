@@ -59,7 +59,9 @@ export async function signOutUser() {
 
 export async function resetPassword(email) {
   requireConfig();
-  await sendPasswordResetEmail(auth, email);
+  // Bring the user back to our own branded login after they reset, instead of a bare Firebase page.
+  const actionCodeSettings = { url: location.origin + "/login.html", handleCodeInApp: false };
+  await sendPasswordResetEmail(auth, email, actionCodeSettings);
 }
 
 export async function resendVerification() {

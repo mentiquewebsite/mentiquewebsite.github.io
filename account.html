@@ -13,6 +13,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/app.css?v=6">
+<style>
+/* Gating (details / membership) */
+.gate-note{margin:12px 0 4px;padding:12px 14px;border:1px solid rgba(245,166,35,.4);background:color-mix(in srgb,#f5a623 10%,transparent);color:var(--ink);border-radius:12px;font-size:.9rem}
+.gated{opacity:.5;pointer-events:none;filter:grayscale(.3);user-select:none}
+.nav-item.locked{opacity:.5}
+.nav-item.locked::after{content:"🔒";margin-left:auto;font-size:.8rem;opacity:.7}
+/* Plan offer + payment chips */
+.plan-box.feat{border:1px solid rgba(124,92,255,.55);position:relative}
+.pb-badge{position:absolute;top:-11px;left:16px;background:linear-gradient(135deg,#9a6bff,#6a3ce6);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.03em;padding:4px 11px;border-radius:999px}
+.price-was{font-size:1rem;font-weight:600;color:var(--ink-2);text-decoration:line-through;opacity:.7;margin-left:8px}
+.pay-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:16px}
+.pay-row .pay-lbl{font-size:.74rem;color:var(--ink-2);margin-right:2px}
+.pc{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 9px;background:#fff;border-radius:7px;font-weight:800;font-size:.72rem;color:#1a1033;box-shadow:0 1px 5px rgba(0,0,0,.14)}
+.pc.upi{color:#097939}.pc.visa{color:#1a1f71}.pc.mc{color:#eb001b}.pc.rupay{color:#0a7d3e}
+.pay-btn{display:inline-flex;align-items:center;gap:9px}
+.pc-mini{display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 6px;background:#fff;border-radius:5px;font-weight:800;font-size:.64rem;color:#097939}
+</style>
 </head>
 <body>
 <div class="app-top"><div class="bar">
@@ -106,40 +123,40 @@
               <div class="field"><label for="pf-dob">Date of birth *</label><input id="pf-dob" type="date" required></div>
               <div class="field"><label for="pf-curloc">Current location</label><input id="pf-curloc" type="text" maxlength="80" placeholder="City"></div>
             </div>
-            <div class="field"><label for="pf-address">Address *</label><input id="pf-address" type="text" maxlength="300" placeholder="Full address" required></div>
+            <div class="field"><label for="pf-address">Address</label><input id="pf-address" type="text" maxlength="300" placeholder="Full address"></div>
 
             <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--ink)">Education &amp; professional background</p>
             <div class="two-col">
-              <div class="field"><label for="pf-totalexp">Total work experience</label><input id="pf-totalexp" type="text" maxlength="40" placeholder="e.g. 4 years"></div>
-              <div class="field"><label for="pf-relexp">Relevant experience</label><input id="pf-relexp" type="text" maxlength="40" placeholder="e.g. 3 years"></div>
+              <div class="field"><label for="pf-totalexp">Total work experience *</label><input id="pf-totalexp" type="text" maxlength="40" placeholder="e.g. 4 years" required></div>
+              <div class="field"><label for="pf-relexp">Relevant experience *</label><input id="pf-relexp" type="text" maxlength="40" placeholder="e.g. 3 years" required></div>
             </div>
             <div class="two-col">
-              <div class="field"><label for="pf-qual">Highest qualification *</label><input id="pf-qual" type="text" maxlength="120" placeholder="e.g. B.E. Computer Science" required></div>
-              <div class="field"><label for="pf-qualpct">Passing year &amp; percentage</label><input id="pf-qualpct" type="text" maxlength="60" placeholder="e.g. 2020, 72%"></div>
+              <div class="field"><label for="pf-qual">Highest qualification *</label><input id="pf-qual" list="qualOpts" maxlength="120" placeholder="Select or type" required><datalist id="qualOpts"><option>Bachelors (B.E. / B.Tech)</option><option>Bachelors (B.Sc)</option><option>Bachelors (BCA)</option><option>Bachelors (B.Com)</option><option>Bachelors (BA)</option><option>Diploma</option><option>12th / HSC</option><option>10th / SSC</option><option>Masters (M.E. / M.Tech)</option><option>Masters (MCA)</option><option>Masters (M.Sc)</option><option>MBA / PGDM</option><option>PhD</option><option>Other</option></datalist></div>
+              <div class="field"><label for="pf-qualpct">Passing year &amp; percentage *</label><input id="pf-qualpct" type="text" maxlength="60" placeholder="e.g. 2020, 72%" required></div>
             </div>
             <div class="two-col">
-              <div class="field"><label for="pf-tenth">10th passing year &amp; percentage</label><input id="pf-tenth" type="text" maxlength="60" placeholder="e.g. 2012, 85%"></div>
-              <div class="field"><label for="pf-twelfth">12th passing year &amp; percentage</label><input id="pf-twelfth" type="text" maxlength="60" placeholder="e.g. 2014, 78%"></div>
+              <div class="field"><label for="pf-tenth">10th passing year &amp; percentage *</label><input id="pf-tenth" type="text" maxlength="60" placeholder="e.g. 2012, 85%" required></div>
+              <div class="field"><label for="pf-twelfth">12th / Diploma passing year &amp; percentage *</label><input id="pf-twelfth" type="text" maxlength="60" placeholder="e.g. 2014, 78%" required></div>
             </div>
             <div class="two-col">
-              <div class="field"><label for="pf-cctc">Current CTC (fixed + variable)</label><input id="pf-cctc" type="text" maxlength="40" placeholder="Gross in-hand, e.g. 12 LPA"></div>
-              <div class="field"><label for="pf-ectc">Expected CTC (fixed)</label><input id="pf-ectc" type="text" maxlength="40" placeholder="e.g. 18 LPA"></div>
+              <div class="field"><label for="pf-cctc">Current CTC (fixed + variable) *</label><input id="pf-cctc" type="text" maxlength="40" placeholder="Gross in-hand, e.g. 12 LPA" required></div>
+              <div class="field"><label for="pf-ectc">Expected CTC (fixed) *</label><input id="pf-ectc" type="text" maxlength="40" placeholder="e.g. 18 LPA" required></div>
             </div>
             <div class="two-col">
-              <div class="field"><label for="pf-lwd">If serving, last working day (LWD)</label><input id="pf-lwd" type="date"></div>
+              <div class="field"><label for="pf-lwd">Last working day (LWD) *</label><input id="pf-lwd" type="date" required></div>
               <div class="field"><label for="pf-uan">Do you have UAN / Form 16?</label>
                 <select id="pf-uan"><option value="">Select</option><option>Yes</option><option>No</option></select>
               </div>
             </div>
             <div class="two-col">
               <div class="field"><label for="pf-offer">Holding any offer? (fixed CTC)</label><input id="pf-offer" type="text" maxlength="60" placeholder="No, or the offered fixed CTC"></div>
-              <div class="field"><label for="pf-linkedin">LinkedIn profile URL</label><input id="pf-linkedin" type="url" maxlength="200" placeholder="https://linkedin.com/in/..."></div>
+              <div class="field"><label for="pf-linkedin">LinkedIn profile URL *</label><input id="pf-linkedin" type="url" maxlength="200" placeholder="https://linkedin.com/in/..." required></div>
             </div>
-            <div class="field"><label for="pf-prefloc">Preferred locations</label><input id="pf-prefloc" type="text" maxlength="160" placeholder="e.g. Pune, Bengaluru, Remote"></div>
+            <div class="field"><label for="pf-prefloc">Preferred locations *</label><input id="pf-prefloc" type="text" maxlength="160" placeholder="e.g. Pune, Bengaluru, Remote" required></div>
 
             <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--ink)">Career goal &amp; target role</p>
             <div class="two-col">
-              <div class="field"><label for="pf-ctitle">Current job title / role</label><input id="pf-ctitle" type="text" maxlength="100" placeholder="e.g. QA Engineer"></div>
+              <div class="field"><label for="pf-ctitle">Current job title / role *</label><input id="pf-ctitle" type="text" maxlength="100" placeholder="e.g. QA Engineer" required></div>
               <div class="field"><label for="pf-cind">Current industry</label><input id="pf-cind" type="text" maxlength="80" placeholder="e.g. IT Services"></div>
             </div>
             <div class="two-col">
@@ -149,7 +166,7 @@
 
             <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--ink)">Skills &amp; assessment</p>
             <div class="two-col">
-              <div class="field"><label for="pf-skills">Key skills / technologies</label><input id="pf-skills" type="text" maxlength="400" placeholder="e.g. Selenium, Java, API testing"></div>
+              <div class="field"><label for="pf-skills">Key skills / technologies *</label><input id="pf-skills" type="text" maxlength="400" placeholder="e.g. Selenium, Java, API testing" required></div>
               <div class="field"><label for="pf-certs">Certifications / courses</label><input id="pf-certs" type="text" maxlength="300" placeholder="e.g. ISTQB"></div>
             </div>
             <div class="two-col">
@@ -172,19 +189,7 @@
               <div class="msg" id="resMsg" style="margin-top:10px"></div>
             </div>
 
-            <p class="sub" style="margin:22px 0 2px;font-weight:600;color:var(--ink)">Mentorship preferences</p>
-            <div class="two-col">
-              <div class="field"><label for="pf-role">I am a</label>
-                <select id="pf-role"><option value="">Select</option><option>Student looking for my first job</option><option>Fresher looking for employment</option><option>Working professional wanting a job change</option><option>Professional moving to a new role or technology</option><option>Confused about my career direction</option><option>Someone who needs complete job-search support</option></select>
-              </div>
-              <div class="field"><label for="pf-want">Interested in</label>
-                <select id="pf-want"><option value="">Select</option><option>Job Placement &amp; Mentorship Program</option><option>Career guidance only</option><option>Skill-gap guidance</option><option>Resume &amp; profile help</option><option>Not sure yet</option></select>
-              </div>
-            </div>
-            <div class="field"><label for="pf-time">Best time to call</label>
-              <select id="pf-time"><option value="">Any time</option><option>Morning (9am-12pm)</option><option>Afternoon (12pm-4pm)</option><option>Evening (4pm-8pm)</option></select>
-            </div>
-            <div class="field"><label for="pf-note">Anything else we should know?</label><input id="pf-note" type="text" maxlength="500" placeholder="Optional message"></div>
+            <div class="field" style="margin-top:22px"><label for="pf-note">Anything else we should know?</label><input id="pf-note" type="text" maxlength="500" placeholder="Optional message"></div>
             <p class="sub" style="margin-top:16px;font-size:.82rem">By saving, you confirm these details are accurate and complete to the best of your knowledge, and you agree to the registration and success-fee terms in our <a href="index.html#terms">Terms</a>.</p>
             <button class="btn btn-v btn-sm" id="pf-save" type="submit" style="margin-top:14px">Save details</button>
             <div class="msg" id="pf-msg" style="margin-top:14px"></div>
@@ -196,6 +201,8 @@
       <section class="panel" data-panel="updates">
         <div class="card glass">
           <div class="panel-head"><h1>Daily updates</h1><p class="sub">Log the companies and HRs you've contacted so Mentique can follow up for you.</p></div>
+          <div id="updatesLock" class="gate-note" style="display:none">Daily updates open once your membership is active. Enrol on a plan to start logging recruiter calls.</div>
+          <div id="updatesBody">
           <form id="updForm" style="margin-top:8px">
             <input type="hidden" id="u-id">
             <div class="two-col">
@@ -232,6 +239,7 @@
             </div>
             <div class="msg" id="u-msg" style="margin-top:14px"></div>
           </form>
+          </div>
         </div>
       </section>
 
@@ -239,6 +247,8 @@
       <section class="panel" data-panel="records">
         <div class="card glass">
           <div class="panel-head"><h1>Records</h1><p class="sub">Every recruiter and HR interaction you have logged. Edit any entry to update its stage as you move through the process. Entries are never deleted.</p></div>
+          <div id="recordsLock" class="gate-note" style="display:none">Your records open once your membership is active. Enrol on a plan to start tracking recruiter conversations.</div>
+          <div id="recordsBody">
           <div class="records-bar">
             <div class="field"><label for="recCompany">Filter by company</label><input id="recCompany" type="text" maxlength="120" placeholder="Type a company name"></div>
             <div class="field"><label for="recRole">Search by position</label><input id="recRole" type="text" maxlength="100" placeholder="Type a role / position"></div>
@@ -249,27 +259,32 @@
             <span class="pinfo" id="updInfo"></span>
             <span class="pbtns"><button class="btn-mini" id="updPrev" type="button">Prev</button><button class="btn-mini" id="updNext" type="button">Next</button></span>
           </div>
+          </div>
         </div>
       </section>
 
       <!-- Plans & billing -->
       <section class="panel" data-panel="billing">
         <div class="card glass">
-          <div class="panel-head"><h1>Plans &amp; billing</h1><p class="sub">A one-time registration fee starts your placement and mentorship program. After payment, your membership and interview tokens reflect within 24 hours.</p></div>
-          <div class="plan-row">
-            <div class="plan-box glass" id="box-plan1"><div class="label">Plan 1</div><div class="price">₹10,000</div><div class="sub">Registration fee. Full placement &amp; mentorship program.</div><button class="btn btn-v btn-sm buy-plan" data-plan="plan1" style="width:100%">Pay registration fee</button></div>
-            <div class="plan-box glass" id="box-plan2"><div class="label">Plan 2</div><div class="price">₹12,500</div><div class="sub">Registration fee plus ₹2,500 Mentique app support. Everything in Plan 1 plus interview app access.</div><button class="btn btn-v btn-sm buy-plan" data-plan="plan2" style="width:100%">Pay registration fee + app support</button></div>
-          </div>
-          <div class="msg info show" id="prePayNote" style="margin-top:16px">This registration fee is a one-time charge to begin your program. A separate success fee applies only after you join a new company. Please read how fees work below and in our <a href="index.html#terms">Terms</a> before paying.</div>
-          <div class="msg" id="buyMsg" style="margin-top:14px"></div>
-          <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(128,128,128,.2)">
-            <p class="sub" style="margin:0 0 10px">Already enrolled and need more interview tokens? Request a top-up of 10,000 tokens for ₹2,500 and our team will help you complete it.</p>
-            <button class="btn btn-o btn-sm" id="buyCredits" type="button">Buy more credits</button>
+          <div class="panel-head"><h1>Plans &amp; billing</h1><p class="sub">A one-time registration fee starts your placement and mentorship program, and your membership and interview tokens activate right after payment.</p></div>
+          <div id="billingLock" class="gate-note" style="display:none">Please complete your profile in <b>My details</b> first. Once it's filled, you can enrol and pay here.</div>
+          <div id="billBody">
+            <div class="plan-row">
+              <div class="plan-box glass feat" id="box-plan2"><span class="pb-badge">Most popular · App support free</span><div class="label">Plan 2</div><div class="price">₹10,000 <span class="price-was">₹12,500</span></div><div class="sub">Everything in Plan 1, plus Mentique interview app support. App support is free for a limited time, so you pay the same as Plan 1.</div><button class="btn btn-v btn-sm buy-plan" data-plan="plan2" style="width:100%">Get Plan 2 · ₹10,000</button></div>
+              <div class="plan-box glass" id="box-plan1"><div class="label">Plan 1</div><div class="price">₹10,000</div><div class="sub">Registration fee. Full placement &amp; mentorship program with the interview app and 10,000 tokens.</div><button class="btn btn-o btn-sm buy-plan" data-plan="plan1" style="width:100%">Get Plan 1 · ₹10,000</button></div>
+            </div>
+            <div class="pay-row"><span class="pay-lbl">Secure payment</span><span class="pc upi">UPI</span><span class="pc visa">VISA</span><span class="pc mc">Mastercard</span><span class="pc rupay">RuPay</span></div>
+            <div class="msg info show" id="prePayNote" style="margin-top:16px">This registration fee is a one-time charge to begin your program. A separate success fee applies only after you join a new company. Please read how fees work below and in our <a href="index.html#terms">Terms</a> before paying.</div>
+            <div class="msg" id="buyMsg" style="margin-top:14px"></div>
+            <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(128,128,128,.2)">
+              <p class="sub" style="margin:0 0 10px">Already enrolled and need more interview tokens? Top up 10,000 tokens for ₹2,500.</p>
+              <button class="btn btn-v btn-sm pay-btn" id="buyCredits" type="button"><span class="pc-mini">UPI</span>Buy more credits · ₹2,500</button>
+            </div>
           </div>
         </div>
         <div class="card glass" style="margin-top:20px">
           <h2>How our fees work</h2>
-          <p class="sub" style="margin-top:8px"><b>Registration fee (one-time):</b> paid now to start your placement and mentorship program. Plan 1 is ₹10,000. Plan 2 is ₹12,500, which adds Mentique interview app support for ₹2,500 more.</p>
+          <p class="sub" style="margin-top:8px"><b>Registration fee (one-time):</b> paid now to start your placement and mentorship program. Plan 1 is ₹10,000. Plan 2 adds Mentique interview app support and is normally ₹12,500, but for a limited time the ₹2,500 app support is free, so Plan 2 is also ₹10,000.</p>
           <p class="sub" style="margin-top:12px"><b>Success fee (only after you join a new company):</b></p>
           <ul class="sub" style="margin:6px 0 0;padding-left:20px;line-height:1.8">
             <li><b>Experienced candidates:</b> the success fee is based on the difference between your old and new monthly salary, measured on gross in-hand as per payslip, not the amount credited to your bank after tax. Your registration fee has already been paid separately.</li>
@@ -279,18 +294,10 @@
         </div>
         <div class="card glass hidden" id="topupCard" style="margin-top:20px">
           <h2>Need more interview tokens?</h2>
-          <p class="sub">Top up with 10,000 more interview tokens for ₹2,500. Purchased tokens can take up to 24 hours to reflect.</p>
-          <button class="btn btn-o btn-sm" id="buyTokens" style="margin-top:14px">Buy 10,000 tokens · ₹2,500</button>
+          <p class="sub">Top up with 10,000 more interview tokens for ₹2,500.</p>
+          <button class="btn btn-v btn-sm pay-btn" id="buyTokens" style="margin-top:14px"><span class="pc-mini">UPI</span>Buy 10,000 tokens · ₹2,500</button>
           <div class="msg" id="topupMsg" style="margin-top:14px"></div>
         </div>
-        <!-- PHONEPE-TEST-START (remove once the gateway is verified) -->
-        <div class="card glass" id="testPayCard" style="margin-top:20px;border:1px dashed rgba(124,92,255,.6)">
-          <h2>Payment gateway test</h2>
-          <p class="sub">Run a live ₹1 payment to verify the PhonePe flow end to end. For testing only.</p>
-          <button class="btn btn-o btn-sm" id="testPay" type="button" style="margin-top:14px">Pay ₹1 (test)</button>
-          <div class="msg" id="testMsg" style="margin-top:14px"></div>
-        </div>
-        <!-- PHONEPE-TEST-END -->
       </section>
 
       <!-- Security -->
@@ -321,7 +328,7 @@
 <script src="assets/js/theme-toggle.js" defer></script>
 <script src="assets/js/support.js" defer></script>
 <script type="module">
-import { CONFIGURED, API_BASE, onUser, signOutUser, apiFetch, me, twoFA, resetPassword } from "./assets/js/auth.js?v=2";
+import { CONFIGURED, API_BASE, onUser, signOutUser, apiFetch, me, twoFA, resetPassword } from "./assets/js/auth.js?v=3";
 import { COUNTRIES, flagOf } from "./assets/js/countries.js";
 const $ = (id) => document.getElementById(id);
 let current = null;
@@ -362,7 +369,7 @@ document.querySelectorAll(".nav-item").forEach(a => a.onclick = () => {
 });
 
 // Capture a homepage checkout handoff before any redirect, so it survives the login round-trip.
-(function(){ const b=new URLSearchParams(location.search).get("buy"); if(b && ["plan1","plan2","test"].includes(b)) sessionStorage.setItem("mq_buy", b); })();
+(function(){ const b=new URLSearchParams(location.search).get("buy"); if(b && ["plan1","plan2"].includes(b)) sessionStorage.setItem("mq_buy", b); })();
 
 onUser(async (u) => {
   if (!u) { location.replace("login.html"); return; }
@@ -392,7 +399,7 @@ function render(p){
   $("tokenFill").style.width = Math.min(100,(p.tokens||0)/10000*100)+"%";
   $("attended").textContent = p.interviewsAttended||0;
   $("membership").textContent = {active:"Active",processing:"Processing",inactive:"Not enrolled"}[p.membership]||"Not enrolled";
-  const names={plan1:"Plan 1 · ₹10,000",plan2:"Plan 2 · ₹12,500"};
+  const names={plan1:"Plan 1 · ₹10,000",plan2:"Plan 2 · ₹10,000"};
   $("planName").textContent = enrolled ? (names[p.plan]+(p.appSupport?" · app support":"")) : "No active plan";
   if (enrolled) $("box-plan"+p.plan.slice(-1)).classList.add("active");
   const tag=$("statusTag");
@@ -414,14 +421,34 @@ function render(p){
   setv("pf-uan",p.uanForm16); setv("pf-offer",p.holdingOffer); setv("pf-linkedin",p.linkedin); setv("pf-prefloc",p.preferredLocations);
   setv("pf-ctitle",p.currentTitle); setv("pf-cind",p.currentIndustry); setv("pf-ttitle",p.targetTitle); setv("pf-tind",p.targetIndustry);
   setv("pf-skills",p.keySkills); setv("pf-certs",p.certifications); setv("pf-tools",p.toolsPlatforms); setv("pf-improve",p.improveAreas);
-  if(p.role)$("pf-role").value=p.role; if(p.interestedIn)$("pf-want").value=p.interestedIn;
-  if(p.bestTime)$("pf-time").value=p.bestTime; $("pf-note").value=p.note||"";
+  $("pf-note").value=p.note||"";
   if(p.candidateId){ $("idStrip").style.display="flex"; $("idVal").textContent=p.candidateId; $("regVal").textContent=p.registrationDate||"-"; }
   if(p.resumeUrl){ $("resCurrent").style.display="flex"; const a=$("resLink"); a.href=p.resumeUrl; }
   if(p.adminResumeUrl){ $("resAdmin").style.display="flex"; const a=$("resAdminLink"); a.href=p.adminResumeUrl; }
   renderMfa(p.mfaEnabled!==false);
   renderTasks(p);
+  applyGates(p);
 }
+// Gating: billing stays locked until the joining details are complete; Records and Daily updates
+// stay locked until the user is an active member.
+const DETAIL_FIELDS=["displayName","phone","totalExp","relevantExp","highestQual","qualPercent","tenthPercent","twelfthPercent","currentCtc","expectedCtc","lwd","linkedin","preferredLocations","currentTitle","keySkills"];
+function detailsComplete(p){ return DETAIL_FIELDS.every(k=>p && String(p[k]||"").trim()); }
+function applyGates(p){
+  const member = p.membership==="active";
+  const ready = detailsComplete(p);
+  // Billing
+  const bLock=$("billingLock"); if(bLock) bLock.style.display = ready ? "none" : "block";
+  document.querySelectorAll('#billBody .buy-plan, #buyCredits, #buyTokens').forEach(b=>{ b.disabled=!ready; });
+  const billBody=$("billBody"); if(billBody) billBody.classList.toggle("gated", !ready);
+  setNavLock("billing", !ready);
+  // Records + Daily updates
+  ["updates","records"].forEach(panel=>{
+    const lock=$(panel+"Lock"); if(lock) lock.style.display = member ? "none" : "block";
+    const body=$(panel+"Body"); if(body) body.classList.toggle("gated", !member);
+    setNavLock(panel, !member);
+  });
+}
+function setNavLock(panel, locked){ const n=document.querySelector('.nav-item[data-panel="'+panel+'"]'); if(n) n.classList.toggle("locked", locked); }
 function renderMfa(on){ const b=$("mfaToggle"); if(!b) return; b.dataset.on=on?"1":"0"; b.textContent=on?"Turn off":"Turn on"; }
 
 // Overview "next steps": build the task / notification list from the user's state.
@@ -457,8 +484,8 @@ function renderTasks(p){
 $("profileForm").onsubmit = async (e) => {
   e.preventDefault();
   const m=$("pf-msg"), btn=$("pf-save"), lbl=btn.textContent;
-  const req=[["pf-name","Full name"],["pf-phone","Mobile number"],["pf-dob","Date of birth"],["pf-address","Address"],["pf-qual","Highest qualification"]];
-  for(const [id,label] of req){ if(!$(id).value.trim()){ m.className="msg err show"; m.textContent=label+" is required."; $(id).focus(); return; } }
+  const req=[["pf-name","Full name"],["pf-phone","Mobile number"],["pf-dob","Date of birth"],["pf-qual","Highest qualification"],["pf-qualpct","Passing year & percentage"],["pf-tenth","10th passing year & percentage"],["pf-twelfth","12th / Diploma passing year & percentage"],["pf-totalexp","Total work experience"],["pf-relexp","Relevant experience"],["pf-cctc","Current CTC"],["pf-ectc","Expected CTC"],["pf-lwd","Last working day"],["pf-linkedin","LinkedIn profile URL"],["pf-prefloc","Preferred locations"],["pf-ctitle","Current job title / role"],["pf-skills","Key skills / technologies"]];
+  for(const [id,label] of req){ if(!$(id).value.trim()){ m.className="msg err show"; m.textContent=label+" is required."; try{$(id).focus();}catch(_){ } return; } }
   const code=$("pf-ccode").value, digits=$("pf-phone").value.replace(/\D/g,"");
   if(digits){
     if(code==="+91" && !/^[6-9]\d{9}$/.test(digits)){ m.className="msg err show"; m.textContent="Enter a valid 10-digit Indian mobile number."; return; }
@@ -476,9 +503,15 @@ $("profileForm").onsubmit = async (e) => {
       uanForm16:g("pf-uan"), holdingOffer:g("pf-offer"), linkedin:g("pf-linkedin"), preferredLocations:g("pf-prefloc"),
       currentTitle:g("pf-ctitle"), currentIndustry:g("pf-cind"), targetTitle:g("pf-ttitle"), targetIndustry:g("pf-tind"),
       keySkills:g("pf-skills"), certifications:g("pf-certs"), toolsPlatforms:g("pf-tools"), improveAreas:g("pf-improve"),
-      role:$("pf-role").value, interestedIn:$("pf-want").value, bestTime:$("pf-time").value, note:g("pf-note")})});
+      note:g("pf-note")})});
     m.className="msg ok show"; m.textContent="Details saved.";
-    if(current){ current.profileComplete=true; current.displayName=$("pf-name").value.trim(); if(!current.resumeUrl){} renderTasks(current); }
+    if(current){ current.profileComplete=true;
+      current.displayName=$("pf-name").value.trim(); current.phone=phone;
+      current.totalExp=g("pf-totalexp"); current.relevantExp=g("pf-relexp"); current.highestQual=g("pf-qual");
+      current.qualPercent=g("pf-qualpct"); current.tenthPercent=g("pf-tenth"); current.twelfthPercent=g("pf-twelfth");
+      current.currentCtc=g("pf-cctc"); current.expectedCtc=g("pf-ectc"); current.lwd=$("pf-lwd").value;
+      current.linkedin=g("pf-linkedin"); current.preferredLocations=g("pf-prefloc"); current.currentTitle=g("pf-ctitle"); current.keySkills=g("pf-skills");
+      renderTasks(current); applyGates(current); }
     if(r&&r.candidateId){ $("idStrip").style.display="flex"; $("idVal").textContent=r.candidateId; $("regVal").textContent=r.registrationDate||"-"; if(current){current.candidateId=r.candidateId;current.registrationDate=r.registrationDate;} }
   }catch(err){ m.className="msg err show"; m.textContent=err.message||String(err); }
   finally{ btn.disabled=false; btn.textContent=lbl; }
@@ -674,10 +707,6 @@ $("buyCredits").onclick = async () => {
 document.querySelectorAll(".buy-plan").forEach(btn=>btn.onclick=()=>startPurchase({type:"plan",plan:btn.dataset.plan}, $("buyMsg"), btn));
 $("buyTokens").onclick=()=>startPurchase({type:"tokens",tokens:10000}, $("topupMsg"), $("buyTokens"));
 
-// PHONEPE-TEST-START: ₹1 live gateway test package. Remove this block once the gateway is verified.
-$("testPay").onclick=()=>startPurchase({type:"test"}, $("testMsg"), $("testPay"));
-// PHONEPE-TEST-END
-
 // Checkout handoff from the homepage pricing section (?buy=plan1|plan2|test): after the account
 // loads, open billing and go straight to payment. Triggered from the auth-load path below.
 function runCheckoutHandoff(){
@@ -685,8 +714,7 @@ function runCheckoutHandoff(){
   if(!pending) return;
   sessionStorage.removeItem("mq_buy");
   document.querySelector('.nav-item[data-panel="billing"]')?.click();
-  if(pending==="test") startPurchase({type:"test"}, $("buyMsg"), null);
-  else if(["plan1","plan2"].includes(pending) && !(current && current.membership==="active")) startPurchase({type:"plan",plan:pending}, $("buyMsg"), null);
+  if(["plan1","plan2"].includes(pending) && !(current && current.membership==="active")) startPurchase({type:"plan",plan:pending}, $("buyMsg"), null);
 }
 
 // Security
