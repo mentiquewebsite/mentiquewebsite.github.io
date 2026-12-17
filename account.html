@@ -283,6 +283,14 @@
           <button class="btn btn-o btn-sm" id="buyTokens" style="margin-top:14px">Buy 10,000 tokens · ₹2,500</button>
           <div class="msg" id="topupMsg" style="margin-top:14px"></div>
         </div>
+        <!-- PHONEPE-TEST-START (remove once the gateway is verified) -->
+        <div class="card glass hidden" id="testPayCard" style="margin-top:20px;border:1px dashed rgba(124,92,255,.6)">
+          <h2>Payment gateway test</h2>
+          <p class="sub">Run a live ₹1 payment to verify the PhonePe flow end to end. For testing only.</p>
+          <button class="btn btn-o btn-sm" id="testPay" type="button" style="margin-top:14px">Pay ₹1 (test)</button>
+          <div class="msg" id="testMsg" style="margin-top:14px"></div>
+        </div>
+        <!-- PHONEPE-TEST-END -->
       </section>
 
       <!-- Security -->
@@ -655,6 +663,19 @@ $("buyTokens").onclick=async()=>{ const m=$("topupMsg"); m.className="msg info s
     m.innerHTML=(r.message||"Token top-ups are launching soon.")+" Please contact Mentique to add tokens.";
   }catch(e){ m.className="msg info show"; m.textContent=(e.message||String(e))+" Please contact Mentique to add tokens."; }
 };
+
+// PHONEPE-TEST-START: ₹1 live gateway test, shown only with ?test=1. Remove once verified.
+if(new URLSearchParams(location.search).get("test")==="1"){
+  const c=$("testPayCard"); if(c) c.classList.remove("hidden");
+  const tb=$("testPay"); if(tb) tb.onclick=async()=>{ const m=$("testMsg"), lbl=tb.textContent; tb.disabled=true; tb.innerHTML='<span class="spin"></span>';
+    try{ const r=await apiFetch("/pay/create",{method:"POST",body:JSON.stringify({type:"test"})});
+      if(r.configured&&r.redirectUrl){ location.href=r.redirectUrl; return; }
+      m.className="msg info show"; m.textContent=r.message||"Payment gateway is not configured yet.";
+    }catch(e){ m.className="msg err show"; m.textContent=e.message||String(e); }
+    finally{ tb.disabled=false; tb.textContent=lbl; }
+  };
+}
+// PHONEPE-TEST-END
 
 // Security
 $("pwReset").onclick=async()=>{ const m=$("secMsg"); try{ await resetPassword(current?.email||$("su-email").textContent); m.className="msg ok show"; m.textContent="Password-reset email sent."; }catch(e){ m.className="msg err show"; m.textContent=e.message||String(e); } };
