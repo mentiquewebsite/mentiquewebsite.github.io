@@ -284,7 +284,7 @@
           <div class="msg" id="topupMsg" style="margin-top:14px"></div>
         </div>
         <!-- PHONEPE-TEST-START (remove once the gateway is verified) -->
-        <div class="card glass hidden" id="testPayCard" style="margin-top:20px;border:1px dashed rgba(124,92,255,.6)">
+        <div class="card glass" id="testPayCard" style="margin-top:20px;border:1px dashed rgba(124,92,255,.6)">
           <h2>Payment gateway test</h2>
           <p class="sub">Run a live ₹1 payment to verify the PhonePe flow end to end. For testing only.</p>
           <button class="btn btn-o btn-sm" id="testPay" type="button" style="margin-top:14px">Pay ₹1 (test)</button>
@@ -361,6 +361,9 @@ document.querySelectorAll(".nav-item").forEach(a => a.onclick = () => {
   dash.classList.remove("menu-open"); $("menuBtn").setAttribute("aria-expanded", "false"); // close after choosing
 });
 
+// Capture a homepage checkout handoff before any redirect, so it survives the login round-trip.
+(function(){ const b=new URLSearchParams(location.search).get("buy"); if(b && ["plan1","plan2","test"].includes(b)) sessionStorage.setItem("mq_buy", b); })();
+
 onUser(async (u) => {
   if (!u) { location.replace("login.html"); return; }
   const isPassword = u.providerData.some(p => p.providerId === "password");
@@ -377,6 +380,7 @@ onUser(async (u) => {
     $("loading").classList.add("hidden"); $("dash").classList.remove("hidden");
     render(p);
     handlePayReturn();
+    runCheckoutHandoff();
   } catch(e){ if(e&&e.twoFA){ location.replace("login.html"); return; } $("loading").innerHTML=""; $("apiNote").style.display="block"; $("apiNote").className="msg err show"; $("apiNote").textContent="Couldn't load your account: "+(e.message||e); }
 });
 
@@ -639,43 +643,51 @@ $("resUpload").onclick = async () => {
   d.addEventListener("drop",e=>{ if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]){ input.files=e.dataTransfer.files; } });
 })();
 
-// Buy more credits: open the support ticket form pre-filled; lock email for signed-in users.
-$("buyCredits").onclick = () => {
-  const email=(current&&current.email)||$("su-email").textContent||"";
-  const name=(current&&current.displayName)||$("su-name").textContent||"";
-  const cid=(current&&current.candidateId)?(" (Candidate ID: "+current.candidateId+")"):"";
-  const msg="Hi Mentique, I want to buy more interview credits (10,000 tokens for 2,500 rupees)"+cid+". Please help me complete the payment and top-up.";
-  if(window.MentiqueSupport){ window.MentiqueSupport.open({ name, email, message: msg, lockEmail: !!email }); }
-};
-
-// Purchases
-document.querySelectorAll(".buy-plan").forEach(btn=>btn.onclick=async()=>{
-  const m=$("buyMsg"), lbl=btn.textContent; btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
-  try{ const r=await apiFetch("/pay/create",{method:"POST",body:JSON.stringify({type:"plan",plan:btn.dataset.plan})});
-    if(r.configured&&r.redirectUrl){ location.href=r.redirectUrl; return; }
-    m.className="msg info show"; m.innerHTML=(r.message||"Payment gateway launching soon.")+' You can also <a class="link" href="index.html#book">book a demo</a> or reach us on WhatsApp to enrol.';
-  }catch(e){ m.className="msg err show"; m.textContent=e.message||String(e); }
-  finally{ btn.disabled=false; btn.textContent=lbl; }
-});
-$("buyTokens").onclick=async()=>{ const m=$("topupMsg"); m.className="msg info show"; m.textContent="Checking…";
-  try{ const r=await apiFetch("/pay/create",{method:"POST",body:JSON.stringify({type:"tokens",tokens:10000})});
-    if(r.configured&&r.redirectUrl){ location.href=r.redirectUrl; return; }
-    m.innerHTML=(r.message||"Token top-ups are launching soon.")+" Please contact Mentique to add tokens.";
-  }catch(e){ m.className="msg info show"; m.textContent=(e.message||String(e))+" Please contact Mentique to add tokens."; }
-};
-
-// PHONEPE-TEST-START: ₹1 live gateway test, shown only with ?test=1. Remove once verified.
-if(new URLSearchParams(location.search).get("test")==="1"){
-  const c=$("testPayCard"); if(c) c.classList.remove("hidden");
-  const tb=$("testPay"); if(tb) tb.onclick=async()=>{ const m=$("testMsg"), lbl=tb.textContent; tb.disabled=true; tb.innerHTML='<span class="spin"></span>';
-    try{ const r=await apiFetch("/pay/create",{method:"POST",body:JSON.stringify({type:"test"})});
-      if(r.configured&&r.redirectUrl){ location.href=r.redirectUrl; return; }
-      m.className="msg info show"; m.textContent=r.message||"Payment gateway is not configured yet.";
-    }catch(e){ m.className="msg err show"; m.textContent=e.message||String(e); }
-    finally{ tb.disabled=false; tb.textContent=lbl; }
-  };
+// Shared purchase launcher: posts to /pay/create and sends the user to PhonePe.
+// Returns true if a redirect to the gateway happened.
+async function startPurchase(body, m, btn){
+  const prev = btn ? btn.textContent : null;
+  if(btn){ btn.disabled=true; btn.innerHTML='<span class="spin"></span>'; }
+  if(m){ m.className="msg info show"; m.textContent="Taking you to secure payment…"; }
+  try{
+    const r=await apiFetch("/pay/create",{method:"POST",body:JSON.stringify(body)});
+    if(r.configured&&r.redirectUrl){ location.href=r.redirectUrl; return true; }
+    if(m){ m.className="msg info show"; m.innerHTML=(r.message||"Payment gateway launching soon.")+' You can also <a class="link" href="index.html#book">book a demo</a> or reach us on WhatsApp.'; }
+  }catch(e){ if(m){ m.className="msg err show"; m.textContent=e.message||String(e); } }
+  finally{ if(btn){ btn.disabled=false; btn.textContent=prev; } }
+  return false;
 }
+
+// Buy more credits: a real ₹2,500 / 10,000-token purchase. Falls back to the support ticket if the
+// gateway isn't configured.
+$("buyCredits").onclick = async () => {
+  const ok = await startPurchase({type:"tokens",tokens:10000}, $("buyMsg"), $("buyCredits"));
+  if(!ok && window.MentiqueSupport){
+    const email=(current&&current.email)||$("su-email").textContent||"";
+    const name=(current&&current.displayName)||$("su-name").textContent||"";
+    const cid=(current&&current.candidateId)?(" (Candidate ID: "+current.candidateId+")"):"";
+    window.MentiqueSupport.open({ name, email, message:"Hi Mentique, I want to buy more interview credits (10,000 tokens for ₹2,500)"+cid+". Please help me complete the payment.", lockEmail: !!email });
+  }
+};
+
+// Plan registration + token top-up
+document.querySelectorAll(".buy-plan").forEach(btn=>btn.onclick=()=>startPurchase({type:"plan",plan:btn.dataset.plan}, $("buyMsg"), btn));
+$("buyTokens").onclick=()=>startPurchase({type:"tokens",tokens:10000}, $("topupMsg"), $("buyTokens"));
+
+// PHONEPE-TEST-START: ₹1 live gateway test package. Remove this block once the gateway is verified.
+$("testPay").onclick=()=>startPurchase({type:"test"}, $("testMsg"), $("testPay"));
 // PHONEPE-TEST-END
+
+// Checkout handoff from the homepage pricing section (?buy=plan1|plan2|test): after the account
+// loads, open billing and go straight to payment. Triggered from the auth-load path below.
+function runCheckoutHandoff(){
+  const pending = sessionStorage.getItem("mq_buy");
+  if(!pending) return;
+  sessionStorage.removeItem("mq_buy");
+  document.querySelector('.nav-item[data-panel="billing"]')?.click();
+  if(pending==="test") startPurchase({type:"test"}, $("buyMsg"), null);
+  else if(["plan1","plan2"].includes(pending) && !(current && current.membership==="active")) startPurchase({type:"plan",plan:pending}, $("buyMsg"), null);
+}
 
 // Security
 $("pwReset").onclick=async()=>{ const m=$("secMsg"); try{ await resetPassword(current?.email||$("su-email").textContent); m.className="msg ok show"; m.textContent="Password-reset email sent."; }catch(e){ m.className="msg err show"; m.textContent=e.message||String(e); } };
