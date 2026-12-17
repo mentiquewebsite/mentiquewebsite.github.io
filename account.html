@@ -27,8 +27,17 @@
 .pay-row .pay-lbl{font-size:.74rem;color:var(--ink-2);margin-right:2px}
 .pc{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 9px;background:#fff;border-radius:7px;font-weight:800;font-size:.72rem;color:#1a1033;box-shadow:0 1px 5px rgba(0,0,0,.14)}
 .pc.upi{color:#097939}.pc.visa{color:#1a1f71}.pc.mc{color:#eb001b}.pc.rupay{color:#0a7d3e}
-.pay-btn{display:inline-flex;align-items:center;gap:9px}
+.pay-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.pay-btn .was{text-decoration:line-through;opacity:.7;font-weight:600;margin-right:1px}
+.pay-btn .pc-mini{color:#097939}
 .pc-mini{display:inline-flex;align-items:center;justify-content:center;height:18px;padding:0 6px;background:#fff;border-radius:5px;font-weight:800;font-size:.64rem;color:#097939}
+/* Pay buttons gently pop to draw the eye */
+@keyframes btn-pop{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.pay-btn.pop{animation:btn-pop 2.4s ease-in-out infinite}
+.pay-btn.pop:hover{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.pay-btn.pop{animation:none}}
+/* Save button greyed until the profile is complete */
+#pf-save.is-disabled,#pf-save:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.2)}
 </style>
 </head>
 <body>
@@ -52,7 +61,7 @@
       <a class="nav-item" data-panel="details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4.5-6 8-6s7 2 8 6"/></svg><span class="lbl">My details</span></a>
       <a class="nav-item" data-panel="updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><span class="lbl">Daily updates</span></a>
       <a class="nav-item" data-panel="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg><span class="lbl">Records</span></a>
-      <a class="nav-item" data-panel="billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span class="lbl">Plans &amp; billing</span></a>
+      <a class="nav-item" data-panel="billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span class="lbl">Billing</span></a>
       <div class="side-sep"></div>
       <a class="nav-item" data-panel="security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></svg><span class="lbl">Security</span></a>
     </nav>
@@ -180,18 +189,18 @@
             <div class="uploader" id="resDrop">
               <div class="up-top">
                 <span class="up-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg></span>
-                <div class="up-txt"><b>Upload your latest resume</b><p>PDF, DOC or DOCX, up to 2 MB. Mentique reviews it to prepare your profile. Up to 5 uploads a month.</p></div>
+                <div class="up-txt"><b>Upload your latest resume *</b><p>PDF, DOC or DOCX, up to 2 MB. It uploads the moment you pick a file, and replaces any earlier one. Mentique reviews it to prepare your profile. Up to 5 uploads a month.</p></div>
               </div>
               <div class="up-row">
                 <input id="pf-resume" class="file-pick" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
-                <button class="btn btn-v btn-sm" id="resUpload" type="button">Upload</button>
               </div>
               <div class="msg" id="resMsg" style="margin-top:10px"></div>
             </div>
 
             <div class="field" style="margin-top:22px"><label for="pf-note">Anything else we should know?</label><input id="pf-note" type="text" maxlength="500" placeholder="Optional message"></div>
             <p class="sub" style="margin-top:16px;font-size:.82rem">By saving, you confirm these details are accurate and complete to the best of your knowledge, and you agree to the registration and success-fee terms in our <a href="index.html#terms">Terms</a>.</p>
-            <button class="btn btn-v btn-sm" id="pf-save" type="submit" style="margin-top:14px">Save details</button>
+            <p id="pf-reqhint" class="sub" style="margin-top:14px;font-size:.82rem;display:none">Fill in every field marked with * and upload your resume to enable Save.</p>
+            <button class="btn btn-v btn-sm" id="pf-save" type="submit" style="margin-top:10px">Save details</button>
             <div class="msg" id="pf-msg" style="margin-top:14px"></div>
           </form>
         </div>
@@ -266,25 +275,25 @@
       <!-- Plans & billing -->
       <section class="panel" data-panel="billing">
         <div class="card glass">
-          <div class="panel-head"><h1>Plans &amp; billing</h1><p class="sub">A one-time registration fee starts your placement and mentorship program, and your membership and interview tokens activate right after payment.</p></div>
+          <div class="panel-head"><h1>Billing</h1><p class="sub">A one-time registration fee starts your placement and mentorship program, and your membership and interview tokens activate right after payment.</p></div>
           <div id="billingLock" class="gate-note" style="display:none">Please complete your profile in <b>My details</b> first. Once it's filled, you can enrol and pay here.</div>
           <div id="billBody">
             <div class="plan-row">
-              <div class="plan-box glass feat" id="box-plan2"><span class="pb-badge">Most popular · App support free</span><div class="label">Plan 2</div><div class="price">₹10,000 <span class="price-was">₹12,500</span></div><div class="sub">Everything in Plan 1, plus Mentique interview app support. App support is free for a limited time, so you pay the same as Plan 1.</div><button class="btn btn-v btn-sm buy-plan" data-plan="plan2" style="width:100%">Get Plan 2 · ₹10,000</button></div>
-              <div class="plan-box glass" id="box-plan1"><div class="label">Plan 1</div><div class="price">₹10,000</div><div class="sub">Registration fee. Full placement &amp; mentorship program with the interview app and 10,000 tokens.</div><button class="btn btn-o btn-sm buy-plan" data-plan="plan1" style="width:100%">Get Plan 1 · ₹10,000</button></div>
+              <div class="plan-box glass feat" id="box-plan2"><span class="pb-badge">Most popular, app support free</span><div class="label">Career Mentorship + Interview App</div><div class="price">₹10,000 <span class="price-was">₹12,500</span></div><div class="sub">The full placement and mentorship program plus Mentique interview app support. App support is free for a limited time, so you pay the same as the mentorship-only option.</div><button class="btn btn-v btn-sm buy-plan pay-btn pop" data-plan="plan2" style="width:100%"><span class="pc-mini">UPI / Cards</span><span class="was">₹12,500</span> <b>₹10,000</b></button></div>
+              <div class="plan-box glass" id="box-plan1"><div class="label">Career Mentorship</div><div class="price">₹10,000</div><div class="sub">One-time registration fee. The full placement and mentorship program, with the interview app and 10,000 interview tokens.</div><button class="btn btn-o btn-sm buy-plan pay-btn pop" data-plan="plan1" style="width:100%"><span class="pc-mini">UPI / Cards</span><b>₹10,000</b></button></div>
             </div>
             <div class="pay-row"><span class="pay-lbl">Secure payment</span><span class="pc upi">UPI</span><span class="pc visa">VISA</span><span class="pc mc">Mastercard</span><span class="pc rupay">RuPay</span></div>
             <div class="msg info show" id="prePayNote" style="margin-top:16px">This registration fee is a one-time charge to begin your program. A separate success fee applies only after you join a new company. Please read how fees work below and in our <a href="index.html#terms">Terms</a> before paying.</div>
             <div class="msg" id="buyMsg" style="margin-top:14px"></div>
             <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(128,128,128,.2)">
               <p class="sub" style="margin:0 0 10px">Already enrolled and need more interview tokens? Top up 10,000 tokens for ₹2,500.</p>
-              <button class="btn btn-v btn-sm pay-btn" id="buyCredits" type="button"><span class="pc-mini">UPI</span>Buy more credits · ₹2,500</button>
+              <button class="btn btn-v btn-sm pay-btn pop" id="buyCredits" type="button"><span class="pc-mini">UPI</span>Buy more credits · ₹2,500</button>
             </div>
           </div>
         </div>
         <div class="card glass" style="margin-top:20px">
           <h2>How our fees work</h2>
-          <p class="sub" style="margin-top:8px"><b>Registration fee (one-time):</b> paid now to start your placement and mentorship program. Plan 1 is ₹10,000. Plan 2 adds Mentique interview app support and is normally ₹12,500, but for a limited time the ₹2,500 app support is free, so Plan 2 is also ₹10,000.</p>
+          <p class="sub" style="margin-top:8px"><b>Registration fee (one-time):</b> paid now to start your placement and mentorship program. The mentorship program is ₹10,000. Adding Mentique interview app support is normally ₹12,500, but for a limited time the ₹2,500 app support is free, so it is also ₹10,000 right now.</p>
           <p class="sub" style="margin-top:12px"><b>Success fee (only after you join a new company):</b></p>
           <ul class="sub" style="margin:6px 0 0;padding-left:20px;line-height:1.8">
             <li><b>Experienced candidates:</b> the success fee is based on the difference between your old and new monthly salary, measured on gross in-hand as per payslip, not the amount credited to your bank after tax. Your registration fee has already been paid separately.</li>
@@ -295,7 +304,7 @@
         <div class="card glass hidden" id="topupCard" style="margin-top:20px">
           <h2>Need more interview tokens?</h2>
           <p class="sub">Top up with 10,000 more interview tokens for ₹2,500.</p>
-          <button class="btn btn-v btn-sm pay-btn" id="buyTokens" style="margin-top:14px"><span class="pc-mini">UPI</span>Buy 10,000 tokens · ₹2,500</button>
+          <button class="btn btn-v btn-sm pay-btn pop" id="buyTokens" style="margin-top:14px"><span class="pc-mini">UPI</span>Buy 10,000 tokens · ₹2,500</button>
           <div class="msg" id="topupMsg" style="margin-top:14px"></div>
         </div>
       </section>
@@ -399,7 +408,7 @@ function render(p){
   $("tokenFill").style.width = Math.min(100,(p.tokens||0)/10000*100)+"%";
   $("attended").textContent = p.interviewsAttended||0;
   $("membership").textContent = {active:"Active",processing:"Processing",inactive:"Not enrolled"}[p.membership]||"Not enrolled";
-  const names={plan1:"Plan 1 · ₹10,000",plan2:"Plan 2 · ₹10,000"};
+  const names={plan1:"Career Mentorship · ₹10,000",plan2:"Career Mentorship + Interview App · ₹10,000"};
   $("planName").textContent = enrolled ? (names[p.plan]+(p.appSupport?" · app support":"")) : "No active plan";
   if (enrolled) $("box-plan"+p.plan.slice(-1)).classList.add("active");
   const tag=$("statusTag");
@@ -428,11 +437,17 @@ function render(p){
   renderMfa(p.mfaEnabled!==false);
   renderTasks(p);
   applyGates(p);
+  refreshProfileSaveState();
 }
 // Gating: billing stays locked until the joining details are complete; Records and Daily updates
 // stay locked until the user is an active member.
 const DETAIL_FIELDS=["displayName","phone","totalExp","relevantExp","highestQual","qualPercent","tenthPercent","twelfthPercent","currentCtc","expectedCtc","lwd","linkedin","preferredLocations","currentTitle","keySkills"];
-function detailsComplete(p){ return DETAIL_FIELDS.every(k=>p && String(p[k]||"").trim()); }
+function detailsComplete(p){ return !!(p && p.resumeUrl) && DETAIL_FIELDS.every(k=>String(p[k]||"").trim()); }
+// Required form inputs (mirror of the submit check) + resume, used to grey the Save button until all are filled.
+const PROFILE_REQUIRED_IDS=["pf-name","pf-phone","pf-dob","pf-qual","pf-qualpct","pf-tenth","pf-twelfth","pf-totalexp","pf-relexp","pf-cctc","pf-ectc","pf-lwd","pf-linkedin","pf-prefloc","pf-ctitle","pf-skills"];
+function profileValid(){ const fieldsOk=PROFILE_REQUIRED_IDS.every(id=>{ const el=$(id); return el && String(el.value||"").trim(); }); const resumeOk=!!(current&&current.resumeUrl); return fieldsOk&&resumeOk; }
+function refreshProfileSaveState(){ const btn=$("pf-save"); if(!btn) return; const ok=profileValid(); btn.disabled=!ok; btn.classList.toggle("is-disabled",!ok); const hint=$("pf-reqhint"); if(hint) hint.style.display=ok?"none":"block"; }
+(function(){ const f=$("profileForm"); if(f) f.addEventListener("input", refreshProfileSaveState); })();
 function applyGates(p){
   const member = p.membership==="active";
   const ready = detailsComplete(p);
@@ -469,8 +484,8 @@ function renderTasks(p){
   const active=p.membership==="active", processing=p.membership==="processing";
   const t=[];
   if(!p.profileComplete) t.push(taskHtml("profile","", "Complete your details", "We need your personal, education and career details before we can start guiding you.", "Fill my details", "details"));
-  if(!enrolled && !active) t.push(taskHtml("enrol","warn", "Enrol to start your program", "Pay a one-time registration fee to begin placement and mentorship. Plan 2 also unlocks the interview app.", "View plans", "billing"));
-  else if(processing) t.push(taskHtml("enrol","", "Payment received", "Your membership and interview tokens will activate within 24 hours. Nothing more needed from you.", "", ""));
+  if(!enrolled && !active) t.push(taskHtml("enrol","warn", "Enrol to start your program", "Pay a one-time registration fee to begin placement and mentorship. Adding app support also unlocks the interview app.", "Go to billing", "billing"));
+  else if(processing) t.push(taskHtml("enrol","", "Payment received", "Your membership and interview tokens activate right after payment. Nothing more needed from you.", "", ""));
   if(!p.resumeUrl) t.push(taskHtml("resume","", "Upload your resume", "Add your latest resume so Mentique can review it and prepare your profile.", "Upload resume", "details"));
   if(active && (p.tokens||0)===0) t.push(taskHtml("tokens","warn", "You are out of interview tokens", "Top up with 10,000 more tokens for ₹2,500 to keep attending interviews.", "Buy more credits", "billing"));
   else if(active && (p.tokens||0)>0 && (p.tokens||0)<=1000) t.push(taskHtml("tokens","warn", "Your interview tokens are running low", "You have "+(p.tokens||0).toLocaleString("en-IN")+" tokens left. Consider a top-up so you are not interrupted.", "Buy more credits", "billing"));
@@ -654,26 +669,27 @@ $("updForm").onsubmit = async (e) => {
 };
 
 // Resume upload (stored in Firebase Storage via the Worker for Mentique to review)
-$("resUpload").onclick = async () => {
-  const m=$("resMsg"), input=$("pf-resume"), btn=$("resUpload");
-  const f=input.files && input.files[0];
-  if(!f){ m.className="msg err show"; m.textContent="Please choose a file first."; return; }
+// Upload (or replace) the resume automatically as soon as a file is chosen or dropped.
+async function doResumeUpload(f){
+  const m=$("resMsg"), drop=$("resDrop");
+  if(!f) return;
   if(!/\.(pdf|doc|docx)$/i.test(f.name)){ m.className="msg err show"; m.textContent="Resume must be a PDF, DOC or DOCX file."; return; }
   if(f.size>2*1024*1024){ m.className="msg err show"; m.textContent="File is too large. Maximum size is 2 MB."; return; }
   const b64=await new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result)); r.onerror=()=>rej(new Error("Could not read the file")); r.readAsDataURL(f); });
-  const lbl=btn.textContent; btn.disabled=true; btn.innerHTML='<span class="spin"></span>'; m.className="msg info show"; m.textContent="Uploading…";
+  drop.classList.add("busy"); m.className="msg info show"; m.textContent="Uploading your resume…";
   try{ const r=await apiFetch("/me/resume",{method:"POST",body:JSON.stringify({filename:f.name,dataBase64:b64})});
     m.className="msg ok show"; m.textContent="Resume uploaded. Mentique can now review it.";
-    if(r&&r.resumeUrl){ $("resCurrent").style.display="flex"; const a=$("resLink"); a.href=r.resumeUrl; if(current){current.resumeUrl=r.resumeUrl;current.resumeName=r.resumeName;renderTasks(current);} }
-    input.value="";
+    if(r&&r.resumeUrl){ $("resCurrent").style.display="flex"; const a=$("resLink"); a.href=r.resumeUrl; if(current){current.resumeUrl=r.resumeUrl;current.resumeName=r.resumeName;renderTasks(current);applyGates(current);} }
+    refreshProfileSaveState();
   }catch(err){ m.className="msg err show"; m.textContent=err.message||String(err); }
-  finally{ btn.disabled=false; btn.textContent=lbl; }
-};
-// Drag-and-drop onto the uploader card
+  finally{ drop.classList.remove("busy"); $("pf-resume").value=""; }
+}
+$("pf-resume").addEventListener("change", e=>{ const f=e.target.files&&e.target.files[0]; if(f) doResumeUpload(f); });
+// Drag-and-drop onto the uploader card (also auto-uploads)
 (function(){ const d=$("resDrop"), input=$("pf-resume"); if(!d||!input) return;
   ["dragenter","dragover"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add("drag");}));
   ["dragleave","drop"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove("drag");}));
-  d.addEventListener("drop",e=>{ if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]){ input.files=e.dataTransfer.files; } });
+  d.addEventListener("drop",e=>{ if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]){ doResumeUpload(e.dataTransfer.files[0]); } });
 })();
 
 // Shared purchase launcher: posts to /pay/create and sends the user to PhonePe.
@@ -681,12 +697,20 @@ $("resUpload").onclick = async () => {
 async function startPurchase(body, m, btn){
   const prev = btn ? btn.textContent : null;
   if(btn){ btn.disabled=true; btn.innerHTML='<span class="spin"></span>'; }
-  if(m){ m.className="msg info show"; m.textContent="Taking you to secure payment…"; }
+  if(m){ m.className="msg info show"; m.textContent="Opening secure payment in a new window…"; }
+  // Open the gateway window synchronously (inside the click) so pop-up blockers allow it.
+  let payWin = null;
+  try{ payWin = window.open("", "_blank", "noopener,noreferrer"); if(payWin) payWin.document.write("<p style='font:16px system-ui;padding:24px'>Opening secure payment…</p>"); }catch(_){}
   try{
     const r=await apiFetch("/pay/create",{method:"POST",body:JSON.stringify(body)});
-    if(r.configured&&r.redirectUrl){ location.href=r.redirectUrl; return true; }
+    if(r.configured&&r.redirectUrl){
+      if(payWin){ payWin.location.href=r.redirectUrl; } else { window.open(r.redirectUrl, "_blank", "noopener,noreferrer"); }
+      if(m){ m.className="msg info show"; m.textContent="Secure payment opened in a new window. Complete it there, then return here."; }
+      return true;
+    }
+    if(payWin) payWin.close();
     if(m){ m.className="msg info show"; m.innerHTML=(r.message||"Payment gateway launching soon.")+' You can also <a class="link" href="index.html#book">book a demo</a> or reach us on WhatsApp.'; }
-  }catch(e){ if(m){ m.className="msg err show"; m.textContent=e.message||String(e); } }
+  }catch(e){ if(payWin) payWin.close(); if(m){ m.className="msg err show"; m.textContent=e.message||String(e); } }
   finally{ if(btn){ btn.disabled=false; btn.textContent=prev; } }
   return false;
 }
