@@ -15,7 +15,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-copy
    WA_CHANNEL: paste your WhatsApp channel link, e.g. "https://whatsapp.com/channel/XXXXXXXX".
    AI_APP_URL: paste the AI Interview Helper app link (website / Play Store / App Store).
    While empty, the buttons open a WhatsApp chat asking for access instead. */
-var WA_CHANNEL="", AI_APP_URL="https://github.com/mentiquewebsite/releases/releases/download/app/Mentique.exe";
+var WA_CHANNEL="https://whatsapp.com/channel/0029Vb9KE2PDuMRZwI2tuR2k", AI_APP_URL="https://github.com/mentiquewebsite/releases/releases/download/app/Mentique.exe";
 function waText(t){return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
 $$("[data-channel]").forEach(function(a){a.href=WA_CHANNEL||waText("Hi Mentique, please add me to your WhatsApp job-updates channel.")});
 $$("[data-aiapp]").forEach(function(a){a.href=AI_APP_URL||waText("Hi Mentique, I'd like access to the AI Interview Helper app.")});
