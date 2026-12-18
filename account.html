@@ -39,6 +39,64 @@
 @media (prefers-reduced-motion:reduce){.pay-btn.pop{animation:none}}
 /* Save button greyed until the profile is complete */
 #pf-save.is-disabled,#pf-save:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.2)}
+
+/* ===== Career plans block (integrated design, self-contained light card) ===== */
+.mentique-plans, .mentique-plans * { box-sizing: border-box; }
+.mentique-plans {
+  --purple:#5420a8; --deep:#24104f; --green:#138b4b; --muted:#667085;
+  color:#19152b; background:#fbfaff; padding:28px 18px; border-radius:18px; width:100%;
+  border:1px solid #e7def8;
+}
+.mentique-plans .wrap { max-width:1160px; margin:0 auto; }
+.mentique-plans .plans-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; align-items:stretch; }
+.mentique-plans .plan { background:#fff; border:1px solid #e7def8; border-radius:22px; padding:30px; box-shadow:0 12px 35px rgba(49,24,91,.07); position:relative; display:flex; flex-direction:column; }
+.mentique-plans .plan.featured { border:2px solid #27a65f; background:linear-gradient(180deg,#f4fff7 0%,#fff 38%); box-shadow:0 16px 42px rgba(19,139,75,.12); }
+.mentique-plans .ribbon { position:absolute; top:-14px; left:28px; border-radius:999px; padding:7px 15px; background:var(--green); color:#fff; font-size:12px; font-weight:800; letter-spacing:.04em; }
+.mentique-plans .plan-label { color:var(--purple); font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px; }
+.mentique-plans .featured .plan-label { color:var(--green); }
+.mentique-plans h3 { margin:0; color:var(--deep); font-size:25px; letter-spacing:-.025em; }
+.mentique-plans .price { color:var(--deep); font-size:42px; font-weight:800; letter-spacing:-.05em; margin:13px 0 2px; }
+.mentique-plans .price-note { color:var(--muted); font-size:13px; margin-bottom:22px; }
+.mentique-plans .included-title { font-size:14px; font-weight:800; color:#35215f; margin:0 0 13px; }
+.mentique-plans ul { list-style:none; padding:0; margin:0; display:grid; gap:11px; }
+.mentique-plans li { display:flex; gap:10px; align-items:flex-start; color:#393449; font-size:14px; line-height:1.5; }
+.mentique-plans .check { flex:0 0 19px; width:19px; height:19px; display:inline-grid; place-items:center; border-radius:50%; background:#f0e8ff; color:var(--purple); font-size:12px; font-weight:900; margin-top:1px; }
+.mentique-plans .featured .check { background:#e1f7e9; color:var(--green); }
+.mentique-plans .fee-box { margin-top:22px; border-radius:15px; padding:17px; background:#f6f2fd; }
+.mentique-plans .featured .fee-box { background:#eaf9ef; }
+.mentique-plans .fee-box strong { display:block; color:var(--deep); margin-bottom:7px; font-size:14px; }
+.mentique-plans .fee-box p { margin:0; color:#514a61; font-size:13px; line-height:1.6; }
+.mentique-plans .fee-box b { color:#24104f; }
+.mentique-plans .saving { display:inline-block; margin-top:10px; border-radius:8px; background:#d7f5e1; color:#08733b; padding:7px 10px; font-size:12px; font-weight:800; }
+.mentique-plans .cta { display:block; width:100%; text-align:center; text-decoration:none; margin-top:22px; padding:13px 18px; border:0; border-radius:11px; background:var(--purple); color:#fff; font-weight:700; font-size:14px; font-family:inherit; cursor:pointer; transition:transform .15s, opacity .15s; }
+.mentique-plans .featured .cta { background:var(--green); }
+.mentique-plans .cta:hover { transform:translateY(-2px); opacity:.93; }
+.mentique-plans .cta:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+.mentique-plans .pay-note { text-align:center; color:#6a6480; font-size:12.5px; margin:12px 0 0; }
+.mentique-plans .bottom-grid { display:grid; grid-template-columns:1.05fr 1.5fr; gap:22px; margin-top:24px; }
+.mentique-plans .addon, .mentique-plans .calculation { background:#fff; border:1px solid #e7def8; border-radius:18px; padding:24px; }
+.mentique-plans .addon h3, .mentique-plans .calculation h3 { font-size:20px; margin:0 0 8px; color:var(--deep); }
+.mentique-plans .addon .price { font-size:32px; margin:8px 0 3px; }
+.mentique-plans .tag { display:inline-block; border-radius:999px; background:#eaf3ff; color:#245b9d; font-size:11px; font-weight:800; padding:6px 10px; }
+.mentique-plans .addon p { color:var(--muted); font-size:13px; line-height:1.6; }
+.mentique-plans .addon ul { margin-top:12px; }
+.mentique-plans .calculation p { color:var(--muted); font-size:13px; line-height:1.6; margin:0 0 13px; }
+.mentique-plans table { width:100%; border-collapse:collapse; font-size:13px; }
+.mentique-plans th, .mentique-plans td { border-bottom:1px solid #eee8f7; text-align:left; padding:11px 9px; color:#393449; }
+.mentique-plans th { color:#4b3b6d; background:#f8f5fd; font-weight:800; }
+.mentique-plans td:not(:first-child), .mentique-plans th:not(:first-child) { text-align:right; }
+.mentique-plans .terms { margin-top:24px; padding:22px 24px; border-radius:16px; background:#f4f0fb; }
+.mentique-plans .terms h3 { color:var(--deep); font-size:16px; margin:0 0 10px; }
+.mentique-plans .terms ol { margin:0; padding-left:19px; color:#5c566a; font-size:12px; line-height:1.8; }
+.mentique-plans .footnote { text-align:center; color:#827b91; font-size:12px; line-height:1.6; margin:20px auto 0; max-width:850px; }
+@media (max-width:760px) {
+  .mentique-plans { padding:20px 12px; }
+  .mentique-plans .plans-grid, .mentique-plans .bottom-grid { grid-template-columns:1fr; gap:18px; }
+  .mentique-plans .plan { padding:24px 20px; }
+  .mentique-plans .price { font-size:36px; }
+  .mentique-plans table { font-size:12px; }
+  .mentique-plans th, .mentique-plans td { padding:9px 6px; }
+}
 </style>
 </head>
 <body>
@@ -275,44 +333,112 @@
 
       <!-- Plans & billing -->
       <section class="panel" data-panel="billing">
-        <div class="card glass">
-          <div class="panel-head"><h1>Billing</h1><p class="sub">A one-time registration fee starts your placement and mentorship program, and your membership and interview tokens activate right after payment.</p></div>
-          <div id="billingLock" class="gate-note" style="display:none">Please complete your profile in <b>My details</b> first. Once it's filled, you can enrol and pay here.</div>
-          <div id="billBody">
-            <div class="plan-row">
-              <div class="plan-box glass feat" id="box-plan2"><span class="pb-badge">Most popular, app support free</span><div class="label">Career Mentorship + Interview App</div><div class="price">₹10,000 <span class="price-was">₹12,500</span></div><div class="price-plus">+ success fee, only after you join a new company</div><div class="sub">The full placement and mentorship program plus Mentique interview app support. App support is free for a limited time, so you pay the same as the mentorship-only option.</div><button class="btn btn-v btn-sm buy-plan pay-btn pop" data-plan="plan2" style="width:100%"><span class="pc-mini">UPI / Cards</span><span class="was">₹12,500</span> <b>₹10,000</b></button></div>
-              <div class="plan-box glass" id="box-plan1"><div class="label">Career Mentorship</div><div class="price">₹10,000</div><div class="price-plus">+ success fee, only after you join a new company</div><div class="sub">One-time registration fee. The full placement and mentorship program, with the interview app and 10,000 interview tokens.</div><button class="btn btn-o btn-sm buy-plan pay-btn pop" data-plan="plan1" style="width:100%"><span class="pc-mini">UPI / Cards</span><b>₹10,000</b></button></div>
+        <div class="panel-head" style="margin-bottom:14px"><h1>Billing</h1><p class="sub">A one-time registration fee starts your program. Your membership and interview tokens activate right after payment.</p></div>
+        <div id="billingLock" class="gate-note" style="display:none">Please complete your profile in <b>My details</b> first. Once it's filled, you can enrol and pay here.</div>
+        <div id="billBody">
+          <section class="mentique-plans">
+            <div class="wrap">
+              <div class="plans-grid">
+                <article class="plan">
+                  <div class="plan-label">Essential</div>
+                  <h3>Standard Career Plan</h3>
+                  <div class="price">₹10,000</div>
+                  <div class="price-note">One-time registration fee</div>
+                  <div class="included-title">Plan inclusions</div>
+                  <ul>
+                    <li><span class="check">✓</span><span>Personalized career guidance and job-change assistance</span></li>
+                    <li><span class="check">✓</span><span>Resume review and improvement guidance</span></li>
+                    <li><span class="check">✓</span><span>Job-opportunity guidance aligned with your skills and experience</span></li>
+                    <li><span class="check">✓</span><span>Interview preparation guidance</span></li>
+                    <li><span class="check">✓</span><span>Technical and HR interview support</span></li>
+                    <li><span class="check">✓</span><span>Mentorship and career guidance</span></li>
+                    <li><span class="check">✓</span><span>Application and interview-process assistance</span></li>
+                    <li><span class="check">✓</span><span>Candidate progress tracking</span></li>
+                  </ul>
+                  <div class="fee-box">
+                    <strong>How the success fee works</strong>
+                    <p>Your total service fee is based on the difference between your current monthly salary and your new monthly salary. The <b>₹10,000 registration fee</b> is adjusted against the total fee. Any remaining balance is payable upon joining.</p>
+                  </div>
+                  <button type="button" class="cta buy-plan" data-plan="plan1">Choose Standard Plan</button>
+                </article>
+
+                <article class="plan featured">
+                  <div class="ribbon">★ RECOMMENDED</div>
+                  <div class="plan-label">AI-Powered</div>
+                  <h3>AI-Powered Career Plan</h3>
+                  <div class="price">₹12,500</div>
+                  <div class="price-note">One-time registration fee</div>
+                  <div class="included-title">Complete support package: includes all Standard Plan services, plus AI App access</div>
+                  <ul>
+                    <li><span class="check">✓</span><span><b>All Standard Plan benefits:</b> personalized career guidance and job-change assistance</span></li>
+                    <li><span class="check">✓</span><span>Resume review and improvement guidance</span></li>
+                    <li><span class="check">✓</span><span>Job-opportunity guidance aligned with your skills and experience</span></li>
+                    <li><span class="check">✓</span><span>Interview preparation guidance, including technical and HR interview support</span></li>
+                    <li><span class="check">✓</span><span>Mentorship, career guidance and application-process assistance</span></li>
+                    <li><span class="check">✓</span><span>Candidate progress tracking</span></li>
+                    <li><span class="check">✓</span><span><b>Mentique AI Interview Preparation App access</b></span></li>
+                    <li><span class="check">✓</span><span>10,000 AI tokens included</span></li>
+                    <li><span class="check">✓</span><span>AI-assisted mock interview and technical-question practice</span></li>
+                    <li><span class="check">✓</span><span>AI-generated feedback to support interview preparation</span></li>
+                    <li><span class="check">✓</span><span>Practice for HR and behavioral interviews</span></li>
+                  </ul>
+                  <div class="fee-box">
+                    <strong>Lower balance payable at joining</strong>
+                    <p>The <b>₹12,500 registration fee</b> is adjusted against the total service fee. Since you pay ₹2,500 more at registration than the Standard Plan, your remaining joining payment is ₹2,500 lower, assuming the same total service fee.</p>
+                    <span class="saving">₹2,500 less payable at joining*</span>
+                  </div>
+                  <button type="button" class="cta buy-plan" data-plan="plan2">Choose AI-Powered Plan</button>
+                </article>
+              </div>
+
+              <div class="msg" id="buyMsg" style="max-width:1160px;margin:18px auto 0"></div>
+              <p class="pay-note">Pay securely via UPI, cards and net banking. The payment opens in a new window.</p>
+
+              <div class="bottom-grid">
+                <article class="addon">
+                  <span class="tag">OPTIONAL ADD-ON</span>
+                  <h3 style="margin-top:12px">AI Token Top-up</h3>
+                  <div class="price">₹2,500</div>
+                  <p><strong>Get an additional 10,000 AI tokens</strong> for extended interview-preparation practice.</p>
+                  <ul>
+                    <li><span class="check">✓</span><span>Additional AI-powered practice</span></li>
+                    <li><span class="check">✓</span><span>More opportunities to practise interview questions</span></li>
+                    <li><span class="check">✓</span><span>For eligible candidates with Mentique AI app access</span></li>
+                  </ul>
+                  <button type="button" class="cta" id="buyTokens">Purchase Token Top-up</button>
+                  <div class="msg" id="topupMsg" style="margin-top:12px"></div>
+                </article>
+
+                <article class="calculation">
+                  <h3>Understand your fee: an example</h3>
+                  <p>Illustration only: current monthly salary ₹30,000 and new monthly salary ₹50,000. The salary difference is ₹20,000.</p>
+                  <table>
+                    <thead><tr><th>Fee details</th><th>Standard</th><th>AI-Powered</th></tr></thead>
+                    <tbody>
+                      <tr><td>Illustrative total service fee</td><td>₹20,000</td><td>₹20,000</td></tr>
+                      <tr><td>Registration fee paid</td><td>₹10,000</td><td>₹12,500</td></tr>
+                      <tr><td><strong>Balance at joining</strong></td><td><strong>₹10,000</strong></td><td><strong>₹7,500</strong></td></tr>
+                    </tbody>
+                  </table>
+                  <p style="margin-top:12px">The example assumes the total service fee is equal to the monthly salary difference and excludes any applicable taxes or other agreed charges.</p>
+                </article>
+              </div>
+
+              <div class="terms">
+                <h3>Important information</h3>
+                <ol>
+                  <li>The registration fee is part of the total applicable service fee; it is not an additional fee on top of that amount.</li>
+                  <li>The remaining success-fee balance is payable upon successful joining, as defined in the Mentique service agreement.</li>
+                  <li>The fee calculation is based on the candidate's verified current and new monthly salary and the terms agreed in writing.</li>
+                  <li>The AI-Powered Plan includes 10,000 AI tokens. Token validity, usage limits and app access are subject to the applicable app terms.</li>
+                  <li>The optional token top-up is separate from the career plans and requires eligible Mentique AI app access.</li>
+                  <li>Refunds, cancellation, service scope, timelines and candidate responsibilities are governed by the Mentique service agreement.</li>
+                  <li>Any applicable taxes will be communicated separately before payment.</li>
+                </ol>
+              </div>
+              <p class="footnote">*The ₹2,500 lower joining balance applies when comparing the two plans for the same total service fee. Plan benefits and services are subject to the Mentique service agreement.</p>
             </div>
-            <div class="pay-row"><span class="pay-lbl">Secure payment</span><span class="pc upi">UPI</span><span class="pc visa">VISA</span><span class="pc mc">Mastercard</span><span class="pc rupay">RuPay</span></div>
-            <div class="msg info show" id="prePayNote" style="margin-top:16px">This registration fee is a one-time charge to begin your program. A separate success fee applies only after you join a new company. Please read how fees work below and in our <a href="index.html#terms">Terms</a> before paying.</div>
-            <div class="msg" id="buyMsg" style="margin-top:14px"></div>
-            <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(128,128,128,.2)">
-              <p class="sub" style="margin:0 0 10px">Already enrolled and need more interview tokens? Top up 10,000 tokens for ₹2,500.</p>
-              <button class="btn btn-v btn-sm pay-btn pop" id="buyCredits" type="button"><span class="pc-mini">UPI</span>Buy more credits · ₹2,500</button>
-            </div>
-          </div>
-        </div>
-        <div class="card glass" style="margin-top:20px">
-          <h2>How our fees work</h2>
-          <p class="sub" style="margin-top:8px"><b>Registration fee (one-time):</b> paid now to start your placement and mentorship program. The mentorship program is ₹10,000. Adding Mentique interview app support is normally ₹12,500, but for a limited time the ₹2,500 app support is free, so it is also ₹10,000 right now.</p>
-          <p class="sub" style="margin-top:12px"><b>Success fee (only after you join a new company):</b></p>
-          <ul class="sub" style="margin:6px 0 0;padding-left:20px;line-height:1.8">
-            <li><b>Experienced candidates:</b> the success fee is the difference between your old and new monthly salary, measured on gross in-hand as per payslip, not the amount credited to your bank after tax.</li>
-            <li><b>Freshers:</b> the success fee is one full month of your new salary.</li>
-          </ul>
-          <p class="sub" style="margin-top:12px"><b>Your registration fee is always deducted from the success fee.</b> Whatever you paid to register is subtracted: if you paid ₹12,500, then ₹12,500 is deducted; if you paid ₹10,000, then ₹10,000 is deducted.</p>
-          <p class="sub" style="margin-top:12px"><b>Examples:</b></p>
-          <ul class="sub" style="margin:6px 0 0;padding-left:20px;line-height:1.8">
-            <li><b>Paid ₹12,500 (with app support), experienced:</b> old gross in-hand ₹60,000 a month, new ₹80,000 a month. Success fee = ₹20,000 difference, minus the ₹12,500 you already paid = <b>₹7,500</b>.</li>
-            <li><b>Paid ₹10,000, fresher:</b> new salary ₹40,000 a month. Success fee = one month, ₹40,000, minus the ₹10,000 you already paid = <b>₹30,000</b>.</li>
-          </ul>
-          <p class="sub" style="margin-top:12px">The success fee is payable once you join the new company. Full terms are in our <a href="index.html#terms">Terms &amp; Conditions</a>.</p>
-        </div>
-        <div class="card glass hidden" id="topupCard" style="margin-top:20px">
-          <h2>Need more interview tokens?</h2>
-          <p class="sub">Top up with 10,000 more interview tokens for ₹2,500.</p>
-          <button class="btn btn-v btn-sm pay-btn pop" id="buyTokens" style="margin-top:14px"><span class="pc-mini">UPI</span>Buy 10,000 tokens · ₹2,500</button>
-          <div class="msg" id="topupMsg" style="margin-top:14px"></div>
+          </section>
         </div>
       </section>
 
@@ -415,16 +541,15 @@ function render(p){
   $("tokenFill").style.width = Math.min(100,(p.tokens||0)/10000*100)+"%";
   $("attended").textContent = p.interviewsAttended||0;
   $("membership").textContent = {active:"Active",processing:"Processing",inactive:"Not enrolled"}[p.membership]||"Not enrolled";
-  const names={plan1:"Career Mentorship · ₹10,000",plan2:"Career Mentorship + Interview App · ₹10,000"};
+  const names={plan1:"Standard Career Plan · ₹10,000",plan2:"AI-Powered Career Plan · ₹12,500"};
   $("planName").textContent = enrolled ? (names[p.plan]+(p.appSupport?" · app support":"")) : "No active plan";
-  if (enrolled) $("box-plan"+p.plan.slice(-1)).classList.add("active");
+  if (enrolled) { const bx=$("box-plan"+p.plan.slice(-1)); if(bx) bx.classList.add("active"); }
   const tag=$("statusTag");
   if (canInterview) tag.innerHTML='<span class="pill-tag ok">● You can attend interviews. '+p.tokens.toLocaleString("en-IN")+' tokens available</span>';
-  else if (processing) tag.innerHTML='<span class="pill-tag warn">● Payment received, activating within 24 hours</span>';
+  else if (processing) tag.innerHTML='<span class="pill-tag warn">● Payment received, activating shortly</span>';
   else if (active) tag.innerHTML='<span class="pill-tag warn">● Active, but no interview tokens left</span>';
   else tag.innerHTML='<span class="pill-tag none">● Not enrolled yet</span>';
-  document.querySelectorAll(".buy-plan").forEach(b=>b.style.display=active?"none":"");
-  if (active) $("topupCard").classList.remove("hidden");
+  document.querySelectorAll(".buy-plan").forEach(b=>b.closest(".plan").style.display=active?"none":"");
   // prefill details
   $("pf-name").value=p.displayName||"";
   const ph=splitPhone(p.phone||""); $("pf-ccode").value=ph.code; $("pf-phone").value=ph.num;
@@ -723,21 +848,17 @@ async function startPurchase(body, m, btn){
   return false;
 }
 
-// Buy more credits: a real ₹2,500 / 10,000-token purchase. Falls back to the support ticket if the
-// gateway isn't configured.
-$("buyCredits").onclick = async () => {
-  const ok = await startPurchase({type:"tokens",tokens:10000}, $("buyMsg"), $("buyCredits"));
+// Plan registration + token top-up (real purchases; the gateway opens in a new window).
+document.querySelectorAll(".buy-plan").forEach(btn=>btn.onclick=()=>startPurchase({type:"plan",plan:btn.dataset.plan}, $("buyMsg"), btn));
+$("buyTokens").onclick = async () => {
+  const ok = await startPurchase({type:"tokens",tokens:10000}, $("topupMsg"), $("buyTokens"));
   if(!ok && window.MentiqueSupport){
     const email=(current&&current.email)||$("su-email").textContent||"";
     const name=(current&&current.displayName)||$("su-name").textContent||"";
     const cid=(current&&current.candidateId)?(" (Candidate ID: "+current.candidateId+")"):"";
-    window.MentiqueSupport.open({ name, email, message:"Hi Mentique, I want to buy more interview credits (10,000 tokens for ₹2,500)"+cid+". Please help me complete the payment.", lockEmail: !!email });
+    window.MentiqueSupport.open({ name, email, message:"Hi Mentique, I want to buy 10,000 more interview tokens (₹2,500)"+cid+". Please help me complete the payment.", lockEmail: !!email });
   }
 };
-
-// Plan registration + token top-up
-document.querySelectorAll(".buy-plan").forEach(btn=>btn.onclick=()=>startPurchase({type:"plan",plan:btn.dataset.plan}, $("buyMsg"), btn));
-$("buyTokens").onclick=()=>startPurchase({type:"tokens",tokens:10000}, $("topupMsg"), $("buyTokens"));
 
 // Checkout handoff from the homepage pricing section (?buy=plan1|plan2|test): after the account
 // loads, open billing and go straight to payment. Triggered from the auth-load path below.
