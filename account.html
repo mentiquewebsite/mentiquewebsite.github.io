@@ -866,8 +866,16 @@ function runCheckoutHandoff(){
   const pending = sessionStorage.getItem("mq_buy");
   if(!pending) return;
   sessionStorage.removeItem("mq_buy");
-  document.querySelector('.nav-item[data-panel="billing"]')?.click();
-  if(["plan1","plan2"].includes(pending) && !(current && current.membership==="active")) startPurchase({type:"plan",plan:pending}, $("buyMsg"), null);
+  if(!["plan1","plan2"].includes(pending)) return;
+  if(current && current.membership==="active"){ document.querySelector('.nav-item[data-panel="billing"]')?.click(); return; }
+  // Must complete the profile before paying (same rule as the billing gate).
+  if(detailsComplete(current)){
+    document.querySelector('.nav-item[data-panel="billing"]')?.click();
+    startPurchase({type:"plan",plan:pending}, $("buyMsg"), null);
+  } else {
+    document.querySelector('.nav-item[data-panel="details"]')?.click();
+    const m=$("pf-msg"); if(m){ m.className="msg info show"; m.textContent="Please complete your details below. Once saved, open Billing to finish enrolling in the "+(pending==="plan2"?"AI-Powered Career Plan":"Standard Career Plan")+"."; }
+  }
 }
 
 // Security
